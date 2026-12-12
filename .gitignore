@@ -1,0 +1,7 @@
+node_modules/
+dist/
+playwright-report/
+test-results/
+*.blend[0-9]*
+.DS_Store
+.env*

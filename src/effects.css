@@ -1,0 +1,78 @@
+.stage-fx {
+  position: fixed;
+  z-index: 30;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  contain: strict;
+}
+
+.stage-fx > i {
+  position: absolute;
+  top: 0;
+  left: 0;
+  display: block;
+  aspect-ratio: 1;
+  border-radius: 15%;
+  background: center / contain no-repeat;
+  filter: drop-shadow(0 3px 2px #26000c44);
+}
+
+.stage-fx > .stage-fx-paper {
+  aspect-ratio: 0.55;
+  filter: none;
+}
+
+.stage-fx-velvet {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: calc(50% + 1px);
+  --pleat: clamp(58px, 9vw, 154px);
+  background:
+    radial-gradient(ellipse at 70% 45%, #ff5d501f, #30001140 70%, #18000acf 105%),
+    linear-gradient(#2000158f, transparent 18%, #ff503517 42%, #4c000f36 88%, #29000d61),
+    linear-gradient(
+        92deg,
+        #3e0017,
+        #72021a 9%,
+        #c6072e 20%,
+        #e1213b 30%,
+        #d00b29 38%,
+        #8f001e 48%,
+        #560014 61%,
+        #3c0014 67%,
+        #76001f 74%,
+        #ae021f 85%,
+        #820019 92%,
+        #3e0017
+      )
+      100% 0 / var(--pleat) 100%;
+}
+
+.stage-fx-velvet::before {
+  content: '';
+  position: absolute;
+  inset: auto 0 5.5% 0;
+  height: clamp(10px, 2.2vh, 18px);
+  border-block: 2px solid #ffc452;
+  box-shadow: 0 2px 3px #41000c;
+  background:
+    linear-gradient(90deg, #50001ae6, #ffc64900 30%, #69000e77 50%, #510015d9 67%, #ffe88233 85%, #50001ae6)
+      100% 0 / var(--pleat) 100%,
+    linear-gradient(#fff5b5, #d99226 45%, #ac5216 55%, #ffce68);
+}
+
+/* Gold braid at the meeting edge. Mirror the entire panel on the right. */
+.stage-fx-velvet::after {
+  content: '';
+  position: absolute;
+  inset: 0 0 0 auto;
+  width: clamp(5px, 0.75vw, 10px);
+  background: linear-gradient(90deg, #7c3e0d, #fee085 24%, #ffd043 55%, #b8560b 89%, #661d00);
+  box-shadow: -3px 0 5px #27030b80;
+}
+.stage-fx-velvet:last-child {
+  right: 0;
+  transform: scaleX(-1);
+}
