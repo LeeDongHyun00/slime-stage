@@ -218,18 +218,16 @@ export function showVideo(c) {
     video.onloadedmetadata = () => {
       video.currentTime = start
     }
-    video.onplaying = () => {
+    // A seek or a slow decoder can put the picture behind the wall clock.
+    // Recheck the media position before pausing so the range really ends.
+    const checkEnd = () => {
+      if (media !== video || video.paused || video.seeking) return
       clearTimeout(playbackTimer)
-      playbackTimer = setTimeout(
-        () => {
-          if (media === video) video.pause()
-        },
-        Math.max(0, end - video.currentTime) * 1000,
-      )
+      const remaining = end - video.currentTime
+      if (remaining <= 0.01) video.pause()
+      else playbackTimer = setTimeout(checkEnd, Math.max(12, (remaining * 1000) / video.playbackRate))
     }
-    video.ontimeupdate = () => {
-      if (video.currentTime >= end) video.pause()
-    }
+    video.onplaying = video.ontimeupdate = checkEnd
     video.onpause = video.onwaiting = () => {
       if (media === video) clearTimeout(playbackTimer)
     }
