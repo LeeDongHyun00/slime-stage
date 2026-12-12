@@ -48,11 +48,11 @@ function showLibrary(category = 1) {
         btn('library', g + ' 30', 'option', `aria-pressed="${category === i + 1}" data-i="${i + 1}"`),
       )
       .join('')}</div>
-    <small>대사를 고르면 첫 무대에서 연습할 수 있어요.<br>관련 영상에는 해당 대사가 없을 수도 있어요.</small>
+    <small>영상 표시가 있는 작품은 장면을 보며 녹음해요.<br>나머지 대사는 한국어 음성으로 연습할 수 있어요.</small>
     <ol class="catalog">${clips
       .map((c, i) =>
         c.genre === category
-          ? `<li>${btn('pick', `<span><small>${esc(c.title)}</small>${esc(c.line)}</span>${icon('ChevronRight')}`, 'quote', `data-i="${i}"`)}
+          ? `<li>${btn('pick', `<span><small>${esc(c.title)} · ${c.original || c.excerpt ? '영상' : '음성'}</small>${esc(c.line)}</span>${icon('ChevronRight')}`, 'quote', `data-i="${i}"`)}
         <div>${link(c.source, '문구 출처')}${c.video ? link(c.video, '관련 영상') : ''}</div>
       </li>`
           : '',
@@ -65,9 +65,9 @@ function help() {
     `
   <ol class="steps">
     <li>${icon('Users')}<div>슬라임을 골라요<small>한 기기에서 1~4명이 함께해요. 이름과 모양, 색깔을 정하고 최대 5개 무대에 도전해요.</small></div></li>
-    <li>${icon('MonitorPlay')}<div>명대사를 들어요<small>장르를 고르고 슬라임의 연습 영상을 재생해요. 다시 듣기를 누르면 처음부터 볼 수 있어요.</small></div></li>
-    <li>${icon('Mic')}<div>차례대로 녹음해요<small>한국어로 대사를 따라 하고 녹음 종료를 눌러요. 대사와 말하는 리듬을 자동으로 비교해요.</small></div></li>
-    <li>${icon('Trophy')}<div>공연을 즐겨요<small>모두 녹음하면 한 명씩 무대에 나와요. 관객의 반응과 점수를 확인해 보세요!</small></div></li>
+    <li>${icon('MonitorPlay')}<div>명대사를 들어요<small>장면을 보고 화면의 한국어 대사를 연습해요. 원음 더빙과 내 영상은 장면 속 목소리를 그대로 따라 해요.</small></div></li>
+    <li>${icon('Mic')}<div>차례대로 녹음해요<small>대사 직전에 녹음을 시작하면 영상이 소리 없이 재생돼요. 따라 말한 뒤 녹음 종료를 눌러요.</small></div></li>
+    <li>${icon('Trophy')}<div>공연을 즐겨요<small>모두 녹음하면 한 명씩 무대에 나와요. 발음 유사도와 리듬, 속도를 확인해 보세요!</small></div></li>
   </ol>
   <div class="bands">${['토마토', '종이 뭉치', '박수', '별', '꽃과 색종이'].map((s, i) => `<div>${s}<small>${i * 20}~${i === 4 ? 100 : i * 20 + 19}</small></div>`).join('')}</div>
   ${btn('close', '알겠어요')}`,
@@ -125,3 +125,12 @@ document.addEventListener('click', (e) => {
   }
 })
 home()
+function openFilm() {
+  if (
+    $('.lobby') &&
+    (location.hash === '#dub' || new URLSearchParams(location.search).get('mode') === 'dub')
+  )
+    handleGame('films')
+}
+window.addEventListener('hashchange', openFilm)
+openFilm()

@@ -1,10 +1,10 @@
 import { test } from 'node:test'
 import assert from 'node:assert/strict'
 import { readFileSync } from 'node:fs'
-import { clips, pickStages } from '../src/clips.js'
-import { features, acousticScore } from '../src/compare.js'
+import { clips, films, available, pickStages } from '../src/clips.js'
+import { features, acousticScore } from '../src/scoring/acoustic.js'
 
-test('90 Korean practice videos have a documented phrase, audio and video tracks', () => {
+test('90 Korean practice lines have a documented phrase and an audio reference', () => {
   assert.equal(clips.length, 90)
   assert.equal(new Set(clips.map((c) => c.id)).size, 90)
   for (const genre of [1, 2, 3]) {
@@ -17,7 +17,7 @@ test('90 Korean practice videos have a documented phrase, audio and video tracks
       assert.match(c.line, /[가-힣]/)
       assert.ok(c.duration > 0 && c.duration < 9)
       const file = readFileSync('public/' + c.file)
-      assert.ok(file.includes('avc1') && file.includes('mp4a'), c.id)
+      assert.ok(file.includes('mp4a'), c.id)
     }
   }
 })
@@ -42,4 +42,24 @@ test('time alignment ignores quiet edges and microphone gain, rejects silence', 
   assert.ok(acousticScore(a, features(padded)) > 90)
   assert.equal(acousticScore(a, features(new Float32Array(16000))), 0)
   assert.ok(acousticScore(a, features(source.reverse())) < 30)
+})
+
+test('built-in video rounds have distinct corresponding film references', () => {
+  for (const genre of [1, 2, 3]) {
+    assert.ok(available(genre).length >= 5)
+    for (const { excerpt, original } of available(genre)) {
+      if (original) continue
+      assert.match(excerpt.id, /^[a-zA-Z0-9_-]{11}$/)
+      assert.ok(excerpt.start >= 0 && excerpt.end > excerpt.start && excerpt.end - excerpt.start <= 40)
+      assert.ok(excerpt.channel && excerpt.evidence)
+    }
+  }
+  assert.equal(films.length, 5)
+  for (const c of films) {
+    assert.ok(c.original && c.credit && c.licenseURL && c.translation)
+    assert.ok(c.end - c.start < 10)
+    const data = readFileSync('public/' + c.file)
+    assert.ok(data.includes('avc1') && data.includes('mp4a'))
+  }
+  for (let n = 1; n <= 5; n++) assert.equal(pickStages(1, n, clips[0])[0], clips[0])
 })

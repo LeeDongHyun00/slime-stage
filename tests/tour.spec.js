@@ -10,7 +10,7 @@ test('permission denial offers a mic retry and a way back to the lobby', async (
       }
   })
   await page.goto('/')
-  for (const name of ['start', 'begin', 'ready', 'record']) await action(page, name).click()
+  for (const name of ['start', 'films', 'record']) await action(page, name).click()
   await expect(page.locator('.error')).toContainText('마이크')
   await expect(action(page, 'record')).toBeEnabled()
   await expect(page.locator('[data-act="type"], #transcript')).toHaveCount(0)
@@ -19,11 +19,11 @@ test('permission denial offers a mic retry and a way back to the lobby', async (
   await expect(page.locator('.lobby')).toBeVisible()
 })
 
-test('the Korean practice video replays from the start and closes before recording', async ({ page }) => {
+test('the original scene replays with audio and is visible alongside the mic', async ({ page }) => {
   await page.goto('/')
   await action(page, 'start').click()
-  await action(page, 'begin').click()
-  await expect(page.locator('.watch .target')).toContainText(/[가-힣]/)
+  await action(page, 'films').click()
+  await expect(page.locator('.watch .line small')).toContainText(/[가-힣]/)
   const video = page.locator('.watch video')
   await expect(video).toHaveJSProperty('controls', false)
   const play = action(page, 'playVideo')
@@ -42,8 +42,7 @@ test('the Korean practice video replays from the start and closes before recordi
   })
   await play.click()
   await expect.poll(() => page.evaluate(() => window.replayTime)).toBeLessThan(0.3)
-  await action(page, 'ready').click()
-  await expect(page.locator('video')).toHaveCount(0)
+  await expect(page.locator('video')).toHaveCount(1)
   await expect(action(page, 'record')).toBeEnabled()
 })
 
@@ -59,6 +58,5 @@ test('library opens a chosen work first, with no embedded controls or text respo
   await action(page, 'begin').click()
   await expect(page.locator('.watch h2')).toHaveText('극한직업')
   await expect(page.locator('iframe,video[controls],.video button')).toHaveCount(0)
-  await action(page, 'ready').click()
   await expect(page.locator('input,textarea')).toHaveCount(0)
 })

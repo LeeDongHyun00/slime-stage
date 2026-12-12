@@ -5,7 +5,7 @@ import subprocess
 from pathlib import Path
 
 durations = json.loads(Path("src/durations.json").read_text())
-videos = sorted(Path("public/practice").glob("*.mp4"))
+videos = sorted(Path("art/practice/archive").glob("*.mp4"))
 assert len(videos) == len(durations) == 90
 for path in videos:
     meta = json.loads(subprocess.check_output([

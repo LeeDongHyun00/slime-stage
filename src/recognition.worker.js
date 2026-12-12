@@ -1,30 +1,43 @@
-// Only started if the browser recognizer did not produce a transcript.
-// Model weights are public. The microphone recording never goes to the model host.
-import { env, pipeline } from '@huggingface/transformers'
-import wasm from '../node_modules/onnxruntime-web/dist/ort-wasm-simd-threaded.jsep.wasm?url'
+import * as ort from 'onnxruntime-web/wasm'
+import wasm from '../node_modules/onnxruntime-web/dist/ort-wasm-simd-threaded.wasm?url'
+import runtime from '../node_modules/onnxruntime-web/dist/ort-wasm-simd-threaded.mjs?url'
+import { frontend } from './scoring/frontend.js'
+import { representation } from './scoring/alignment.js'
+import { evaluate } from './scoring/score.js'
 
-env.allowLocalModels = false
-env.backends.onnx.wasm.numThreads = 1
-env.backends.onnx.wasm.wasmPaths = { wasm: new URL(wasm, self.location.href).href }
-let model
+ort.env.wasm.numThreads = 1
+ort.env.wasm.wasmPaths = {
+  wasm: new URL(wasm, self.location.href).href,
+  mjs: new URL(runtime, self.location.href).href,
+}
+
+let session, reference
+async function encode(samples) {
+  const model = await session
+  const { mel, energy } = frontend(samples)
+  const input = new ort.Tensor('float32', mel, [1, 80, mel.length / 80])
+  const output = await model.run({ input_features: input })
+  try {
+    return representation(energy, ...model.outputNames.map((k) => output[k].data))
+  } finally {
+    input.dispose()
+    Object.values(output).forEach((t) => t.dispose())
+  }
+}
+
+// Keep only the current reference in memory, never a player's representation.
 self.onmessage = async ({ data }) => {
   try {
-    model ??= pipeline('automatic-speech-recognition', 'Xenova/whisper-base', {
-      device: 'wasm',
-      dtype: 'q8',
-    })
-    const asr = await model
-    const result = await asr(data, {
-      language: 'ko',
-      task: 'transcribe',
-      max_new_tokens: Math.min(52, Math.max(12, Math.ceil((data.length / 16000) * 9))),
-      no_repeat_ngram_size: 4,
-    })
-    // Discard degenerate repetitions instead of showing them as a performance.
-    const text = result.text.trim()
-    self.postMessage({ text: /(.{2,12})\1{3}/u.test(text.replace(/\s/g, '')) ? '' : text })
+    if (data.reference) {
+      session ??= ort.InferenceSession.create(data.url, { executionProviders: ['wasm'] })
+      reference = encode(data.reference)
+      await reference
+      self.postMessage({ ready: true })
+    } else {
+      self.postMessage(evaluate(await reference, await encode(data.take)))
+    }
   } catch (error) {
-    model = null
+    console.warn('Audio model unavailable', error.message)
     self.postMessage({ error: String(error.message) })
   }
 }

@@ -1,0 +1,26 @@
+.local-check {
+  position: relative;
+  margin: 22px 0;
+}
+.local-check video {
+  position: absolute;
+  inset: 0;
+  width: 2px;
+  height: 2px;
+  opacity: 0;
+  pointer-events: none;
+}
+.local-check p {
+  margin: 0;
+  color: #692f83;
+}
+.local-check progress {
+  display: block;
+  width: min(90%, 290px);
+  height: 12px;
+  accent-color: #9946d4;
+  margin: 10px auto;
+}
+.local-error {
+  line-height: 1.4;
+}

@@ -1,9 +1,24 @@
-import { genres, pickStages } from './clips.js'
-import { $, esc, btn, icon, round, page, mascot, mic, animals, animalNames, hues, colors } from './ui.js'
+import { genres, pickStages, films, available } from './clips.js'
+import {
+  $,
+  esc,
+  btn,
+  icon,
+  round,
+  page,
+  modal,
+  mascot,
+  mic,
+  animals,
+  animalNames,
+  hues,
+  colors,
+} from './ui.js'
 import { celebrate, clearEffects, curtain, sound } from './effects.js'
 import { startTake } from './voice.js'
-import { compareTake, cancelComparison, releaseModel } from './compare.js'
-import { stopVideo, showVideo, playVideo } from './video.js'
+import { prepareComparison, compareTake, cancelComparison, releaseModel } from './compare.js'
+import { chooseVideo } from './local.js'
+import { stopVideo, showVideo, playVideo, pauseForMic, endDub } from './video.js'
 import './game.css'
 
 const players = [0, 1, 2, 0].map((animal, i) => ({ animal, color: i, name: '플레이어 ' + (i + 1) }))
@@ -31,7 +46,9 @@ const numbers = (act, n, active, unit) =>
 const back = round('home', 'ArrowLeft', '뒤로')
 const header = (title) => `<h2>${title}</h2>`
 const badge = () => `<div class="badge">${icon('Star')} 스테이지 ${stage + 1} / ${rounds}</div>`
-const line = () => `<div class="line"><div class="target" lang="ko">${esc(current().line)}</div></div>`
+const line =
+  () => `<div class="line"><div class="target" lang="${current().translation ? 'en' : 'ko'}">${esc(current().line)}</div>
+${current().translation ? `<small>${esc(current().translation)}</small>` : ''}</div>`
 
 let firstClip
 export function chooseFirst(clip) {
@@ -62,7 +79,11 @@ export function setup() {
         <div class="swatches">${hues.map((h, i) => option('color', i, p.color, i === p.color ? icon('Check') : '', `aria-label="${colors[i]}" style="--h:${h}"`)).join('')}</div>
       </div>
     </div>
-    ${btn('begin', '무대로 가기' + icon('ChevronRight'))}
+    <div class="actions launch">
+    ${btn('begin', firstClip ? '선택한 대사 시작' : icon('Play') + '한국어 명대사')}
+    ${!firstClip && !genre ? btn('films', icon('MonitorPlay') + '원음 더빙', 'secondary') : ''}
+    </div>
+    <div class="sources">${btn('local', icon('Clapperboard') + '내 영상으로 시작', 'link')}</div>
   </section>`,
     back,
   )
@@ -73,14 +94,12 @@ export function setup() {
   input.onfocus = () => input.select()
 }
 
-function begin() {
+function begin(custom) {
   dispose(false)
   totals = Array(count).fill(0)
-  stages = pickStages(genre, rounds)
-  if (firstClip) {
-    stages = [firstClip, ...stages.filter((c) => c.id !== firstClip.id)].slice(0, rounds)
-    firstClip = null
-  }
+  stages = custom || pickStages(genre, rounds, firstClip)
+  rounds = stages.length
+  firstClip = null
   stage = 0
   sound('start')
   watch()
@@ -88,38 +107,54 @@ function begin() {
 
 function watch() {
   const c = current()
-  page(`<section class="panel watch">${badge()}${header(esc(c.title))}
-    <div class="video"><video tabindex="-1" playsinline webkit-playsinline preload="auto" disablepictureinpicture disableremoteplayback aria-label="${esc(c.title)} 연습 영상"></video></div>
-    <div class="credits"><span>${genres[c.genre]} · ${c.original ? '작품 영상' : '슬라임 연습 영상'}</span><span>${c.duration.toFixed(1)}초</span></div>
-    ${line()}
-    <div class="actions">${btn('playVideo', icon('Play') + '재생', 'secondary')}${btn('ready', icon('Mic') + '따라하기')}</div>
-    <small class="hint" aria-live="polite"></small>
+  resetInput()
+  const video = c.original || c.excerpt
+  const source = c.excerpt
+    ? `<a target="_blank" rel="noopener noreferrer" href="${esc(c.video)}">${esc(c.excerpt.channel)} ${icon('ExternalLink')}</a>`
+    : c.local
+      ? '내 영상'
+      : c.translation
+        ? btn('credits', '원작 · ' + esc(c.credit.split(' · ')[0]), 'link')
+        : c.original
+          ? '작품 영상'
+          : '한국어 음성 연습'
+  const info = c.excerpt
+    ? c.excerpt.timed
+      ? '지정 구간'
+      : '하이라이트'
+    : (c.translation ? c.end - c.start : c.duration).toFixed(1) + '초'
+  page(`<section class="panel watch" data-reference="${esc(c.file)}">
+    <div class="scene-heading">${badge()}${header(esc(c.title))}</div>
+    <div class="screen">
+      ${video ? `<div class="video">${c.original ? `<video tabindex="-1" playsinline webkit-playsinline preload="auto" disablepictureinpicture disableremoteplayback aria-label="${esc(c.title)}"></video>` : ''}</div>` : `<div class="audio-line">${icon('VolumeX')}이 대사는 소리로만 연습해요</div>`}
+      <div class="credits"><span>${source}</span><span>${info}</span></div>
+      <small class="video-note" role="status"></small>
+    </div>
+    <div class="dub">
+      ${line()}
+      <div class="player">${icon('Mic')} ${name(turn)} 차례</div>
+      <div class="controls" aria-live="polite"></div>
+    </div>
   </section>`)
   showVideo(c)
-}
-
-function recordScreen() {
-  stopVideo()
-  resetInput()
-  page(
-    `<section class="panel record">${badge()}
-    ${header(name(turn) + ' 차례')}
-    <div class="solo">${mascot(players[turn])}${mic}</div>
-    ${line()}
-    <div class="controls" aria-live="polite"></div>
-  </section>`,
-    round('quit', 'Home', '처음으로') + btn('watch', icon('MonitorPlay') + '다시 보기', 'glass help'),
-  )
   choices()
+  prepareComparison(c)
 }
 function choices(message = '') {
+  const c = current()
+  const canSwap =
+    c.excerpt &&
+    turn === 0 &&
+    (stage + 1 < stages.length ||
+      available(genre).some((row) => !stages.some((s) => s.title === row.title)))
   $('.controls').innerHTML = `
     ${message ? `<p class="error">${esc(message)}</p>` : ''}
-    ${btn('record', icon('Mic') + '녹음 시작', 'primary red')}
-
-    <small class="hint">녹음을 마치면 바로 채점해요. 녹음은 이번 무대까지만 보관해요.<br>브라우저 음성 인식에 음성이 전송될 수 있어요.<br>인식 실패 시 Whisper를 내려받아 기기에서 분석해요(첫 실행 약 100MB).</small>`
+    <div class="actions">${btn('playVideo', icon('Play') + '재생', 'secondary')}
+      ${btn('record', icon('Mic') + '녹음 시작', 'primary red')}</div>
+    <small class="hint">${c.excerpt ? '대사 직전에 녹음을 누르고, 화면의 한국어로 따라 해요.' : c.original ? '녹음할 때 영상은 소리 없이 다시 재생돼요.' : '예시를 듣고 같은 대사를 녹음해요.'}<br>녹음은 기기 안에서만 채점해요.</small>
+    ${canSwap ? btn('swap', '다른 장면 보기', 'swap link') : ''}
+    ${c.excerpt && turn === 0 ? btn('changeFilm', '원음 더빙으로 바꾸기', 'swap link') : ''}`
 }
-
 function resetInput() {
   session++
   clearInterval(clock)
@@ -130,9 +165,13 @@ function resetInput() {
   cancelComparison()
 }
 async function finishRecording(result) {
+  endDub()
+  const credits = $('.watch .credits')
+  if (credits) credits.inert = false
   clearInterval(clock)
   capture = null
   if (result.error) {
+    showVideo(current())
     choices(result.error)
     return
   }
@@ -152,6 +191,7 @@ async function finishRecording(result) {
   } catch {
     if (active()) {
       resetInput()
+      showVideo(current())
       choices('이 기기에서 음성을 분석하지 못했어요. 다시 녹음해 주세요.')
     }
     return
@@ -160,9 +200,10 @@ async function finishRecording(result) {
   take = null
   if (++turn < count) {
     sound('done')
-    recordScreen()
+    watch()
   } else {
     turn = 0
+    stopVideo()
     perform()
   }
 }
@@ -171,12 +212,12 @@ async function record() {
   const token = ++session
   const c = current()
   const box = $('.controls')
+  pauseForMic()
+  const duration = c.excerpt ? c.excerpt.end - c.excerpt.start : c.duration
   box.innerHTML = '<p>마이크를 준비하고 있어요…</p>' + btn('retry', '취소', 'link')
   try {
     const recorder = await startTake({
-      lang: c.lang,
-      target: c.line,
-      duration: c.duration,
+      duration,
       onLevel: (level) => box.style.setProperty('--level', level),
       onEnd: (result) => {
         if (token === session) finishRecording(result)
@@ -188,7 +229,10 @@ async function record() {
       return
     }
     capture = recorder
-    const end = Date.now() + 1000 * Math.max(c.duration + 6, 10)
+    playVideo(true)
+    const credits = box.closest('.watch').querySelector('.credits')
+    if (credits) credits.inert = true
+    const end = Date.now() + 1000 * Math.max(duration + 6, 10)
     box.innerHTML = `<div class="meter"><i></i></div>
       ${btn('stop', icon('Square') + '녹음 종료', 'primary red')}
       <p class="countdown"></p>`
@@ -200,7 +244,10 @@ async function record() {
     clock = setInterval(tick, 200)
     tick()
   } catch (error) {
-    if (token === session) choices(error.message)
+    if (token === session) {
+      showVideo(c)
+      choices(error.message)
+    }
   }
 }
 
@@ -215,9 +262,10 @@ function stopReplay() {
 function perform() {
   stopReplay()
   const item = takes[turn]
-  page(`<section class="performance">${badge()}${header(name(turn))}
+  page(`<section class="performance">
+    <div class="performer">${badge()}${header(name(turn))}</div>
     <div class="solo entrance">${mascot(players[turn])}${mic}</div>
-    <div class="caption">녹음 재생 중…</div>
+    <div class="caption" aria-live="polite">녹음 재생 중…</div>
     <div class="verdict" aria-live="polite"></div>
   </section>`)
   const actor = $('.solo')
@@ -227,9 +275,26 @@ function perform() {
     const score = item.score
     const band = Math.min(4, Math.floor(score / 20))
     const cheers = ['토마토 세례!', '조금 더 힘내요!', '박수를 보내요!', '빛나는 연기!', '꽃길의 주인공!']
-    $('.caption').textContent = item.silent
-      ? '소리가 없었어요'
-      : item.transcript || '음향 비교로 채점했어요'
+    const caption = $('.caption')
+    if (item.details) {
+      const { match, rhythm, pace } = item.details
+      const metrics = [
+        ['발음 유사도', match, '한 음절씩 또박또박 말해 봐요.'],
+        ['리듬', rhythm, '대사 중간에 쉬는 곳을 맞춰 봐요.'],
+        ['속도', pace, '대사를 시작하고 끝내는 시간을 맞춰 봐요.'],
+      ]
+      const weakest = metrics.reduce((a, b) => (a[1] <= b[1] ? a : b))
+      caption.classList.add('breakdown')
+      caption.innerHTML = `
+        <div class="metrics">${metrics
+          .map(([label, value]) => `<span style="--value:${value}%">${label} <b>${value}점</b></span>`)
+          .join('')}</div>
+        <p>${weakest[1] >= 85 ? '발음과 리듬, 속도까지 꼭 닮았어요!' : weakest[2]}</p>`
+    } else if (item.mode === 'basic') {
+      caption.textContent = '기본 음향 비교로 채점했어요.'
+    } else {
+      caption.textContent = item.silent ? '소리가 없었어요' : '목소리를 구분하기 어려웠어요'
+    }
     $('.verdict').innerHTML = `
       <div class="points"><strong class="score">${score}점</strong> ${cheers[band]}</div>
       <div class="actions">
@@ -244,7 +309,8 @@ function perform() {
   replay.onerror = () => {
     if (!actor.isConnected) return
     reveal()
-    $('.caption').textContent = '녹음을 재생할 수 없어요.'
+    const message = $('.breakdown p') || $('.caption')
+    message.textContent = '녹음을 재생할 수 없어요.'
   }
   replay.play().catch(() => {
     if (!actor.isConnected || $('.score')) return
@@ -263,7 +329,10 @@ async function next() {
   })
   dispose(false)
   stage++
-  if (stage === rounds) releaseModel()
+  if (stage === rounds) {
+    releaseModel()
+    clearLocal()
+  }
   transition = true
   $('#app').inert = true
   try {
@@ -294,8 +363,12 @@ function results() {
   )
   sound('win')
 }
+function clearLocal() {
+  for (const c of stages || []) if (c.local) URL.revokeObjectURL(c.file)
+}
 export function dispose(unload = true) {
   if (unload) {
+    clearLocal()
     releaseModel()
     firstClip = null
   }
@@ -345,15 +418,44 @@ export function handleGame(act, i) {
     case 'begin':
       begin()
       break
-    case 'watch':
-      resetInput()
+    case 'credits': {
+      const c = current()
+      if (c?.licenseURL && !capture)
+        modal(
+          '작품 정보',
+          `<h3>${esc(c.title)}</h3><p>${esc(c.credit)}</p><p>장면을 발췌하고 크기와 음량을 조정했어요. 여백을 맞춰 다시 인코딩하고 한국어 번역을 더했어요.</p>
+      <p><a href="${esc(c.source)}" rel="noopener noreferrer" target="_blank">원본 파일 ${icon('ExternalLink')}</a> · <a href="${esc(c.licenseURL)}" rel="noopener noreferrer" target="_blank">CC BY 이용 조건 ${icon('ExternalLink')}</a></p>
+      ${btn('close', '닫기')}`,
+        )
+      break
+    }
+    case 'films':
+      begin(pickStages(0, rounds, null, films))
+      break
+    case 'changeFilm': {
+      if (turn === 0) {
+        const unused = films.filter((f) => !stages.some((c) => c.id === f.id))
+        if (unused.length) stages[stage] = unused[Math.floor(Math.random() * unused.length)]
+        watch()
+      }
+      break
+    }
+    case 'local':
+      chooseVideo(begin)
+      break
+    case 'swap': {
+      if (turn !== 0) break
+      const options = available(genre).filter((c) => !stages.some((s) => s.title === c.title))
+      if (options.length) {
+        stages[stage] = options[Math.floor(Math.random() * options.length)]
+      } else if (stage + 1 < stages.length) {
+        ;[stages[stage], stages[stage + 1]] = [stages[stage + 1], stages[stage]]
+      } else break
       watch()
       break
+    }
     case 'playVideo':
       playVideo()
-      break
-    case 'ready':
-      recordScreen()
       break
     case 'record':
       record()
@@ -364,8 +466,7 @@ export function handleGame(act, i) {
       capture?.stop()
       break
     case 'retry':
-      resetInput()
-      choices()
+      watch()
       break
     case 'replay':
       perform()

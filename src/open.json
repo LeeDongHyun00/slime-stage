@@ -1,0 +1,62 @@
+[
+  {
+    "id": "open-01",
+    "title": "Sprite Fright",
+    "line": "While she does all the work, we'll have all the fun.",
+    "translation": "쟤가 일하는 동안 우리는 신나게 놀자!",
+    "duration": 2.9,
+    "credit": "© 2021 Blender Studio · studio.blender.org/films/sprite-fright/",
+    "licenseURL": "https://creativecommons.org/licenses/by/4.0/",
+    "source": "https://archive.org/download/sprite-fright/Sprite%20Fright%20-%20Open%20Movie%20by%20Blender%20Studio-804p.mp4",
+    "start": 36.14,
+    "end": 39.4
+  },
+  {
+    "id": "open-02",
+    "title": "Sintel",
+    "line": "Someone very dear? A kindred spirit?",
+    "translation": "아주 소중한 사람? 마음이 통하는 사이인가?",
+    "duration": 3.7,
+    "credit": "© 2010 Blender Foundation · Durian Open Movie Project · sintel.org",
+    "licenseURL": "https://creativecommons.org/licenses/by/3.0/",
+    "source": "https://archive.org/download/Sintel/sintel-2048-stereo.mp4",
+    "start": 137.36,
+    "end": 142.2
+  },
+  {
+    "id": "open-03",
+    "title": "Elephants Dream",
+    "line": "I don't think so. You?",
+    "translation": "아닌 것 같아요. 당신은요?",
+    "duration": 2.0,
+    "credit": "© 2006 Blender Foundation / Netherlands Media Art Institute · Orange Open Movie Project Studio · elephantsdream.org",
+    "licenseURL": "https://creativecommons.org/licenses/by/3.0/us/",
+    "source": "https://archive.org/download/ElephantsDream/ed_1024.mp4",
+    "start": 51.72,
+    "end": 54.51
+  },
+  {
+    "id": "open-04",
+    "title": "Cosmos Laundromat: First Cycle",
+    "line": "You are so much more than just a sheep, aren't you?",
+    "translation": "넌 그냥 평범한 양이 아니잖아, 그렇지?",
+    "duration": 3.8,
+    "credit": "© 2015 Blender Foundation · Project Gooseberry · cosmoslaundromat.org",
+    "licenseURL": "https://creativecommons.org/licenses/by/4.0/",
+    "source": "https://archive.org/download/CosmosLaundromatFirstCycle/Cosmos%20Laundromat%20-%20First%20Cycle%20%281080p%29.mp4",
+    "start": 179.72,
+    "end": 184.79
+  },
+  {
+    "id": "open-05",
+    "title": "Tears of Steel",
+    "line": "You have your robotics and I just wanna be awesome in space!",
+    "translation": "넌 로봇 공학이 좋고, 난 그냥 우주에서 멋지게 살고 싶다고!",
+    "duration": 3.1,
+    "credit": "© 2012 Blender Foundation · Ton Roosendaal · Mango Open Movie Project · tearsofsteel.org",
+    "licenseURL": "https://creativecommons.org/licenses/by/3.0/",
+    "source": "https://archive.org/download/Tears-of-Steel/tears_of_steel_720p.mp4",
+    "start": 27.27,
+    "end": 30.68
+  }
+]

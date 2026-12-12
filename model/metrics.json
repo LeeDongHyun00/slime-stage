@@ -1,0 +1,26 @@
+{
+  "train": {
+    "pairs": 2180,
+    "same": 1090,
+    "true_positive": 790,
+    "true_negative": 1051,
+    "accuracy": 0.8445,
+    "roc_auc": 0.8159
+  },
+  "validation": {
+    "pairs": 230,
+    "same": 115,
+    "true_positive": 110,
+    "true_negative": 103,
+    "accuracy": 0.92609,
+    "roc_auc": 0.97762
+  },
+  "test": {
+    "pairs": 234,
+    "same": 117,
+    "true_positive": 111,
+    "true_negative": 111,
+    "accuracy": 0.94872,
+    "roc_auc": 0.97122
+  }
+}
