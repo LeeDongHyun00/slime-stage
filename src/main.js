@@ -1,7 +1,8 @@
 import './style.css'
-import { $, esc, icon, btn, round, mascot, mic, modal } from './ui.js'
+import { switchSource } from './video.js'
+import { $, icon, btn, round, mascot, mic, modal } from './ui.js'
 import { sound, setSound, setMusic, clearEffects } from './effects.js'
-import { clips, genres } from './clips.js'
+import { showLibrary, previewClip, handleLibrary } from './library.js'
 import { setup, handleGame, dispose, chooseFirst } from './game.js'
 
 let effects = true
@@ -35,30 +36,6 @@ function home() {
   `
   audioButtons()
 }
-function showLibrary(category = 1) {
-  if (!$('dialog').open) {
-    modal('명대사 모음', `<div class="shelf"></div>`)
-  }
-  const link = (url, title) =>
-    `<a rel="noopener noreferrer" target="_blank" href="${esc(url)}">${title}${icon('ExternalLink')}</a>`
-  $('.shelf').innerHTML = `
-    <div class="genres options">${genres
-      .slice(1)
-      .map((g, i) =>
-        btn('library', g + ' 30', 'option', `aria-pressed="${category === i + 1}" data-i="${i + 1}"`),
-      )
-      .join('')}</div>
-    <small>영상 표시가 있는 작품은 장면을 보며 녹음해요.<br>나머지 대사는 한국어 음성으로 연습할 수 있어요.</small>
-    <ol class="catalog">${clips
-      .map((c, i) =>
-        c.genre === category
-          ? `<li>${btn('pick', `<span><small>${esc(c.title)} · ${c.original || c.excerpt ? '영상' : '음성'}</small>${esc(c.line)}</span>${icon('ChevronRight')}`, 'quote', `data-i="${i}"`)}
-        <div>${link(c.source, '문구 출처')}${c.video ? link(c.video, '관련 영상') : ''}</div>
-      </li>`
-          : '',
-      )
-      .join('')}</ol>`
-}
 function help() {
   modal(
     '게임 방법',
@@ -79,7 +56,17 @@ document.addEventListener('click', (e) => {
   if (!button || button.disabled) return
   const { act, i } = button.dataset
   if (!['sound', 'start', 'record', 'stop', 'playVideo', 'next', 'begin'].includes(act)) sound('click')
+  if (
+    handleLibrary(button, (clip) => {
+      setMusic(false)
+      chooseFirst(clip)
+    })
+  )
+    return
   switch (act) {
+    case 'switchSource':
+      switchSource()
+      break
     case 'sound':
       effects = !effects
       setSound(effects)
@@ -90,14 +77,6 @@ document.addEventListener('click', (e) => {
       music = !music
       setMusic(music)
       audioButtons()
-      break
-    case 'library':
-      showLibrary(Number(i) || 1)
-      break
-    case 'pick':
-      $('dialog').close()
-      setMusic(false)
-      chooseFirst(clips[Number(i)])
       break
     case 'help':
       help()
@@ -134,3 +113,9 @@ function openFilm() {
 }
 window.addEventListener('hashchange', openFilm)
 openFilm()
+const route = new URLSearchParams(location.search)
+if ($('.lobby')) {
+  if (route.has('clip')) previewClip(route.get('clip'))
+  else if (route.has('library'))
+    showLibrary(Math.max(1, ['anime', 'drama', 'movie', 'films'].indexOf(route.get('library')) + 1))
+}

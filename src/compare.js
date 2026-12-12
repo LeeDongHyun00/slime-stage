@@ -1,11 +1,14 @@
 import { trim } from './scoring/frontend.js'
 import { features, acousticScore } from './scoring/acoustic.js'
 
-async function decode(blob) {
+async function decode(blob, range) {
   const Context = globalThis.OfflineAudioContext || globalThis.webkitOfflineAudioContext
   const ctx = new Context(1, 1, 16000)
   const buffer = await ctx.decodeAudioData(await blob.arrayBuffer())
-  return trim(buffer.getChannelData(0))
+  const samples = buffer.getChannelData(0)
+  return trim(
+    range ? samples.subarray(Math.round(range.start * 16000), Math.round(range.end * 16000)) : samples,
+  )
 }
 
 let worker, request, stage
@@ -63,7 +66,7 @@ export function prepareComparison(c) {
       if (!r.ok) throw Error('Reference unavailable')
       return r.blob()
     })
-    .then(decode)
+    .then((blob) => decode(blob, c.range))
     .then((reference) => {
       if (stage !== slot || !reference.length) return false
       slot.reference = reference

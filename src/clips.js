@@ -17,6 +17,7 @@ export const clips = Object.entries({ anime, drama, movie }).flatMap(([key, rows
       genre: index + 1,
       excerpt,
       original: !!scenes[id],
+      related: item.video,
       video: excerpt
         ? 'https://www.youtube.com/watch?v=' + excerpt.id + '&t=' + excerpt.start + 's'
         : item.video,
@@ -32,6 +33,29 @@ export const films = open.map((item) => ({
   file: './films/' + item.id + '.mp4',
 }))
 
+const builtIns = clips.slice()
+export function setSessionVideos(downloads) {
+  for (const { id, file, start, end, duration } of downloads) {
+    const index = clips.findIndex((c) => c.id === id)
+    if (index < 0) throw Error('알 수 없는 대사입니다.')
+    if (clips[index].range) URL.revokeObjectURL(clips[index].file)
+    clips[index] = {
+      ...builtIns[index],
+      file,
+      original: true,
+      excerpt: null,
+      duration,
+      range: { start, end },
+    }
+  }
+}
+export function clearSessionVideos() {
+  for (let i = 0; i < clips.length; i++) {
+    if (clips[i].range) URL.revokeObjectURL(clips[i].file)
+    clips[i] = builtIns[i]
+  }
+}
+export const videoKind = (c) => c.excerpt?.kind || (c.range ? '가져온 영상' : '원음 영상')
 export function available(genre) {
   return clips.filter((c) => (!genre || c.genre === genre) && (c.excerpt || c.original))
 }
@@ -41,6 +65,11 @@ export function pickStages(genre, count, first, source = available(genre)) {
   for (let i = pool.length - 1; i > 0; i--) {
     const j = Math.floor(Math.random() * (i + 1))
     ;[pool[i], pool[j]] = [pool[j], pool[i]]
+  }
+  // Prefer a matching scene for the opening, even if some works only have a trailer.
+  if (!first) {
+    const i = pool.findIndex((c) => c.original || c.excerpt?.timed || c.excerpt?.kind === '하이라이트')
+    if (i > 0) [pool[0], pool[i]] = [pool[i], pool[0]]
   }
   return (first ? [first, ...pool] : pool)
     .filter((c, i, list) => list.findIndex((x) => x.title === c.title) === i)

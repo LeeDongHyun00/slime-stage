@@ -1,0 +1,256 @@
+dialog:has(.shelf) .panel {
+  width: min(94vw, 580px);
+  padding: 22px 24px 26px;
+}
+.shelf .genres {
+  gap: 5px;
+}
+.shelf .genres .option {
+  font-size: clamp(14px, 3.65vw, 18px);
+  padding: 0 4px;
+  min-height: 39px;
+  white-space: nowrap;
+}
+.find-row,
+.entry-tools,
+.preview-title,
+.find-row label,
+.shelf .pack {
+  display: flex;
+  align-items: center;
+}
+.find-row {
+  gap: 12px;
+  margin: 12px 0 14px;
+}
+.find-row label {
+  border: 2px solid #e7cde5;
+  border-radius: 14px;
+  padding: 8px 12px;
+  background: #fff;
+  flex: 1;
+  min-width: 0;
+  color: #97488f;
+  gap: 8px;
+}
+.find-row input {
+  border: 0;
+  outline: none;
+  color: #552155;
+  font: inherit;
+  font-size: 16px;
+  min-width: 0;
+  flex: 1;
+}
+.find-row label:focus-within {
+  border-color: #a254db;
+}
+.shelf .manage,
+.preview-link,
+.shelf .save {
+  color: #8035a0;
+  font-size: 16px;
+  padding: 7px 0;
+}
+.shelf .manage:hover,
+.preview-link:hover,
+.credits .other-video:hover {
+  text-decoration: underline;
+}
+.catalog {
+  scrollbar-gutter: stable;
+  max-height: min(48svh, 520px);
+  padding-right: 3px;
+}
+.catalog li {
+  padding: 10px 14px 6px;
+}
+.catalog .no-results {
+  padding: 20px;
+  text-align: center;
+  font-size: 17px;
+}
+.shelf .quote {
+  line-height: 1.35;
+  gap: 10px;
+}
+.shelf .quote > span {
+  flex: 1;
+}
+.shelf .quote small {
+  color: #9a3765;
+  font-size: 15px;
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 4px 9px;
+}
+.shelf .quote em {
+  font-style: normal;
+  font-size: 12px;
+  font-weight: 400;
+  background: #f1e6ff;
+  color: #673489;
+  border-radius: 7px;
+  padding: 2px 7px;
+}
+.entry-tools {
+  border-top: 1px dashed #ebd8ed;
+  margin-top: 5px;
+  flex-wrap: wrap;
+}
+.catalog li > .entry-tools {
+  gap: 0 15px;
+}
+.entry-tools .preview-link {
+  margin-right: auto;
+  color: #7336ba;
+}
+.entry-tools .preview-link,
+.entry-tools a {
+  font-size: 14px;
+  gap: 4px;
+  min-height: 34px;
+}
+.entry-tools a:not(.save) {
+  color: #715377;
+}
+.preview-title {
+  margin: 10px 0;
+  gap: 12px;
+  justify-content: flex-start;
+  text-align: left;
+  font-size: 19px;
+}
+.preview-title .manage {
+  flex-shrink: 0;
+}
+.preview-scene .video {
+  max-height: 41svh;
+}
+.preview-scene .video:has(iframe) {
+  min-height: 200px;
+}
+.preview-scene .video video {
+  max-height: 41svh;
+}
+.preview-scene .credits {
+  font-size: 13px;
+  align-items: center;
+}
+.preview-scene .credits > span:first-child {
+  flex: 1;
+  text-align: left;
+}
+.preview-scene .line {
+  margin: 16px 0;
+}
+.preview-scene .actions button {
+  font-size: clamp(17px, 4.7vw, 21px);
+  min-height: 46px;
+  padding-inline: 18px;
+}
+.preview-scene .preview-note,
+.preview-scene > .save {
+  margin-top: 18px;
+}
+.preview-note {
+  font-size: 14px;
+}
+.shelf [role='status']:not(:empty) {
+  margin: 10px auto;
+  color: #882555;
+}
+.shelf .pack {
+  justify-content: center;
+  margin: -4px 0 6px;
+}
+.shelf-box {
+  margin: 13px 0;
+  padding: 15px;
+  border-radius: 19px;
+  background: white;
+  border: 2px solid #e9d9ee;
+  text-align: left;
+}
+.shelf-box .save {
+  display: flex;
+  width: fit-content;
+  line-height: 1.1;
+}
+.shelf-box summary {
+  cursor: pointer;
+  margin: 10px 0;
+  font-size: 16px;
+  color: #79359e;
+}
+.shelf-box pre {
+  white-space: pre-wrap;
+  font-size: 13px;
+  margin-bottom: 10px;
+}
+.shelf-box .secondary {
+  font-size: 17px;
+  min-height: 41px;
+  margin: 6px 12px 8px 0;
+}
+.credits {
+  align-items: center;
+  gap: 8px;
+}
+.credits .other-video {
+  font-size: 13px;
+  color: #7737a2;
+  text-underline-offset: 3px;
+  text-decoration: underline;
+  white-space: nowrap;
+}
+@media (max-width: 480px) {
+  dialog:has(.shelf) .panel {
+    padding: 20px 12px 26px;
+    border-radius: 24px;
+  }
+  dialog:has(.shelf) h2 {
+    font-size: 27px;
+  }
+  .shelf .genres {
+    gap: 3px;
+  }
+  .shelf .genres .option {
+    font-size: clamp(12px, 3.52vw, 15px);
+    min-height: 37px;
+  }
+  .shelf .quote {
+    font-size: 17px;
+  }
+  .shelf .quote small {
+    font-size: 14px;
+  }
+  .shelf .manage {
+    font-size: 15px;
+  }
+  .catalog li {
+    padding: 7px 10px 4px;
+  }
+  .catalog li > .entry-tools {
+    gap: 0 9px;
+  }
+  .entry-tools .preview-link,
+  .entry-tools a {
+    font-size: 13px;
+  }
+  .entry-tools a svg {
+    display: none;
+  }
+  .find-row {
+    gap: 8px;
+  }
+}
+@media (max-height: 500px) and (orientation: landscape) {
+  dialog:has(.shelf) .panel {
+    width: 85vw;
+  }
+  .catalog {
+    max-height: 42svh;
+  }
+}

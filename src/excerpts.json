@@ -1,11 +1,90 @@
 {
+  "anime-01": {
+    "id": "njxatFON6Zg",
+    "start": 0,
+    "end": 40,
+    "channel": "ONE PIECE公式YouTubeチャンネル",
+    "evidence": "원피스 공식 채널의 루피와 로 오리지널 에피소드. 대사 수록 여부 미확인.",
+    "timed": false,
+    "title": "アニメ「ONE PIECE」オリジナルエピソード／ルフィ、ロー",
+    "kind": "하이라이트"
+  },
+  "anime-02": {
+    "id": "LnXzSTxcVOA",
+    "start": 0,
+    "end": 40,
+    "timed": false,
+    "title": "[명탐정 코난: 시한장치의 마천루] 메인 예고편 공개! | 10월 2일 대개봉 | 극장판 명탐정 코난",
+    "channel": "Tooniverse-투니버스",
+    "evidence": "국내 팬 블로그에서 문구 확인 · 투니버스 극장판 예고편 · 발화 구간 미검수",
+    "kind": "예고편"
+  },
+  "anime-03": {
+    "id": "rg1XnlQ-k0U",
+    "start": 0,
+    "end": 40,
+    "channel": "東映アニメーション公式YouTubeチャンネル",
+    "evidence": "도에이 애니메이션의 더 퍼스트 슬램덩크 14번 정대만 전용 영상. 대사 수록 여부 미확인.",
+    "timed": false,
+    "title": "映画『THE FIRST SLAM DUNK』PV -THE LAST - #14【絶賛上映中】",
+    "kind": "하이라이트"
+  },
+  "anime-04": {
+    "id": "tfGocDHj-uk",
+    "start": 0,
+    "end": 40,
+    "timed": false,
+    "title": "[공식] 포켓몬 무비런 24주🎬 너로 정했다! 하이라이트",
+    "channel": "포켓몬 공식 채널 Pokémon Korea, Inc.",
+    "evidence": "인벤 게시글 제목에서 문구 확인 · 포켓몬 코리아 공식 하이라이트 · 발화 구간 미검수",
+    "kind": "하이라이트"
+  },
   "anime-05": {
     "id": "GLPVI56H9b8",
     "start": 0,
     "end": 40,
     "channel": "vizmedia",
     "evidence": "Sit Boy! | Inuyasha, Set 1 | VIZ · VIZ 공식 56초 장면. 제목이 “앉아!”의 영문판",
-    "timed": false
+    "timed": false,
+    "title": "Sit Boy! | Inuyasha, Set 1 | VIZ",
+    "kind": "하이라이트"
+  },
+  "anime-06": {
+    "id": "JYjDxZ_ct1o",
+    "start": 0,
+    "end": 40,
+    "channel": "vizmedia",
+    "evidence": "VIZ 「Moon Prism Power, Make Up」 주인공 변신 장면. 대사 수록 여부 미확인.",
+    "timed": false,
+    "title": "Moon Prism Power, Make Up | Sailor Moon | VIZ",
+    "kind": "하이라이트"
+  },
+  "anime-07": {
+    "id": "6ImI4mNKucs",
+    "start": 0,
+    "end": 40,
+    "channel": "TOHO animation チャンネル",
+    "evidence": "TOHO animation 주술회전 1기 2화 「괜찮아, 내가 최강이니까」. 목표 대사가 영상 제목과 일치.",
+    "timed": false,
+    "title": "「大丈夫 僕 最強だから」 from 『#呪術廻戦 』第1期第2話 #Jujutsukaisen #五条悟",
+    "kind": "하이라이트",
+    "alternates": [
+      {
+        "id": "9HfCEejBFqM",
+        "title": "[극장판 주술회전: 회옥∙옥절] 2차 예고편",
+        "channel": "대원미디어DAEWON"
+      }
+    ]
+  },
+  "anime-08": {
+    "id": "L9MQLhV2u2E",
+    "start": 0,
+    "end": 40,
+    "timed": false,
+    "title": "Demon Slayer -Kimetsu no Yaiba- The Movie: Mugen Train English Dub Trailer",
+    "channel": "Aniplex USA",
+    "evidence": "인벤 게시글 제목에서 문구 확인 · 애니플렉스 미국 무한열차편 영어 더빙 예고편 · 발화 구간 미검수",
+    "kind": "예고편"
   },
   "anime-09": {
     "id": "X1LUxt0KYdk",
@@ -13,7 +92,149 @@
     "end": 40,
     "channel": "GKIDS Films",
     "evidence": "\"Once you've met someone, you never really forget them.\" 💫💙 #spiritedaway #ghiblifest · 미국 배급사 공식 쇼츠 제목이 해당 대사 영문판",
-    "timed": false
+    "timed": false,
+    "title": "\"Once you've met someone, you never really forget them.\" 💫💙 #spiritedaway #ghiblifest",
+    "kind": "하이라이트"
+  },
+  "anime-10": {
+    "id": "oc0i0F_Q0go",
+    "start": 0,
+    "end": 40,
+    "timed": false,
+    "title": "DEATH NOTE Complete Series Omega Edition Blu-ray - Official Anime Trailer  - VIZ Media",
+    "channel": "vizmedia",
+    "evidence": "인벤 게시글 제목에서 문구 확인 · 비즈미디어 블루레이 예고편 · 발화 구간 미검수",
+    "kind": "예고편"
+  },
+  "anime-11": {
+    "id": "Wz-M-r5oChU",
+    "start": 0,
+    "end": 40,
+    "channel": "スタジオぴえろ【公式】",
+    "evidence": "스튜디오 피에로의 나루토 소년편 다이제스트. 대사 수록 여부 미확인.",
+    "timed": false,
+    "title": "少年篇ダイジェスト | アニメ『NARUTO-ナルト-』20周年記念 | スタジオぴえろ【公式】",
+    "kind": "하이라이트"
+  },
+  "anime-12": {
+    "id": "RMswp-8xTf8",
+    "start": 0,
+    "end": 40,
+    "timed": false,
+    "title": "[너의 이름은.] 더빙판 런칭예고편",
+    "channel": "미디어캐슬",
+    "evidence": "더쿠에서 작품 제목과 같은 문구 확인 · 미디어캐슬 더빙판 예고편 · 발화 구간 미검수",
+    "kind": "예고편"
+  },
+  "anime-13": {
+    "id": "7HdV0ahtryI",
+    "start": 0,
+    "end": 40,
+    "channel": "Netflix Japan",
+    "evidence": "넷플릭스 재팬 신세기 에반게리온 명대사 「도망치면 안 된다」. 반복 구절까지 영상 제목과 일치.",
+    "timed": false,
+    "title": "名言 - 逃げちゃダメだ、逃げちゃダメだ、逃げちゃダメだ | 新世紀エヴァンゲリオン | Netflix Japan",
+    "kind": "하이라이트"
+  },
+  "anime-14": {
+    "id": "JXVcOKppJZE",
+    "start": 0,
+    "end": 40,
+    "channel": "東映アニメーション公式YouTubeチャンネル",
+    "evidence": "도에이 애니메이션의 드래곤볼 카이 마인 부우 편 예고편. 대사 수록 여부 미확인.",
+    "timed": false,
+    "title": "4月新番組「ドラゴンボール改」(魔人ブウ編)",
+    "kind": "예고편"
+  },
+  "anime-15": {
+    "id": "nAksM2HAAqo",
+    "start": 48,
+    "end": 72,
+    "channel": "Attack on Titan Official",
+    "evidence": "진격의 거인 시즌 2 공식 오프닝. LRCLIB의 원곡 가사 시작 53.14초(https://lrclib.net/api/get/5769549)로 후렴 위치를 추정. TV 편집판의 정확한 시점은 미검수.",
+    "timed": false,
+    "title": "「進撃の巨人」Season 2ノンクレジットOP｜Linked Horizon「心臓を捧げよ！」",
+    "kind": "하이라이트"
+  },
+  "anime-16": {
+    "id": "fTaoQBXgDNo",
+    "start": 0,
+    "end": 40,
+    "channel": "Warner Bros. Japan Anime",
+    "evidence": "워너브러더스 재팬 애니메이션 「넌 이미 죽어 있다」 각국 더빙 영상. 제목의 일본어 원문과 목표 대사 일치.",
+    "timed": false,
+    "title": "「お前はもう死んでいる」各国吹き替え映像｜『北斗の拳 -FIST OF THE NORTH STAR-』",
+    "kind": "하이라이트"
+  },
+  "anime-17": {
+    "id": "lUWsR7DDevY",
+    "start": 0,
+    "end": 40,
+    "timed": false,
+    "title": "[기동전사 건담 역습의 샤아] 재개봉 Ver. 메인 예고편",
+    "channel": "미디어캐슬",
+    "evidence": "인스티즈 게시물에서 문구 확인 · 미디어캐슬 극장판 역습의 샤아 예고편 · 발화 구간 미검수",
+    "kind": "예고편"
+  },
+  "anime-18": {
+    "id": "oXkkMhCuCMg",
+    "start": 0,
+    "end": 40,
+    "timed": false,
+    "title": "Gurren Lagann Official Trailer",
+    "channel": "Aniplex USA",
+    "evidence": "인스티즈 게시물에서 문구 확인 · 애니플렉스 미국 공식 예고편 · 발화 구간 미검수",
+    "kind": "예고편"
+  },
+  "anime-19": {
+    "id": "enWGAeDN0PY",
+    "start": 0,
+    "end": 40,
+    "channel": "TOHO animation チャンネル",
+    "evidence": "TOHO animation 하이큐!! 2기 24화 「재능은 꽃피우는 것, 센스는 갈고닦는 것」. 영상 제목과 대사 일치.",
+    "timed": false,
+    "title": "「才能は開花させるもの センスは磨くもの!!!」（「#ハイキュー !!」アニメ第2期第24話より）",
+    "kind": "하이라이트"
+  },
+  "anime-20": {
+    "id": "o7Hrpy5vz4g",
+    "start": 0,
+    "end": 40,
+    "timed": false,
+    "title": "Yu-Gi-Oh! THE DARK SIDE OF DIMENSIONS",
+    "channel": "Official Yu-Gi-Oh! TRADING CARD GAME",
+    "evidence": "인벤 게시글 제목에서 문구 확인 · 유희왕 공식 카드게임 채널 극장판 소개 영상 · 발화 구간 미검수",
+    "kind": "예고편"
+  },
+  "anime-21": {
+    "id": "eTK0NAeyM3g",
+    "start": 0,
+    "end": 40,
+    "timed": false,
+    "title": "「鋼の錬金術師 嘆きの丘(ミロス)の聖なる星」4K Ultra HD Blu-ray 発売決定記念PV | 26.1.28 ON SALE",
+    "channel": "アニプレックス チャンネル",
+    "evidence": "국내 팬 블로그에서 문구 확인 · 애니플렉스 일본 극장판 미로스의 성스러운 별 홍보 영상 · 발화 구간 미검수",
+    "kind": "예고편"
+  },
+  "anime-22": {
+    "id": "E0W5sJZ2d64",
+    "start": 0,
+    "end": 40,
+    "channel": "뽀로로(Pororo)",
+    "evidence": "뽀로로 공식 1기 오프닝. 제목에 「노는 게 제일 좋아」 표기.",
+    "timed": false,
+    "title": "[뽀로로 1기] 오프닝 송♪ 노는 게 제일 좋아♪",
+    "kind": "하이라이트"
+  },
+  "anime-23": {
+    "id": "NyC13pfsUh4",
+    "start": 0,
+    "end": 40,
+    "timed": false,
+    "title": "Official Gintama the Movie Extended Trailer",
+    "channel": "vizmedia",
+    "evidence": "국내 팬 블로그에서 문구 확인 · 비즈미디어 극장판 예고편 · 발화 구간 미검수",
+    "kind": "예고편"
   },
   "anime-24": {
     "id": "5sI6MydXyWs",
@@ -21,7 +242,49 @@
     "end": 40,
     "channel": "Disney Kids",
     "evidence": "Great Buzz Infinity and Beyond Moments 💫 🚀 | Pixar's Toy Story | @disneykids · Disney Kids 공식 88초 버즈 명장면 모음. 제목에 해당 영어 문구 포함",
-    "timed": false
+    "timed": false,
+    "title": "Great Buzz Infinity and Beyond Moments 💫 🚀 | Pixar's Toy Story | @disneykids",
+    "kind": "하이라이트"
+  },
+  "anime-25": {
+    "id": "71YayXJG6xs",
+    "start": 0,
+    "end": 40,
+    "channel": "TOHO animation チャンネル",
+    "evidence": "TOHO animation 「아냐는 역시 땅콩이 좋아」 공식 쇼츠. 일본어 제목과 목표 대사 의미 일치.",
+    "timed": false,
+    "title": "★15★11月11日は #ピーナッツの日 🥜🥜アーニャはやっぱりピーナッツがすき🥜🥜     『劇場版 SPY×FAMILY CODE: White』12/22(金)公開!! #shorts",
+    "kind": "하이라이트"
+  },
+  "anime-26": {
+    "id": "aERutp4HCx0",
+    "start": 0,
+    "end": 40,
+    "timed": false,
+    "title": "BLEACH Uncut DVD Set 17 - Official Anime Trailer - VIZ Media",
+    "channel": "vizmedia",
+    "evidence": "국내 팬 블로그에서 문구 확인 · 비즈미디어 DVD 17권 예고편 · 발화 구간 미검수",
+    "kind": "예고편"
+  },
+  "anime-27": {
+    "id": "opCxPAwdB6U",
+    "start": 0,
+    "end": 40,
+    "timed": false,
+    "title": "PRINCESS MONONOKE | Official Trailer",
+    "channel": "GKIDS Films",
+    "evidence": "인벤 게시글 제목에서 문구 확인 · 미국 배급사 GKIDS 공식 예고편 · 발화 구간 미검수",
+    "kind": "예고편"
+  },
+  "anime-28": {
+    "id": "RqOZVUg_ldM",
+    "start": 0,
+    "end": 40,
+    "channel": "Netflix Korea 넷플릭스 코리아",
+    "evidence": "넷플릭스 코리아의 너에게 닿기를 시즌3 「나랑 같이 숙제하러 갈래?」 발췌. 대사 수록 여부 미확인.",
+    "timed": false,
+    "title": "13년 만에, 드디어 닿았구나. 나랑 같이 숙제하러 갈래? | 너에게 닿기를 시즌3 | 넷플릭스",
+    "kind": "하이라이트"
   },
   "anime-29": {
     "id": "-APTts60ZYU",
@@ -29,7 +292,9 @@
     "start": 0,
     "end": 24,
     "evidence": "The Lion King | Hakuna Matata · 디즈니 애니메이션 공식 뮤지컬 장면, 제목과 구절 일치. 원영상 2분 14초.",
-    "timed": false
+    "timed": false,
+    "title": "The Lion King | Hakuna Matata",
+    "kind": "하이라이트"
   },
   "anime-30": {
     "id": "TeQ_TTyLGMs",
@@ -37,79 +302,400 @@
     "start": 0,
     "end": 20,
     "evidence": "Do You Want to Build a Snowman? (From \"Frozen\"/Sing-Along) · 디즈니 음악 공식 영어 장면. 원영상 3분 22초.",
-    "timed": false
+    "timed": false,
+    "title": "Do You Want to Build a Snowman? (From \"Frozen\"/Sing-Along)",
+    "kind": "하이라이트"
+  },
+  "drama-01": {
+    "id": "d4GaQ30slGI",
+    "start": 0,
+    "end": 40,
+    "timed": false,
+    "title": "EP6-09 ❄명장면❄ \"날이 좋아서, 날이 좋지 않아서, 날이 적당해서\" 공유의 고백 | 도깨비",
+    "channel": "tvN DRAMA",
+    "evidence": "더쿠 문구 확인 · tvN DRAMA 공식 영상 제목 확인, 구간 미검증",
+    "kind": "하이라이트"
   },
   "drama-02": {
     "id": "sa0x1M-3qPg",
     "start": 0,
     "end": 40,
     "channel": "SBS 옛날 드라마 - 빽드",
-    "evidence": "레전드 명장면 애기야 가자!! #파리의연인",
-    "timed": false
+    "evidence": "레전드 명장면 애기야 가자!! #파리의연인 · 발화 시각 미확인",
+    "timed": false,
+    "title": "레전드 명장면 애기야 가자!! #파리의연인",
+    "kind": "하이라이트"
   },
   "drama-03": {
-    "id": "qIJg_yzd3Ok",
+    "id": "L4OfWOipiDM",
     "start": 0,
     "end": 40,
-    "channel": "TVING 티빙",
-    "evidence": "[미안하다, 사랑한다] 밥 먹을래, 나랑 뽀뽀할래?ㅣ#shortsㅣTVING",
-    "timed": false
+    "channel": "KBS StarTV: 인물사전",
+    "evidence": "KBS StarTV 영상 제목에 전체 대사 확인. 실제 발화 구간 미확인.",
+    "timed": false,
+    "title": "[소장각👍 드라마 #2] 임수정 '미안하다 사랑한다' - 밥 먹을래, 나랑 뽀뽀할래? 밥 먹을래, 나랑 같이 죽을래!",
+    "kind": "하이라이트",
+    "alternates": [
+      {
+        "id": "0_IE4U21tTk",
+        "title": "[EP09-01] 밥 먹을래, 나랑 살래!!! [미안하다, 사랑한다] | KBS 방송",
+        "channel": "KBS Drama"
+      }
+    ]
+  },
+  "drama-04": {
+    "id": "MIw11qoxnhU",
+    "start": 0,
+    "end": 40,
+    "timed": false,
+    "title": "커피프린스 1호점ㅣ공유느님이 가라사대 \"네가 남자건 외계인이건 상관없다\" [하루 한 씬 EP09]",
+    "channel": "MBCdrama",
+    "evidence": "더쿠 문구 확인 · MBCdrama 공식 영상 제목 확인, 구간 미검증",
+    "kind": "하이라이트"
+  },
+  "drama-05": {
+    "id": "A2vybfnWBNg",
+    "start": 0,
+    "end": 40,
+    "timed": false,
+    "title": "[EP6-02] 헬기 띄워 고백하는 구준표 클라쓰🚁 보이냐? 내 마음❤️ [꽃보다 남자] | KBS 방송",
+    "channel": "KBS Drama Classic",
+    "evidence": "더쿠 문구 확인 · 관련 영상 (KBS Drama Classic 6회 발췌), 해당 대사 수록 여부 미확인",
+    "kind": "하이라이트"
+  },
+  "drama-06": {
+    "id": "YQtgHb8tkYM",
+    "start": 0,
+    "end": 40,
+    "timed": false,
+    "title": "더 글로리 | 공식 예고편 | 넷플릭스",
+    "channel": "Netflix Korea 넷플릭스 코리아",
+    "evidence": "더쿠 문구 확인 · 관련 영상 (Netflix Korea 넷플릭스 코리아 공식 예고편), 해당 대사 수록 여부 미확인",
+    "kind": "예고편"
   },
   "drama-07": {
     "id": "ejsHZXxbSiM",
     "start": 0,
     "end": 40,
     "channel": "SBS 스브스 Drama",
-    "evidence": "이게 최선입니까? 확실해요? #시크릿가든 #SBSdrama #shorts",
-    "timed": false
+    "evidence": "이게 최선입니까? 확실해요? #시크릿가든 #SBSdrama #shorts · 발화 시각 미확인",
+    "timed": false,
+    "title": "이게 최선입니까? 확실해요? #시크릿가든 #SBSdrama #shorts",
+    "kind": "하이라이트"
   },
   "drama-08": {
     "id": "wvUQxupvMZA",
     "start": 0,
     "end": 40,
     "channel": "KBS Drama Classic",
-    "evidence": "[또숏] 누구인가? 누가 기침소리를 내었어? #shorts #궁예 #태조왕건",
-    "timed": false
+    "evidence": "[또숏] 누구인가? 누가 기침소리를 내었어? #shorts #궁예 #태조왕건 · 발화 시각 미확인",
+    "timed": false,
+    "title": "[또숏] 누구인가? 누가 기침소리를 내었어? #shorts #궁예 #태조왕건",
+    "kind": "하이라이트"
+  },
+  "drama-09": {
+    "id": "OZcn-g_48qY",
+    "start": 0,
+    "end": 40,
+    "timed": false,
+    "title": "[김주영 스페셜] 저를， 전적으로 믿으셔야 합니다. ′마왕(Erlkonig)′  SKY 캐슬(skycastle)",
+    "channel": "JTBC Drama",
+    "evidence": "더쿠 문구 확인 · JTBC Drama 영상 제목 확인, 구간 미검증",
+    "kind": "하이라이트"
   },
   "drama-10": {
     "id": "SR6rcaHZhZ4",
     "start": 0,
     "end": 40,
     "channel": "KBS Drama",
-    "evidence": "[#태양의후예] 사과할까요? 고백할까요?💓 #shorts | KBS 방송",
-    "timed": false
+    "evidence": "[#태양의후예] 사과할까요? 고백할까요?💓 #shorts | KBS 방송 · 발화 시각 미확인",
+    "timed": false,
+    "title": "[#태양의후예] 사과할까요? 고백할까요?💓 #shorts | KBS 방송",
+    "kind": "하이라이트"
   },
   "drama-11": {
     "id": "aWPmFd_XiQ8",
     "start": 0,
     "end": 40,
     "channel": "SBS 옛날 드라마 - 빽드",
-    "evidence": "\"나 너 좋아하냐?\" 문법 파괴하는 이민호 #shorts #상속자들 #이민호 #박신혜",
-    "timed": false
+    "evidence": "\"나 너 좋아하냐?\" 문법 파괴하는 이민호 #shorts #상속자들 #이민호 #박신혜 · 발화 시각 미확인",
+    "timed": false,
+    "title": "\"나 너 좋아하냐?\" 문법 파괴하는 이민호 #shorts #상속자들 #이민호 #박신혜",
+    "kind": "하이라이트"
+  },
+  "drama-12": {
+    "id": "p2GIhAlYFvc",
+    "start": 0,
+    "end": 40,
+    "timed": false,
+    "title": "[꿀드] [추노 모음ZIp] 안방을 눈물 바다로 만들었던 대길이의 눈빛연기… 장혁 명연기 모음집☆ 20200304 ㅣ KBS방송",
+    "channel": "KBS Drama Classic",
+    "evidence": "MLBPARK 문구 확인 · KBS Drama Classic 공식 영상 제목 확인, 구간 미검증",
+    "kind": "하이라이트"
   },
   "drama-13": {
     "id": "h8BCUH38Pwk",
     "start": 0,
     "end": 40,
     "channel": "디글 클래식 :Diggle Classic",
-    "evidence": "레전드 엔딩... 지안, 편안함에 이르렀나 #나의아저씨",
-    "timed": false
+    "evidence": "레전드 엔딩... 지안, 편안함에 이르렀나 #나의아저씨 · 발화 시각 미확인",
+    "timed": false,
+    "title": "레전드 엔딩... 지안, 편안함에 이르렀나 #나의아저씨",
+    "kind": "하이라이트"
+  },
+  "drama-14": {
+    "id": "oqxAJKy0ii4",
+    "start": 0,
+    "end": 40,
+    "timed": false,
+    "title": "Squid Game | Official Trailer | Netflix",
+    "channel": "Netflix",
+    "evidence": "더쿠 문구 확인 · 관련 영상 (Netflix 공식 예고편), 해당 대사 수록 여부 미확인",
+    "kind": "예고편"
+  },
+  "drama-15": {
+    "id": "KzCkdHx2zj8",
+    "start": 0,
+    "end": 40,
+    "timed": false,
+    "title": "저는 보통 변호사가 아니니까요! | 이상한 변호사 우영우 I EP01 I ENA 채널 I 매주 수, 목 오후 9시",
+    "channel": "ENA 이엔에이",
+    "evidence": "더쿠 문구 확인 · 관련 영상 (ENA 이엔에이 1회 발췌), 해당 대사 수록 여부 미확인",
+    "kind": "하이라이트",
+    "alternates": [
+      {
+        "id": "MxeXECe2t-c",
+        "title": "Extraordinary Attorney Woo | Official Trailer | Netflix [ENG SUB]",
+        "channel": "Netflix K-Content"
+      },
+      {
+        "id": "f6X66CW9XGc",
+        "title": "『ウ・ヨンウ弁護士は天才肌』オフィシャル予告編 - Netflix",
+        "channel": "Netflix Japan"
+      }
+    ]
+  },
+  "drama-16": {
+    "id": "abZch1zVXh0",
+    "start": 0,
+    "end": 40,
+    "timed": false,
+    "title": "복수, 그 후… 소신에 대가가 없는 삶을 살고 싶습니다 이태원 클라쓰(Itaewon class) 8회",
+    "channel": "JTBC Drama",
+    "evidence": "더쿠 문구 확인 · JTBC Drama 영상 제목 확인, 구간 미검증",
+    "kind": "하이라이트",
+    "alternates": [
+      {
+        "id": "-8mNjIbMrV0",
+        "title": "Why we loved Park Seo-jun in Itaewon Class [ENG SUB]",
+        "channel": "Netflix K-Content"
+      }
+    ]
   },
   "drama-17": {
     "id": "kzZt3JOWH0A",
     "start": 0,
     "end": 40,
     "channel": "JTBC Drama",
-    "evidence": "사랑에 빠진 게 죄는 아니잖아!",
-    "timed": false
+    "evidence": "사랑에 빠진 게 죄는 아니잖아! · 발화 시각 미확인",
+    "timed": false,
+    "title": "사랑에 빠진 게 죄는 아니잖아!",
+    "kind": "하이라이트"
+  },
+  "drama-18": {
+    "id": "7GGM69iVuLQ",
+    "start": 0,
+    "end": 40,
+    "timed": false,
+    "title": "EP7-1 '러브'가 생각보다 쉽소? 손 맞잡은 유진과 애신 💗 | #미스터션샤인",
+    "channel": "tvN DRAMA",
+    "evidence": "tvN DRAMA 7회 러브 장면. 대사와 발화 시각 미확인.",
+    "kind": "하이라이트",
+    "alternates": [
+      {
+        "id": "U9ZFc3dbexA",
+        "title": "EP3-12 \"러브가 무엇이요?\" 김태리 질문에 당황한 이병헌 (Feat. 동공지진) | #미스터션샤인",
+        "channel": "tvN DRAMA"
+      },
+      {
+        "id": "rPJSo4fhtRU",
+        "title": "Mr. Sunshine | Official Trailer [HD] | Netflix",
+        "channel": "Netflix Malaysia"
+      }
+    ]
+  },
+  "drama-19": {
+    "id": "Op_Iv-Kj1FI",
+    "start": 0,
+    "end": 40,
+    "timed": false,
+    "title": "[#거침킥] 고구마 호박❌ 호구마❌ 문희의 역대급 분노를 일으킨 💥전설의 호박고구마💥 | 거침없이하이킥 MBC061114방송",
+    "channel": "올끌 (All of MBClassic)",
+    "evidence": "더쿠 문구 확인 · 올끌 (All of MBClassic) 영상 제목 확인, 구간 미검증",
+    "kind": "하이라이트"
+  },
+  "drama-20": {
+    "id": "kzJF0ra667A",
+    "start": 0,
+    "end": 40,
+    "timed": false,
+    "title": "[#선덕여왕] 마지막회 | ＂덕만까지.. 70보..＂ 비담의 최후와 선덕여왕의 마지막 이야기.. #이요원 #김남길",
+    "channel": "옛드",
+    "evidence": "더쿠 · 70보를 칠십 보로 표기, 문구 확인 · 옛드 영상 제목 확인, 구간 미검증",
+    "kind": "하이라이트"
+  },
+  "drama-21": {
+    "id": "Qosfj2uv0Cs",
+    "start": 0,
+    "end": 40,
+    "timed": false,
+    "title": "[추앙 엔딩] 난 한 번은 채워지고 싶어.. 그러니깐 날 추앙해요.. 나의 해방일지(myliberationnotes) 2회 | JTBC 220410 방송",
+    "channel": "JTBC Drama",
+    "evidence": "더쿠 문구 확인 · JTBC Drama 영상 제목 확인, 구간 미검증",
+    "kind": "하이라이트",
+    "alternates": [
+      {
+        "id": "qLognncFnlw",
+        "title": "Kim Ji-won finds solace in Son Suk-ku’s kiss | My Liberation Notes Ep 11 [ENG SUB]",
+        "channel": "Netflix K-Content"
+      },
+      {
+        "id": "g3On-TtOrpE",
+        "title": "Son Suk-ku lets Kim Ji-won know just how much he likes her | My Liberation Notes Ep 15 [ENG SUB]",
+        "channel": "Netflix K-Content"
+      }
+    ]
+  },
+  "drama-22": {
+    "id": "8eFjzw0XjDo",
+    "start": 0,
+    "end": 40,
+    "channel": "옛드",
+    "timed": false,
+    "evidence": "MBC 옛드 쇼츠 ‘서진이 형 레전드 명대사’. 공식 썸네일에 ‘아프냐.. 나도 아프다..’와 ‘다모, 2003’ 모두 표기. 발화 시각 미확인.",
+    "title": "서진이 형 레전드 명대사 #shorts",
+    "kind": "하이라이트"
+  },
+  "drama-23": {
+    "id": "2bZz6p0Sv5U",
+    "start": 0,
+    "end": 40,
+    "timed": false,
+    "title": "인생이라는 거 그렇게 공평하지가 않아 #갯마을차차차 #shorts",
+    "channel": "tvN DRAMA",
+    "evidence": "tvN DRAMA 쇼츠 제목과 대사 일치. 발화 시각 미확인.",
+    "kind": "하이라이트",
+    "alternates": [
+      {
+        "id": "z66fazyp3-M",
+        "title": "Hometown Cha-Cha-Cha | Official Trailer | Netflix [ENG SUB]",
+        "channel": "Netflix K-Content"
+      },
+      {
+        "id": "jnd2RtVB980",
+        "title": "Hometown Cha-Cha-Cha | Trailer Oficial | Netflix",
+        "channel": "Netflix Brasil"
+      }
+    ]
+  },
+  "drama-24": {
+    "id": "_i-su7AzXx4",
+    "start": 0,
+    "end": 40,
+    "channel": "SBS 옛날 드라마 - 빽드",
+    "timed": false,
+    "evidence": "SBS 빽드 공식 쇼츠 ‘나하.. ㅎ떨고 힜니..?’ 60초텔레비전. 제목 유사, 시각 미확인.",
+    "title": "나하.. ㅎ떨고 힜니..? #60초텔레비전 #Shorts #빽드 #즐숏",
+    "kind": "하이라이트"
+  },
+  "drama-25": {
+    "id": "LT9ZcVpqsHc",
+    "start": 0,
+    "end": 40,
+    "timed": false,
+    "title": "[EP04] 송혜교가 발견한 오빠는? (원빈 vs 송승헌) 명대사 탄생!! 얼마면 되는데? [가을동화] | KBS 방송",
+    "channel": "KBS Drama Classic",
+    "evidence": "더쿠 문구 확인 · KBS Drama Classic 공식 영상 제목 확인, 구간 미검증",
+    "kind": "하이라이트"
   },
   "drama-26": {
     "id": "1UsHtPTdKG4",
     "start": 0,
     "end": 40,
     "channel": "옛드",
-    "evidence": "넌 학생이고 난 선생이야 #shorts",
-    "timed": false
+    "evidence": "넌 학생이고 난 선생이야 #shorts · 발화 시각 미확인",
+    "timed": false,
+    "title": "넌 학생이고 난 선생이야 #shorts",
+    "kind": "하이라이트"
+  },
+  "drama-27": {
+    "id": "fSf05ZftFNw",
+    "start": 0,
+    "end": 40,
+    "channel": "옛드",
+    "timed": false,
+    "evidence": "MBC 옛드 ‘세훈의 꿈을 꾼 지은, 지은에게 사랑을 고백하는 정민’. ‘어디서 타는 냄새 안나요?’는 연재 제목. 발화 시각 미확인.",
+    "title": "[어디서 타는 냄새 안나요?] 불새 Phoenix 세훈의 꿈을 꾼 지은, 지은에게 사랑을 고백하는 정민",
+    "kind": "하이라이트"
+  },
+  "drama-28": {
+    "id": "zEE8CoU_pJs",
+    "start": 0,
+    "end": 40,
+    "timed": false,
+    "title": "[하이라이트] JTBC 밀회 - 3/17 (월) 밤 9시 50분 첫 방송",
+    "channel": "JTBC Drama",
+    "evidence": "더쿠 문구 확인 · 관련 영상 (JTBC Drama 하이라이트), 해당 대사 수록 여부 미확인",
+    "kind": "예고편"
+  },
+  "drama-29": {
+    "id": "kuToOzEK2MU",
+    "start": 0,
+    "end": 40,
+    "timed": false,
+    "title": "\"결혼했니? 애인있어? 됐다그럼\"  #1분컷명장면 #닥터스 #shorts",
+    "channel": "SBS 옛날 드라마 - 빽드",
+    "evidence": "SBS 공식 쇼츠의 제목과 대사 일치. 발화 시각 미확인.",
+    "kind": "하이라이트",
+    "alternates": [
+      {
+        "id": "lH4rTsPF-J8",
+        "title": "닥터스 명장면 또보기 4편🔎 ＂결혼했니? 애인은?＂#김래원 #박신혜 #윤균상 #이성경 #닥터스 #SBSCatch",
+        "channel": "SBS Catch"
+      },
+      {
+        "id": "Qc2PbmIckuo",
+        "title": "명대사로 다시보는 〈닥터스〉 2편 ＂결혼했니? 애인 있어?＂ 김래원, 의사 된 박신혜와 13년 만에 재회..❣️ #닥터스 #명대사 #SBSCatch",
+        "channel": "SBS Catch"
+      }
+    ]
+  },
+  "drama-30": {
+    "id": "OTSBXrstVxk",
+    "start": 0,
+    "end": 40,
+    "timed": false,
+    "title": "[#풀하우스] 송혜교의 아~주 살~벌한 훈련ㅣKBS 방송",
+    "channel": "KBS Drama Classic",
+    "evidence": "KBS 풀하우스 발췌 장면. 대사 수록과 시각 미확인.",
+    "kind": "하이라이트",
+    "alternates": [
+      {
+        "id": "D7Yy_TkkS-A",
+        "title": "[풀 하우스] [EP01-01] 와 대박 맞죠? 내 옆자리 월드 슷타★ [FULLHOUSE2004] | KBS 방송",
+        "channel": "KBS Drama"
+      }
+    ]
+  },
+  "movie-01": {
+    "id": "HB2e_6D7SDI",
+    "start": 0,
+    "end": 40,
+    "channel": "CJ ENM",
+    "evidence": "〈극한직업〉 국제 메인 예고편 · 대사 구간 미확인",
+    "timed": false,
+    "title": "EXTREME JOB Official Int'l Main Trailer",
+    "kind": "예고편"
   },
   "movie-02": {
     "id": "oEULKpuWcRo",
@@ -117,7 +703,21 @@
     "end": 40,
     "channel": "쇼박스 SHOWBOX",
     "evidence": "공식 쇼츠 제목과 대사 일치. [관상] 내가 왕이 될 상인가? | 송강호 이정재 #shorts. oEmbed 확인, 시작부터 최대 40초. 네이버 영상 길이 53초.",
-    "timed": false
+    "timed": false,
+    "title": "[관상] 내가 왕이 될 상인가? | 송강호 이정재 #shorts",
+    "kind": "하이라이트",
+    "alternates": [
+      {
+        "id": "zWos9V2Mz4o",
+        "title": "한국 영화 역대급 등장씬 모음 | 관상 이정재 끝까지 간다 조진웅",
+        "channel": "쇼박스 SHOWBOX"
+      },
+      {
+        "id": "HC04LAdr4bw",
+        "title": "[관상 (The Face Reader)] 예고편",
+        "channel": "kinolights - 예고편 저장소"
+      }
+    ]
   },
   "movie-03": {
     "id": "IoBvH3WPOJw",
@@ -125,7 +725,223 @@
     "end": 40,
     "channel": "접속! 무비월드 : 스페셜 에디션",
     "evidence": "SBS 쇼츠 제목과 대사 일치. 한국 영화 레전드 명대사 ‘꼭 그렇게 다 가져가야만 속이 후련했냐...!’ #해바라기 #shorts #영화추천. oEmbed 확인, 시작부터 최대 40초. 네이버 영상 길이 168초.",
-    "timed": false
+    "timed": false,
+    "title": "한국 영화 레전드 명대사 \"꼭 그렇게 다 가져가야만 속이 후련했냐...!\" #해바라기 #shorts #영화추천",
+    "kind": "하이라이트"
+  },
+  "movie-04": {
+    "id": "RV2cofIAEWU",
+    "start": 0,
+    "end": 40,
+    "timed": false,
+    "title": "[5분 순삭] 잊지 못할 신세계 New World",
+    "channel": "잇츠뉴 It'sNEW",
+    "evidence": "더쿠 게시물에서 대사 문구 확인. 관련 영상은 배급사 잇츠뉴의 5분 작품 요약.",
+    "kind": "관련 영상"
+  },
+  "movie-05": {
+    "id": "pCb7xZS5j6Q",
+    "start": 0,
+    "end": 40,
+    "timed": false,
+    "title": "15년 만에 스크린으로 만난다! [타짜] 특별 영상",
+    "channel": "CJ ENM Movie",
+    "evidence": "더쿠 게시물에서 대사 문구 확인. 관련 영상은 CJ ENM의 15주년 특별 영상.",
+    "kind": "하이라이트"
+  },
+  "movie-06": {
+    "id": "iMYsEp1SMeY",
+    "start": 0,
+    "end": 30,
+    "channel": "20th Century Studios Korea",
+    "evidence": "〈곡성〉 메인 30초 예고편 · 대사 구간 미확인",
+    "timed": false,
+    "title": "곡성 哭聲 메인 30초 예고편",
+    "kind": "예고편"
+  },
+  "movie-07": {
+    "id": "G0B_XTQxW5Q",
+    "start": 0,
+    "end": 40,
+    "timed": false,
+    "title": "범죄도시의 최악의 빌런 장첸을 만나러 진실의 방으로 | 범죄도시, MBC 230611 방송",
+    "channel": "출발! 비디오여행",
+    "evidence": "더쿠 게시물에서 대사 문구 확인. 관련 영상은 MBC 출발! 비디오여행의 진실의 방 편.",
+    "kind": "하이라이트",
+    "alternates": [
+      {
+        "id": "fD9FJtGPSpg",
+        "title": "[범죄도시 (THE OUTLAWS)] 메인 예고편",
+        "channel": "kinolights - 예고편 저장소"
+      },
+      {
+        "id": "MvPaDziB-ac",
+        "title": "The Outlaws Trailer #1 | Movieclips Indie",
+        "channel": "Rotten Tomatoes Indie"
+      }
+    ]
+  },
+  "movie-08": {
+    "id": "wTNcKJhE6SQ",
+    "start": 0,
+    "end": 40,
+    "channel": "CJ ENM",
+    "evidence": "〈베테랑〉 국제 메인 예고편 · 대사 구간 미확인",
+    "timed": false,
+    "title": "VETERAN Official Int'l Main Trailer",
+    "kind": "예고편"
+  },
+  "movie-09": {
+    "id": "S7ShxQAHELg",
+    "start": 0,
+    "end": 40,
+    "timed": false,
+    "title": "[김현정의 뉴스쇼]곽경택 감독 \"유오성이 장동건 죽인게 맞냐? 친구2에 답있다\"(20131114)",
+    "channel": "박성태의 뉴스쇼",
+    "evidence": "인스티즈 게시물에서 대사 문구 확인. 관련 영상은 CBS 뉴스쇼의 곽경택 감독 인터뷰. 1편 결말과 후속작 이야기.",
+    "kind": "관련 영상"
+  },
+  "movie-10": {
+    "id": "pliylHilD_U",
+    "start": 0,
+    "end": 40,
+    "channel": "CJ ENM",
+    "evidence": "〈살인의 추억〉 국제 메인 예고편 · 대사 구간 미확인",
+    "timed": false,
+    "title": "MEMORIES OF MURDER Official Int'l Main Trailer",
+    "kind": "예고편"
+  },
+  "movie-11": {
+    "id": "3auH8hGUezI",
+    "start": 0,
+    "end": 40,
+    "timed": false,
+    "title": "검사와 깡패의 파격적인 복수극 | 내부자들 | 이병헌 조승우 백윤식 ⚡",
+    "channel": "쇼박스 SHOWBOX",
+    "evidence": "쇼박스 내부자들 장면 모음. 대사 수록과 시각 미확인.",
+    "kind": "관련 영상"
+  },
+  "movie-12": {
+    "id": "OoBM46D4aTo",
+    "start": 0,
+    "end": 40,
+    "channel": "OCN",
+    "evidence": "OCN Movies2 심야N영화 〈친절한 금자씨〉 방영 예고편 · 대사 구간 미확인",
+    "timed": false,
+    "title": "OCN Movies2 | [심야N영화] 누구보다 친절했던 그녀가 변했다! '친절한 금자씨'  4/9(일) 밤 11시",
+    "kind": "예고편",
+    "alternates": [
+      {
+        "id": "nf-vaHUojlw",
+        "title": "[골라봐야지] ＂이것이 바로 금자씨다＂ 산소 같은 이영애의 연기 변신💥 박찬욱의 마지막 복수 시리즈 ＜친절한 금자씨＞｜방구석1열｜JTBC 201129 방송",
+        "channel": "JTBC Voyage"
+      },
+      {
+        "id": "-6SYb3zsNv4",
+        "title": "Park Chan-wook's 'The Vengeance Trilogy' | Official Trailer [HD] | Oldboy, Lady Vengeance...",
+        "channel": "AsianCrush"
+      }
+    ]
+  },
+  "movie-13": {
+    "id": "p61_kYu7qYE",
+    "start": 0,
+    "end": 40,
+    "channel": "JTBC Entertainment",
+    "evidence": "방구석1열 59회 ‘김영철의 명대사 넌 나에게 모욕감을 줬어’ 제목 일치. 영화 대사 해설 영상 · 대사 구간 미확인",
+    "timed": false,
+    "title": "(패러디甲) 김영철(Kim Yeong cheol)의 명대사 ＂넌 나에게 모욕감을 줬어＂ 방구석1열(movieroom) 59회",
+    "kind": "관련 영상"
+  },
+  "movie-14": {
+    "id": "gBhnAwmaAXo",
+    "start": 0,
+    "end": 40,
+    "channel": "Film Movement",
+    "evidence": "〈박하사탕〉 이창동 감독 영화 미국 배급사 예고편 · 대사 구간 미확인",
+    "timed": false,
+    "title": "Peppermint Candy (1999) | Trailer | Lee Chang Dong",
+    "kind": "예고편"
+  },
+  "movie-15": {
+    "id": "uzgApP47dp0",
+    "start": 0,
+    "end": 40,
+    "timed": false,
+    "title": "오스카를 뒤집을 계획이 다 있었던 봉준호의 〈기생충〉 10분 요약 | 뭅뭅픽",
+    "channel": "뭅뭅",
+    "evidence": "더쿠 게시물에서 대사 문구 확인. 관련 영상은 CJ ENM 뭅뭅의 영화 요약.",
+    "kind": "관련 영상"
+  },
+  "movie-16": {
+    "id": "bLQD9N-YUQw",
+    "start": 0,
+    "end": 40,
+    "timed": false,
+    "title": "외국인들이 하정우 보고 빵 터진 사연 | 범죄와의 전쟁 | 최민식 하정우",
+    "channel": "쇼박스 SHOWBOX",
+    "evidence": "더쿠 게시물에서 대사 문구 확인. 관련 영상은 쇼박스의 출연 배우 하정우 장면 소개.",
+    "kind": "하이라이트"
+  },
+  "movie-17": {
+    "id": "4VBTWKkiLCE",
+    "start": 0,
+    "end": 40,
+    "timed": false,
+    "title": "애드리브가 반이라는 26살 조승우 레전드 연기 (※눈물주의) | 말아톤 | 조승우 김미숙",
+    "channel": "쇼박스 SHOWBOX",
+    "evidence": "인스티즈에서 확인한 두 사람의 문답을 한 문장으로 구성. 관련 영상은 쇼박스의 조승우 연기 모음.",
+    "kind": "하이라이트"
+  },
+  "movie-18": {
+    "id": "nOiGgEi9BPw",
+    "start": 0,
+    "end": 40,
+    "timed": false,
+    "title": "어떻게 사랑이 변하니.. 현실적인 여자와 순진한 남자가 만났을 때 생기는 일 [봄날은 간다] #홍진경의영화로운덕후생활 EP.97 | tvN 230526 방송",
+    "channel": "tvN Joy",
+    "evidence": "더쿠 게시물에서 대사 문구 확인. 관련 영상은 tvN Joy의 해당 대사 해설.",
+    "kind": "관련 영상"
+  },
+  "movie-19": {
+    "id": "4nud2l2VRQo",
+    "start": 0,
+    "end": 40,
+    "channel": "CJ ENM",
+    "evidence": "〈왕의 남자〉 국제 메인 예고편 · 대사 구간 미확인",
+    "timed": false,
+    "title": "KING AND THE CLOWN Official Int'l Main Trailer",
+    "kind": "예고편"
+  },
+  "movie-20": {
+    "id": "tAaBkFChaRg",
+    "start": 0,
+    "end": 40,
+    "channel": "NEON",
+    "evidence": "〈올드보이〉 미국 배급사 공식 예고편 · 대사 구간 미확인",
+    "timed": false,
+    "title": "OLDBOY - Official Trailer",
+    "kind": "예고편"
+  },
+  "movie-21": {
+    "id": "4lnyW3vIGvI",
+    "start": 0,
+    "end": 40,
+    "channel": "AsianCrush",
+    "evidence": "〈엽기적인 그녀〉 공식 예고편 · 대사 구간 미확인",
+    "timed": false,
+    "title": "My Sassy Girl - OFFICIAL TRAILER - Jun Ji-hyun Korean Rom-Com - Sentimental",
+    "kind": "예고편"
+  },
+  "movie-22": {
+    "id": "DP8kK4Xxgi8",
+    "start": 0,
+    "end": 40,
+    "timed": false,
+    "title": "[한국영화의 힘 - 부당거래] 편 full ver. 영상 공개!",
+    "channel": "뭅뭅",
+    "evidence": "더쿠 게시물에서 대사 문구 확인. 관련 영상은 CJ ENM 뭅뭅의 한국영화의 힘 편.",
+    "kind": "하이라이트"
   },
   "movie-23": {
     "id": "XxIFvOqcCU0",
@@ -133,7 +949,19 @@
     "end": 585,
     "channel": "잇츠뉴 It'sNEW",
     "evidence": "배급사 영상 ‘모두의 가슴을 뜨겁게 한 한국 재판 영화 최고 명장면, 국가란 국민입니다 | 영화 [변호인]’. https://theqoo.net/square/3542232090 에 같은 영상 ID, 9분 32초 시작과 ‘국가? 증인이 말하는 국가란 대체 뭡니까?’ 명시. 종료 시각은 문맥을 포함한 추정치.",
-    "timed": true
+    "timed": true,
+    "title": "모두의 가슴을 뜨겁게 한 한국 재판 영화 최고 명장면, \"국가란 국민입니다\" | 영화 [변호인]",
+    "kind": "대사 구간"
+  },
+  "movie-24": {
+    "id": "USJP3X2ZxLc",
+    "start": 0,
+    "end": 40,
+    "channel": "CJ ENM",
+    "evidence": "〈늑대소년〉 국제 메인 예고편 · 대사 구간 미확인",
+    "timed": false,
+    "title": "A WEREWOLF BOY - Official Int'l Main Trailer",
+    "kind": "예고편"
   },
   "movie-25": {
     "id": "F-68HqlvNvE",
@@ -141,7 +969,29 @@
     "end": 35,
     "channel": "쇼박스 SHOWBOX",
     "evidence": "제목과 대사 일치. [암살] \"그치만 알려줘야지... 우린 계속 싸우고 있다고\" | 암살 #shorts. 공식 oEmbed 성공, 네이버 동영상 메타데이터의 전체 길이 35초.",
-    "timed": false
+    "timed": false,
+    "title": "[암살] \"그치만 알려줘야지... 우린 계속 싸우고 있다고\" | 암살 #shorts",
+    "kind": "하이라이트"
+  },
+  "movie-26": {
+    "id": "Zc3W3xNHXbw",
+    "start": 0,
+    "end": 40,
+    "timed": false,
+    "title": "[하얼빈] 메인 예고편",
+    "channel": "CJ ENM Movie",
+    "evidence": "더쿠 게시물에서 대사 문구 확인. 관련 영상은 CJ ENM의 메인 예고편.",
+    "kind": "예고편"
+  },
+  "movie-27": {
+    "id": "OnlBITacRik",
+    "start": 0,
+    "end": 40,
+    "channel": "kinolights - 예고편 저장소",
+    "evidence": "〈리틀 포레스트〉 메인 예고편 · 대사 구간 미확인",
+    "timed": false,
+    "title": "[리틀 포레스트 (Little Forest)] 메인 예고편",
+    "kind": "예고편"
   },
   "movie-28": {
     "id": "DiiHl3a4ylk",
@@ -149,6 +999,28 @@
     "end": 33,
     "channel": "디글 :Diggle",
     "evidence": "tvN 쇼츠 ‘[아저씨] 너희는 내일만 보고 살지?’는 목표 문장 바로 앞 대사. oEmbed 확인, 목표 문장 포함 여부 미확인. 네이버 동영상 메타데이터의 전체 길이 33초.",
-    "timed": false
+    "timed": false,
+    "title": "[아저씨] 너희는 내일만 보고 살지?",
+    "kind": "하이라이트"
+  },
+  "movie-29": {
+    "id": "Yl0Aap0ByWs",
+    "start": 0,
+    "end": 40,
+    "channel": "엣나인필름ATNINEFILM",
+    "evidence": "〈우리들〉 배급사 메인 예고편 · 대사 구간 미확인",
+    "timed": false,
+    "title": "[우리들] 메인 예고편",
+    "kind": "예고편"
+  },
+  "movie-30": {
+    "id": "-CQHwj_MDUw",
+    "start": 0,
+    "end": 40,
+    "timed": false,
+    "title": "보는 사람 기억 조작하게 만드는 첫사랑 기억 조작남 조승우❤의 클래식｜JTBC 220109 방송",
+    "channel": "JTBC Voyage",
+    "evidence": "JTBC Voyage 클래식 조승우 장면 소개. 대사 수록과 시각 미확인.",
+    "kind": "관련 영상"
   }
 }

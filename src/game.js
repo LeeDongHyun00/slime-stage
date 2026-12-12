@@ -1,4 +1,4 @@
-import { genres, pickStages, films, available } from './clips.js'
+import { genres, pickStages, films, available, videoKind } from './clips.js'
 import {
   $,
   esc,
@@ -97,7 +97,7 @@ export function setup() {
 function begin(custom) {
   dispose(false)
   totals = Array(count).fill(0)
-  stages = custom || pickStages(genre, rounds, firstClip)
+  stages = custom || pickStages(genre, rounds, firstClip, firstClip?.translation ? films : available(genre))
   rounds = stages.length
   firstClip = null
   stage = 0
@@ -108,25 +108,23 @@ function begin(custom) {
 function watch() {
   const c = current()
   resetInput()
-  const video = c.original || c.excerpt
+
   const source = c.excerpt
     ? `<a target="_blank" rel="noopener noreferrer" href="${esc(c.video)}">${esc(c.excerpt.channel)} ${icon('ExternalLink')}</a>`
     : c.local
       ? '내 영상'
-      : c.translation
-        ? btn('credits', '원작 · ' + esc(c.credit.split(' · ')[0]), 'link')
-        : c.original
-          ? '작품 영상'
-          : '한국어 음성 연습'
-  const info = c.excerpt
-    ? c.excerpt.timed
-      ? '지정 구간'
-      : '하이라이트'
-    : (c.translation ? c.end - c.start : c.duration).toFixed(1) + '초'
+      : c.range
+        ? '이 기기에서 가져온 영상'
+        : c.translation
+          ? btn('credits', '원작 · ' + esc(c.credit.split(' · ')[0]), 'link')
+          : c.original
+            ? '작품 영상'
+            : '한국어 음성 연습'
+  const info = c.excerpt ? videoKind(c) : (c.translation ? c.end - c.start : c.duration).toFixed(1) + '초'
   page(`<section class="panel watch" data-reference="${esc(c.file)}">
     <div class="scene-heading">${badge()}${header(esc(c.title))}</div>
     <div class="screen">
-      ${video ? `<div class="video">${c.original ? `<video tabindex="-1" playsinline webkit-playsinline preload="auto" disablepictureinpicture disableremoteplayback aria-label="${esc(c.title)}"></video>` : ''}</div>` : `<div class="audio-line">${icon('VolumeX')}이 대사는 소리로만 연습해요</div>`}
+      <div class="video">${c.original ? `<video tabindex="-1" playsinline webkit-playsinline preload="auto" disablepictureinpicture disableremoteplayback aria-label="${esc(c.title)}"></video>` : ''}</div>
       <div class="credits"><span>${source}</span><span>${info}</span></div>
       <small class="video-note" role="status"></small>
     </div>
@@ -142,6 +140,11 @@ function watch() {
 }
 function choices(message = '') {
   const c = current()
+  const guidance = c.excerpt
+    ? ['관련 영상', '예고편'].includes(videoKind(c))
+      ? '이 영상에 대사가 없을 수 있어요. 화면의 한국어 대사를 읽어 주세요.'
+      : '녹음 시작을 누르고 화면의 한국어 대사를 따라 해요.'
+    : '녹음할 때 영상은 소리 없이 다시 재생돼요.'
   const canSwap =
     c.excerpt &&
     turn === 0 &&
@@ -151,7 +154,7 @@ function choices(message = '') {
     ${message ? `<p class="error">${esc(message)}</p>` : ''}
     <div class="actions">${btn('playVideo', icon('Play') + '재생', 'secondary')}
       ${btn('record', icon('Mic') + '녹음 시작', 'primary red')}</div>
-    <small class="hint">${c.excerpt ? '대사 직전에 녹음을 누르고, 화면의 한국어로 따라 해요.' : c.original ? '녹음할 때 영상은 소리 없이 다시 재생돼요.' : '예시를 듣고 같은 대사를 녹음해요.'}<br>녹음은 기기 안에서만 채점해요.</small>
+    <small class="hint">${guidance}<br>녹음은 기기 안에서만 채점해요.</small>
     ${canSwap ? btn('swap', '다른 장면 보기', 'swap link') : ''}
     ${c.excerpt && turn === 0 ? btn('changeFilm', '원음 더빙으로 바꾸기', 'swap link') : ''}`
 }
@@ -425,6 +428,7 @@ export function handleGame(act, i) {
           '작품 정보',
           `<h3>${esc(c.title)}</h3><p>${esc(c.credit)}</p><p>장면을 발췌하고 크기와 음량을 조정했어요. 여백을 맞춰 다시 인코딩하고 한국어 번역을 더했어요.</p>
       <p><a href="${esc(c.source)}" rel="noopener noreferrer" target="_blank">원본 파일 ${icon('ExternalLink')}</a> · <a href="${esc(c.licenseURL)}" rel="noopener noreferrer" target="_blank">CC BY 이용 조건 ${icon('ExternalLink')}</a></p>
+      <p><a href="${esc(c.file)}" download="${esc(c.id)}.mp4">영상 다운로드</a></p>
       ${btn('close', '닫기')}`,
         )
       break

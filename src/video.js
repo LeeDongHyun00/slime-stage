@@ -1,6 +1,49 @@
-import { $, icon } from './ui.js'
+import { $, btn, icon } from './ui.js'
 
-let clip, media, player, api, played, cue
+let clip, media, player, api, played, cue, playbackTimer
+let sources = [],
+  selected = 0,
+  mutedPlayback = false
+const sourceChoice = new Map()
+const failed = new Set()
+
+function useSource(index, autoplay) {
+  selected = index
+  sourceChoice.set(clip.id, index)
+  const source = sources[index]
+  clip = { ...clip, excerpt: source }
+  cue = source.start
+  const channel = $('.credits a')
+  if (channel) {
+    channel.href = 'https://www.youtube.com/watch?v=' + source.id + '&t=' + source.start + 's'
+    channel.textContent = source.channel + ' '
+    channel.append(icon('ExternalLink'))
+    channel.title = source.title
+  }
+  const label = $('.credits span:last-child')
+  if (label) label.textContent = source.kind
+  embed(mutedPlayback, autoplay, cue)
+}
+
+export function switchSource() {
+  if (sources.length < 2 || !clip || mutedPlayback) return
+  failed.clear()
+  played = false
+  useSource((selected + 1) % sources.length, false)
+  const button = $('[data-act=playVideo]')
+  if (button) button.innerHTML = icon('Play') + '재생'
+  status(selected ? '같은 작품의 다른 영상이에요. 대사가 다를 수 있어요.' : '기본 영상을 선택했어요.')
+}
+
+function unavailable() {
+  failed.add(selected)
+  const next = sources.findIndex((_, i) => !failed.has(i))
+  if (next >= 0) {
+    useSource(next, played)
+    status('영상이 제한되어 같은 작품의 다른 영상으로 전환했어요.')
+  } else status('이 기기에서 재생이 제한됐어요. 영상 아래 채널 링크를 확인해 주세요.')
+}
+
 // Attach the documented API to the existing official frame for time seeking.
 // Playback can still use the embed parameters if an extension blocks the API.
 function playerApi() {
@@ -45,8 +88,10 @@ function embed(muted, autoplay, start) {
       autoplay: +autoplay,
       mute: +muted,
     })
-  player?.destroy?.()
+  clearTimeout(playbackTimer)
+  const previous = player
   player = null
+  previous?.destroy?.()
   $('.video').replaceChildren(frame)
   media = frame
   playerApi()
@@ -61,8 +106,7 @@ function embed(muted, autoplay, start) {
             if (muted) target.mute()
           },
           onError: () => {
-            if (media === frame)
-              status('외부 재생이 제한됐어요. 아래 출처에서 확인하거나 다른 장면을 골라 주세요.')
+            if (media === frame && frame.isConnected) unavailable()
           },
           onAutoplayBlocked: () => {
             if (media === frame) status('자동 재생이 차단됐어요. 영상에서 재생을 허용해 주세요.')
@@ -85,15 +129,26 @@ function updateButton() {
 }
 
 export function stopVideo() {
-  player?.destroy?.()
+  clearTimeout(playbackTimer)
+  const previous = player
   player = null
+  previous?.destroy?.()
   if (media instanceof HTMLMediaElement) {
+    media.onerror =
+      media.onloadedmetadata =
+      media.onplaying =
+      media.ontimeupdate =
+      media.onpause =
+      media.onwaiting =
+        null
     media.pause()
     media.removeAttribute('src')
     media.load()
   } else media?.remove()
   media = null
   clip = null
+  sources = []
+  failed.clear()
 }
 
 export function showVideo(c) {
@@ -101,8 +156,49 @@ export function showVideo(c) {
   clip = c
   played = false
   cue = c.excerpt?.start || 0
-  if (c.excerpt) return embed(false, false, cue)
-  media = c.original ? $('.video video') : new Audio()
+  mutedPlayback = false
+  if (c.excerpt) {
+    sources = [
+      c.excerpt,
+      ...(c.excerpt.alternates || []).map((a) => ({
+        ...a,
+        start: 0,
+        end: 40,
+        kind: '대체 영상',
+        timed: false,
+      })),
+    ]
+    $('.credits .other-video')?.remove()
+    if (sources.length > 1)
+      $('.credits span:last-child').insertAdjacentHTML(
+        'beforebegin',
+        btn('switchSource', '다른 출처', 'other-video'),
+      )
+    return useSource(sourceChoice.get(c.id) || 0, false)
+  }
+  media = $('.video video')
+  if (c.range) {
+    const video = media
+    const { start, end } = c.range
+    video.onloadedmetadata = () => {
+      video.currentTime = start
+    }
+    video.onplaying = () => {
+      clearTimeout(playbackTimer)
+      playbackTimer = setTimeout(
+        () => {
+          if (media === video) video.pause()
+        },
+        Math.max(0, end - video.currentTime) * 1000,
+      )
+    }
+    video.ontimeupdate = () => {
+      if (video.currentTime >= end) video.pause()
+    }
+    video.onpause = video.onwaiting = () => {
+      if (media === video) clearTimeout(playbackTimer)
+    }
+  }
   media.onerror = () => {
     if (media?.hasAttribute('src')) status('파일을 불러오지 못했어요. 다시 재생해 주세요.')
   }
@@ -111,6 +207,7 @@ export function showVideo(c) {
 
 export function playVideo(muted = false) {
   if (!clip) return
+  mutedPlayback = muted
   status('')
   if (clip.excerpt) {
     const { id, start, end } = clip.excerpt
@@ -120,9 +217,9 @@ export function playVideo(muted = false) {
       else player.unMute()
       player.loadVideoById({ videoId: id, startSeconds: from, endSeconds: end })
     } else embed(muted, true, from)
-  } else if (!muted || clip.original) {
+  } else {
     if (media.error) media.load()
-    media.currentTime = 0
+    media.currentTime = clip.range?.start || 0
     media.muted = muted
     media.play().catch((error) => {
       if (error.name !== 'AbortError') status('이 브라우저에서 재생할 수 없어요.')

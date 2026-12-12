@@ -47,16 +47,21 @@ test('the original scene replays with audio and is visible alongside the mic', a
 })
 
 test('library opens a chosen work first, with no embedded controls or text response', async ({ page }) => {
+  await page.route('https://www.youtube-nocookie.com/**', (route) =>
+    route.fulfill({ body: '<html></html>' }),
+  )
+  await page.route('https://www.youtube.com/iframe_api', (route) => route.abort())
   await page.goto('/')
   await action(page, 'library').click()
   for (const genre of [1, 2, 3]) {
     await page.locator(`.shelf [data-i="${genre}"][data-act=library]`).click()
     await expect(page.locator('.catalog li')).toHaveCount(30)
-    await expect(page.locator('.catalog li a:first-child')).toHaveCount(30)
+    await expect(page.locator('.catalog li a[href*="youtube.com"]')).toHaveCount(30)
   }
   await page.locator('.quote').first().click()
   await action(page, 'begin').click()
   await expect(page.locator('.watch h2')).toHaveText('극한직업')
-  await expect(page.locator('iframe,video[controls],.video button')).toHaveCount(0)
+  await expect(page.locator('.watch iframe')).toHaveAttribute('src', /controls=0/)
+  await expect(page.locator('video[controls],.video button')).toHaveCount(0)
   await expect(page.locator('input,textarea')).toHaveCount(0)
 })

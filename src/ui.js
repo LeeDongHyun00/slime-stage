@@ -22,6 +22,9 @@ import {
   Clapperboard,
   Star,
   Pencil,
+  Download,
+  Search,
+  FolderInput,
 } from 'lucide'
 const icons = {
   BookOpen,
@@ -46,6 +49,9 @@ const icons = {
   Clapperboard,
   Star,
   Pencil,
+  Download,
+  Search,
+  FolderInput,
 }
 export function icon(name) {
   const svg = createElement(icons[name])

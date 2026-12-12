@@ -46,7 +46,7 @@ test('time alignment ignores quiet edges and microphone gain, rejects silence', 
 
 test('built-in video rounds have distinct corresponding film references', () => {
   for (const genre of [1, 2, 3]) {
-    assert.ok(available(genre).length >= 5)
+    assert.equal(available(genre).length, 30)
     for (const { excerpt, original } of available(genre)) {
       if (original) continue
       assert.match(excerpt.id, /^[a-zA-Z0-9_-]{11}$/)
