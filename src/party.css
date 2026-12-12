@@ -1,0 +1,184 @@
+/* Both play modes share the same stage footprint on small phones. */
+.lobby .start {
+  display: flex;
+  align-items: stretch;
+  justify-content: center;
+  gap: clamp(8px, 1.5vw, 20px);
+  background: none;
+  padding: 0;
+  width: min(88vw, 78svh, 800px);
+  box-shadow: none;
+}
+.lobby .start::before {
+  display: none;
+}
+.lobby .start button {
+  flex: 1 1 0;
+  padding-inline: 0.6em;
+  font-size: clamp(18px, min(3.7svh, 4.8vw), 40px);
+  min-height: 0;
+  letter-spacing: 0.015em;
+}
+.lobby .start .online {
+  background: linear-gradient(#a880ff, #8544d4 55%, #6222bb);
+  color: white;
+  text-shadow: 0 0.085em #481875;
+  border-color: #3c144d;
+  box-shadow:
+    inset 0 3px 0 #ebc8ff,
+    inset 0 -4px 0 #6327ba,
+    0 5px 0 -2px #4f158c,
+    0 7px 0 #3a114f,
+    0 10px 12px #29093855;
+}
+@media (max-aspect-ratio: 1/1) {
+  .lobby .start {
+    width: min(92vw, 620px);
+    min-height: clamp(54px, 8svh, 75px);
+  }
+}
+@media (max-height: 530px) and (orientation: landscape) {
+  .lobby .start {
+    width: min(90vw, max(330px, 86svh));
+    min-height: clamp(37px, 9svh, 48px);
+  }
+}
+@media (max-width: 360px) {
+  .lobby .start button {
+    font-size: 16px;
+  }
+}
+.party-progress {
+  display: flex;
+  justify-content: center;
+  gap: 6px;
+  margin: 12px auto;
+  list-style: none;
+}
+.party-progress li {
+  flex: 1;
+  min-width: 0;
+  max-width: 132px;
+  position: relative;
+  padding: 6px 3px 5px;
+  border-radius: 16px;
+  background: #f2e7f8;
+  display: grid;
+  justify-items: center;
+  align-items: center;
+  gap: 1px;
+  font-size: 15px;
+}
+.party-progress li.armed {
+  background: #e3f6eb;
+}
+.party-progress li.sent {
+  background: #fff1af;
+}
+.party-progress li > span {
+  white-space: nowrap;
+  overflow: hidden;
+  max-width: 100%;
+  text-overflow: ellipsis;
+}
+.party-progress .slime {
+  width: 37px;
+  height: 32px;
+  object-fit: contain;
+}
+.party-progress small {
+  font-size: 14px;
+  color: #71458b;
+}
+.party-progress .armed small {
+  color: #146450;
+}
+.party-progress .sent small {
+  color: #903917;
+}
+.party-progress .party-kick {
+  position: absolute;
+  right: -1px;
+  top: -4px;
+  border-radius: 50%;
+  background: #fffcf8;
+  color: #7f3a7c;
+  width: 23px;
+  height: 23px;
+  border: 1px solid #c7aacd;
+  font-size: 18px;
+}
+.party-stage .controls {
+  min-height: 78px;
+}
+.party-stage .controls .actions {
+  margin-top: 10px;
+}
+.party-stage .controls .link {
+  margin: 10px auto 0;
+  font-size: 16px;
+  color: #80359c;
+}
+.party-stage .party-status {
+  font-size: 21px;
+  color: #74267f;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  margin: 10px 0 6px;
+}
+.party-status strong {
+  font-weight: 400;
+  color: #ca1c5b;
+  font-size: 28px;
+}
+.party-stage .checking {
+  margin: 12px auto;
+}
+.party-stage .party-error:not(:empty) {
+  font-size: 15px;
+  margin: 8px auto;
+  color: #ab1c50;
+}
+.party-stage .controls .actions .red {
+  min-width: 0;
+}
+@media (max-width: 420px) {
+  .party-stage .party-progress li {
+    font-size: 14px;
+  }
+  .party-stage .party-progress small {
+    font-size: 13px;
+  }
+}
+@media (min-width: 601px) and (min-height: 591px) {
+  .panel.watch.party-stage {
+    width: min(84vw, 750px, 78svh);
+  }
+  .party-progress {
+    margin: 8px auto;
+  }
+  .party-progress li {
+    grid-template-columns: 32px minmax(0, 1fr);
+    padding: 6px;
+    column-gap: 2px;
+  }
+  .party-progress .slime {
+    grid-row: span 2;
+  }
+}
+@media (max-height: 480px) and (orientation: landscape) {
+  .party-progress {
+    margin: 7px auto;
+  }
+  .party-progress li {
+    font-size: 13px;
+  }
+  .party-progress .slime {
+    height: 24px;
+  }
+  .party-progress small {
+    font-size: 12px;
+  }
+}

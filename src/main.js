@@ -4,6 +4,8 @@ import { sound, setSound, setMusic, clearEffects } from './effects.js'
 import { showLibrary, previewClip, handleLibrary } from './library.js'
 import { setup, handleGame, dispose, chooseFirst } from './game.js'
 
+import { openParty, partyButton, routeParty } from './party.js'
+
 let effects = true
 let music = false
 function audioButtons() {
@@ -31,7 +33,10 @@ function home() {
     <div class="cast">
     ${[1, 0, 2].map((i) => `<div class="actor a${i}">${mascot({ animal: i })}</div>`).join('')}
     ${mic}</div>
-    ${btn('start', icon('Play') + '게임 시작', 'primary start')}
+    <div class="start">
+      ${btn('start', icon('Play') + '한 기기에서', 'primary')}
+      ${btn('online', icon('Users') + '친구와 함께', 'primary online')}
+    </div>
   `
   audioButtons()
 }
@@ -40,10 +45,10 @@ function help() {
     '게임 방법',
     `
   <ol class="steps">
-    <li>${icon('Users')}<div>슬라임을 골라요<small>한 기기에서 1~4명이 함께해요. 이름과 모양, 색깔을 정하고 최대 5개 무대에 도전해요.</small></div></li>
+    <li>${icon('Users')}<div>슬라임을 골라요<small>한 기기에선 1~4명, 친구와 함께는 방 코드나 초대 링크로 2~4명이 각자 접속해요.</small></div></li>
     <li>${icon('MonitorPlay')}<div>명대사를 들어요<small>재생을 누르면 대사 구간이 나와요. 일본 애니는 한글 발음을 보고 일본어로 따라 해요.</small></div></li>
-    <li>${icon('Mic')}<div>차례대로 녹음해요<small>녹음 시작을 누르면 같은 구간이 소리 없이 다시 나와요. 따라 말한 뒤 녹음 종료를 눌러요.</small></div></li>
-    <li>${icon('Trophy')}<div>공연을 즐겨요<small>모두 녹음하면 한 명씩 무대에 나와요. 발음 유사도와 리듬, 속도를 확인해 보세요!</small></div></li>
+    <li>${icon('Mic')}<div>녹음해요<small>온라인에서는 모두 녹음 준비를 누르면 동시에 시작해요. 한 기기로 놀 때는 마이크를 돌아가며 사용해요.</small></div></li>
+    <li>${icon('Trophy')}<div>공연을 즐겨요<small>마지막 녹음이 도착하면 입장 순서대로 목소리를 듣고 점수를 확인해요. 발음 유사도와 리듬, 속도를 확인해 보세요!</small></div></li>
   </ol>
   <div class="bands">${['토마토', '종이 뭉치', '박수', '별', '꽃과 색종이'].map((s, i) => `<div>${s}<small>${i * 20}~${i === 4 ? 100 : i * 20 + 19}</small></div>`).join('')}</div>
   ${btn('close', '알겠어요')}`,
@@ -54,6 +59,8 @@ document.addEventListener('click', (e) => {
   const button = e.target.closest('[data-act]')
   if (!button || button.disabled) return
   const { act, i } = button.dataset
+  if (act === 'online') return openParty(home)
+  if (act.startsWith('room-')) return partyButton(button)
   if (!['sound', 'start', 'record', 'stop', 'playVideo', 'next', 'begin'].includes(act)) sound('click')
   if (
     handleLibrary(button, (clip) => {
@@ -101,14 +108,15 @@ document.addEventListener('click', (e) => {
 })
 home()
 function openFilm() {
-  if (
-    $('.lobby') &&
-    (location.hash === '#dub' || new URLSearchParams(location.search).get('mode') === 'dub')
-  )
+  if ($('.lobby') && (location.hash === '#dub' || new URLSearchParams(location.search).get('mode') === 'dub'))
     handleGame('films')
 }
 window.addEventListener('hashchange', openFilm)
 openFilm()
+routeParty(home)
+window.addEventListener('hashchange', () => {
+  if ($('.lobby')) routeParty(home)
+})
 const route = new URLSearchParams(location.search)
 if ($('.lobby')) {
   if (route.has('clip')) previewClip(route.get('clip'))

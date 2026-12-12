@@ -1,0 +1,128 @@
+.party-review .verdict {
+  max-width: 100%;
+  justify-items: center;
+  gap: 8px;
+  padding-block: 10px;
+}
+.party-review .verdict .actions {
+  margin-bottom: 4px;
+}
+.review-skip {
+  color: #fff5fe;
+  padding: 10px 16px;
+  border-radius: 22px;
+  border: 1px solid #f3baff80;
+  background: #34104fbf;
+  font-size: 16px;
+}
+.review-wait {
+  font-size: 16px;
+  text-wrap: balance;
+  word-break: keep-all;
+}
+.party-review .review-wait {
+  color: #fff4d1;
+  padding: 7px 14px;
+  border-radius: 18px;
+  background: #34104fcc;
+}
+#results.party-ranking .review-wait {
+  margin-top: 18px;
+}
+.party-ranking em {
+  display: inline-block;
+  color: #fff;
+  background: #71319b;
+  font-size: 14px;
+  line-height: 1;
+  padding: 4px 6px;
+  margin-left: 6px;
+  font-style: normal;
+  border-radius: 9px;
+}
+.review-notice:empty {
+  display: none;
+}
+.party-review .review-notice,
+#results.party-ranking .review-notice {
+  overflow-wrap: anywhere;
+  text-shadow: none;
+  font-size: 16px;
+  margin-top: 14px;
+  color: #9d1b47;
+  background: #ffedf2;
+  border-radius: 14px;
+  padding: 8px 12px;
+}
+@media (max-width: 380px), (max-height: 420px) {
+  .party-review .actions,
+  .party-ranking .actions {
+    gap: 10px;
+  }
+  .party-review .actions button,
+  .party-ranking .actions button {
+    font-size: 17px;
+    padding-inline: 12px;
+  }
+  .party-review .verdict {
+    gap: 5px;
+    padding-block: 6px;
+  }
+  .party-review .review-wait,
+  .party-ranking .review-wait {
+    font-size: 14px;
+  }
+}
+
+/* Ranking has no top toolbar, so its space can go back to the player list. */
+.game:has(.party-ranking) {
+  padding-block: max(14px, env(safe-area-inset-top)) max(19px, env(safe-area-inset-bottom));
+}
+@media (max-height: 690px) {
+  .party-ranking .trophy {
+    font-size: 36px;
+  }
+  #results.party-ranking ol {
+    margin: 11px 0 15px;
+  }
+  #results.party-ranking li {
+    margin: 6px 0;
+    padding: 6px 9px;
+    gap: 6px;
+  }
+  #results.party-ranking span {
+    min-width: 0;
+    font-size: 15px;
+    line-height: 1.2;
+    word-break: break-all;
+  }
+  #results.party-ranking img {
+    width: 32px;
+  }
+  #results.party-ranking strong {
+    font-size: 20px;
+  }
+}
+@media (min-width: 500px) and (max-height: 490px) and (orientation: landscape) {
+  .game #results.party-ranking {
+    display: grid;
+    width: min(94vw, 760px);
+    grid-template-columns: minmax(144px, 1fr) minmax(0, 2fr);
+    column-gap: 18px;
+    align-items: center;
+    font-size: 17px;
+  }
+  #results.party-ranking ol {
+    grid-area: 1 / 2 / 7 / 3;
+    margin: 0;
+  }
+  #results.party-ranking .actions {
+    margin-top: 12px;
+    flex-direction: column;
+  }
+  #results.party-ranking .actions button {
+    min-height: 40px;
+    width: 100%;
+    font-size: 17px;
+  }
+}

@@ -6,6 +6,7 @@
     "test": "node --test tests/*.test.js",
     "dev": "vite --host 0.0.0.0 --port 3000 --strictPort",
     "build": "vite build --base=./",
+    "build:worker": "node art/build-worker.mjs",
     "e2e": "playwright test"
   },
   "type": "module",
