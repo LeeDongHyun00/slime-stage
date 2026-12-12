@@ -1,9 +1,10 @@
-import { genres, pickStages, films, available, videoKind } from './clips.js'
+import { genres, pickStages, films, available, hasScene, videoKind } from './clips.js'
 import {
   $,
   esc,
   btn,
   icon,
+  dialogue,
   round,
   page,
   modal,
@@ -46,10 +47,6 @@ const numbers = (act, n, active, unit) =>
 const back = round('home', 'ArrowLeft', '뒤로')
 const header = (title) => `<h2>${title}</h2>`
 const badge = () => `<div class="badge">${icon('Star')} 스테이지 ${stage + 1} / ${rounds}</div>`
-const line =
-  () => `<div class="line"><div class="target" lang="${current().translation ? 'en' : 'ko'}">${esc(current().line)}</div>
-${current().translation ? `<small>${esc(current().translation)}</small>` : ''}</div>`
-
 let firstClip
 export function chooseFirst(clip) {
   firstClip = clip
@@ -58,6 +55,9 @@ export function chooseFirst(clip) {
 }
 export function setup() {
   const p = players[editing]
+  const pool = firstClip?.translation ? films : available(genre)
+  const limit = Math.min(5, pool.length + (firstClip && !hasScene(firstClip) ? 1 : 0))
+  rounds = Math.min(rounds, limit)
   page(
     `<section class="panel setup">
     ${header('게임 준비')}
@@ -65,7 +65,7 @@ export function setup() {
     <div class="settings">
     ${firstClip ? btn('clearFirst', '첫 무대 · ' + esc(firstClip.title) + icon('X'), 'first-choice', 'aria-label="첫 무대 선택 해제"') : ''}
       <div><h3>${icon('Users')} 플레이어</h3><div class="options">${numbers('count', 4, count, '명')}</div></div>
-      <div><h3>${icon('Clapperboard')} 스테이지</h3><div class="options">${numbers('rounds', 5, rounds, '')}</div></div>
+      <div><h3>${icon('Clapperboard')} 스테이지</h3><div class="options">${numbers('rounds', limit, rounds, '')}</div></div>
     </div>
     <div class="avatars">${players
       .slice(0, count)
@@ -80,7 +80,7 @@ export function setup() {
       </div>
     </div>
     <div class="actions launch">
-    ${btn('begin', firstClip ? '선택한 대사 시작' : icon('Play') + '한국어 명대사')}
+    ${btn('begin', firstClip ? '선택한 대사 시작' : icon('Play') + '명대사 시작')}
     ${!firstClip && !genre ? btn('films', icon('MonitorPlay') + '원음 더빙', 'secondary') : ''}
     </div>
     <div class="sources">${btn('local', icon('Clapperboard') + '내 영상으로 시작', 'link')}</div>
@@ -109,17 +109,19 @@ function watch() {
   const c = current()
   resetInput()
 
-  const source = c.excerpt
-    ? `<a target="_blank" rel="noopener noreferrer" href="${esc(c.video)}">${esc(c.excerpt.channel)} ${icon('ExternalLink')}</a>`
-    : c.local
-      ? '내 영상'
-      : c.range
-        ? '이 기기에서 가져온 영상'
-        : c.translation
-          ? btn('credits', '원작 · ' + esc(c.credit.split(' · ')[0]), 'link')
-          : c.original
-            ? '작품 영상'
-            : '한국어 음성 연습'
+  const source = !hasScene(c)
+    ? c.ja
+      ? '일본어 발음 예시'
+      : '한국어 발음 예시'
+    : c.excerpt
+      ? `<a target="_blank" rel="noopener noreferrer" href="${esc(c.video)}">${esc(c.excerpt.channel)} ${icon('ExternalLink')}</a>`
+      : c.local
+        ? '내 영상'
+        : c.range
+          ? '이 기기에서 가져온 영상'
+          : c.translation
+            ? btn('credits', '원작 · ' + esc(c.credit.split(' · ')[0]), 'link')
+            : '작품 영상'
   const info = c.excerpt ? videoKind(c) : (c.translation ? c.end - c.start : c.duration).toFixed(1) + '초'
   page(`<section class="panel watch" data-reference="${esc(c.file)}">
     <div class="scene-heading">${badge()}${header(esc(c.title))}</div>
@@ -129,7 +131,7 @@ function watch() {
       <small class="video-note" role="status"></small>
     </div>
     <div class="dub">
-      ${line()}
+      ${dialogue(c)}
       <div class="player">${icon('Mic')} ${name(turn)} 차례</div>
       <div class="controls" aria-live="polite"></div>
     </div>
@@ -140,16 +142,17 @@ function watch() {
 }
 function choices(message = '') {
   const c = current()
-  const guidance = c.excerpt
-    ? ['관련 영상', '예고편'].includes(videoKind(c))
-      ? '이 영상에 대사가 없을 수 있어요. 화면의 한국어 대사를 읽어 주세요.'
-      : '녹음 시작을 누르고 화면의 한국어 대사를 따라 해요.'
-    : '녹음할 때 영상은 소리 없이 다시 재생돼요.'
+  const guidance = !hasScene(c)
+    ? '대사 구간을 확인하지 못해 발음 예시로 연습해요.'
+    : c.ja
+      ? '한글 발음을 참고해 일본어로 따라 해요.'
+      : c.excerpt?.language === 'en'
+        ? '영어 장면을 보고 화면의 한국어 대사로 녹음해요.'
+        : '녹음할 때 같은 구간을 소리 없이 다시 재생해요.'
   const canSwap =
     c.excerpt &&
     turn === 0 &&
-    (stage + 1 < stages.length ||
-      available(genre).some((row) => !stages.some((s) => s.title === row.title)))
+    (stage + 1 < stages.length || available(genre).some((row) => !stages.some((s) => s.title === row.title)))
   $('.controls').innerHTML = `
     ${message ? `<p class="error">${esc(message)}</p>` : ''}
     <div class="actions">${btn('playVideo', icon('Play') + '재생', 'secondary')}
@@ -182,8 +185,7 @@ async function finishRecording(result) {
   const active = () => token === session
   const progress = (message) => {
     if (active())
-      $('.controls').innerHTML =
-        `<p class="checking">${esc(message)}</p>${btn('retry', '다시 녹음', 'link')}`
+      $('.controls').innerHTML = `<p class="checking">${esc(message)}</p>${btn('retry', '다시 녹음', 'link')}`
   }
   take = result
   progress('대사와 리듬을 비교하고 있어요…')
@@ -216,7 +218,7 @@ async function record() {
   const c = current()
   const box = $('.controls')
   pauseForMic()
-  const duration = c.excerpt ? c.excerpt.end - c.excerpt.start : c.duration
+  const duration = c.excerpt?.timed ? c.excerpt.end - c.excerpt.start : c.duration
   box.innerHTML = '<p>마이크를 준비하고 있어요…</p>' + btn('retry', '취소', 'link')
   try {
     const recorder = await startTake({

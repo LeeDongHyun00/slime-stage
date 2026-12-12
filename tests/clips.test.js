@@ -4,8 +4,9 @@ import { readFileSync } from 'node:fs'
 import { clips, films, available, pickStages } from '../src/clips.js'
 import { features, acousticScore } from '../src/scoring/acoustic.js'
 
-test('90 Korean practice lines have a documented phrase and an audio reference', () => {
+test('90 practice lines have a documented phrase and an audio reference', () => {
   assert.equal(clips.length, 90)
+  assert.equal(clips.filter((c) => c.lang === 'ja').length, 26)
   assert.equal(new Set(clips.map((c) => c.id)).size, 90)
   for (const genre of [1, 2, 3]) {
     const rows = clips.filter((c) => c.genre === genre)
@@ -14,7 +15,14 @@ test('90 Korean practice lines have a documented phrase and an audio reference',
     for (const c of rows) {
       assert.ok(c.verified && c.source.startsWith('https://'))
       assert.ok(c.video.startsWith('https://'))
-      assert.match(c.line, /[가-힣]/)
+      if (c.lang === 'ja') {
+        assert.equal(c.genre, 1)
+        assert.doesNotMatch(c.line, /[가-힣]/)
+        assert.match(c.line, /[ぁ-ヺ一-龥]/)
+        assert.match(c.reading, /[가-힣]/)
+        assert.match(c.searchLine, /[가-힣]/)
+        if (c.excerpt?.timed) assert.equal(c.excerpt.language, 'ja')
+      } else assert.match(c.line, /[가-힣]/)
       assert.ok(c.duration > 0 && c.duration < 9)
       const file = readFileSync('public/' + c.file)
       assert.ok(file.includes('mp4a'), c.id)
@@ -46,9 +54,10 @@ test('time alignment ignores quiet edges and microphone gain, rejects silence', 
 
 test('built-in video rounds have distinct corresponding film references', () => {
   for (const genre of [1, 2, 3]) {
-    assert.equal(available(genre).length, 30)
+    assert.ok(available(genre).length >= 5)
     for (const { excerpt, original } of available(genre)) {
       if (original) continue
+      assert.equal(excerpt.timed, true)
       assert.match(excerpt.id, /^[a-zA-Z0-9_-]{11}$/)
       assert.ok(excerpt.start >= 0 && excerpt.end > excerpt.start && excerpt.end - excerpt.start <= 40)
       assert.ok(excerpt.channel && excerpt.evidence)

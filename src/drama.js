@@ -35,6 +35,7 @@ export const drama = [
   {
     title: '꽃보다 남자',
     line: '흰 천과 바람만 있으면 어디든 갈 수 있어.',
+    spoken: '하얀 천이랑 바람만 있으면 어디든 갈 수 있어.',
     source: 'https://theqoo.net/square/2700589585',
     verified: true,
     video: 'https://www.youtube.com/watch?v=A2vybfnWBNg',
@@ -61,6 +62,7 @@ export const drama = [
   {
     title: '태조 왕건',
     line: '누가 기침 소리를 내었는가?',
+    spoken: '지금 누가 기침 소리를 내었어?',
     source: 'https://theqoo.net/square/3970345575',
     verified: true,
     video: 'https://www.youtube.com/watch?v=8nZg_J_PeOw',
@@ -189,6 +191,7 @@ export const drama = [
   {
     title: '모래시계',
     line: '나 지금 떨고 있니?',
+    spoken: '나 떨고 있니?',
     source: 'https://theqoo.net/square/3574780860',
     verified: true,
     video: 'https://www.youtube.com/watch?v=9d1n65VZl84',
@@ -213,6 +216,7 @@ export const drama = [
   {
     title: '불새',
     line: '어디서 타는 냄새 안 나요?',
+    spoken: '뭐 타는 냄새 안 나요?',
     source: 'https://theqoo.net/square/4020050872',
     verified: true,
     video: 'https://www.youtube.com/watch?v=FiexLYeIxw0',

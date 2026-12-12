@@ -1,5 +1,5 @@
 dialog:has(.shelf) .panel {
-  width: min(94vw, 580px);
+  width: min(94vw, 580px, calc(100vw - 22px));
   padding: 22px 24px 26px;
 }
 .shelf .genres {
@@ -53,8 +53,7 @@ dialog:has(.shelf) .panel {
   padding: 7px 0;
 }
 .shelf .manage:hover,
-.preview-link:hover,
-.credits .other-video:hover {
+.preview-link:hover {
   text-decoration: underline;
 }
 .catalog {
@@ -198,13 +197,6 @@ dialog:has(.shelf) .panel {
   align-items: center;
   gap: 8px;
 }
-.credits .other-video {
-  font-size: 13px;
-  color: #7737a2;
-  text-underline-offset: 3px;
-  text-decoration: underline;
-  white-space: nowrap;
-}
 @media (max-width: 480px) {
   dialog:has(.shelf) .panel {
     padding: 20px 12px 26px;
@@ -253,4 +245,23 @@ dialog:has(.shelf) .panel {
   .catalog {
     max-height: 42svh;
   }
+}
+.shelf .quote em.matched {
+  background: #dcf8f0;
+  color: #116654;
+}
+.shelf .quote .reading {
+  font-size: 15px;
+  text-wrap: initial;
+}
+.shelf .quote [lang='ja'] {
+  display: block;
+  text-wrap: initial;
+  margin-top: 4px;
+}
+.preview-scene .target[lang='ja'] {
+  font-size: clamp(18px, 4.7vw, 23px);
+}
+.preview-scene .slate strong {
+  font-size: clamp(23px, 6.8vw, 31px);
 }

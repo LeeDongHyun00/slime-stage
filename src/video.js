@@ -1,51 +1,61 @@
-import { $, btn, icon } from './ui.js'
+import { $, esc, icon } from './ui.js'
+import { hasScene } from './clips.js'
 
-let clip, media, player, api, played, cue, playbackTimer
-let sources = [],
-  selected = 0,
-  mutedPlayback = false
-const sourceChoice = new Map()
-const failed = new Set()
+let clip, media, player, api, playbackTimer, watchdog, guide, audioOnly
 
-function useSource(index, autoplay) {
-  selected = index
-  sourceChoice.set(clip.id, index)
-  const source = sources[index]
-  clip = { ...clip, excerpt: source }
-  cue = source.start
-  const channel = $('.credits a')
-  if (channel) {
-    channel.href = 'https://www.youtube.com/watch?v=' + source.id + '&t=' + source.start + 's'
-    channel.textContent = source.channel + ' '
-    channel.append(icon('ExternalLink'))
-    channel.title = source.title
+function status(text) {
+  const hint = $('.video-note')
+  if (hint) hint.textContent = text
+}
+
+function timecode(seconds) {
+  return Math.floor(seconds / 60) + ':' + String(Math.floor(seconds % 60)).padStart(2, '0')
+}
+
+// The idle screen is part of the game. A playing iframe is never cropped or covered.
+function slate() {
+  const box = $('.video')
+  if (!box || !clip?.excerpt) return
+  const { start, end } = clip.excerpt
+  const label = audioOnly ? (clip.ja ? '일본어 발음 연습' : '우리말 발음 연습') : '명대사 상영관'
+  const detail = audioOnly ? clip.duration.toFixed(1) + '초' : timecode(start) + ' – ' + timecode(end)
+  box.classList.add('cinema')
+  box.innerHTML = `<div class="slate" aria-label="${label}">
+    <div class="projection">${icon(audioOnly ? 'Volume2' : 'Clapperboard')} ${label}</div>
+    <strong>${esc(clip.title)}</strong>
+    <div class="cue-time">${detail}</div>
+  </div>`
+}
+
+function clearPlayback() {
+  clearTimeout(playbackTimer)
+  clearTimeout(watchdog)
+  const previous = player
+  player = null
+  const node = media
+  media = null
+  // Set media to null first. A late end event must never affect the next turn.
+  previous?.destroy?.()
+  if (node instanceof HTMLIFrameElement) node.remove()
+  if (node instanceof HTMLMediaElement) {
+    node.onerror =
+      node.onloadedmetadata =
+      node.onplaying =
+      node.ontimeupdate =
+      node.onpause =
+      node.onwaiting =
+        null
+    node.pause()
+    node.removeAttribute('src')
+    node.load()
   }
-  const label = $('.credits span:last-child')
-  if (label) label.textContent = source.kind
-  embed(mutedPlayback, autoplay, cue)
 }
 
-export function switchSource() {
-  if (sources.length < 2 || !clip || mutedPlayback) return
-  failed.clear()
-  played = false
-  useSource((selected + 1) % sources.length, false)
-  const button = $('[data-act=playVideo]')
-  if (button) button.innerHTML = icon('Play') + '재생'
-  status(selected ? '같은 작품의 다른 영상이에요. 대사가 다를 수 있어요.' : '기본 영상을 선택했어요.')
+function resetFrame() {
+  clearPlayback()
+  slate()
 }
 
-function unavailable() {
-  failed.add(selected)
-  const next = sources.findIndex((_, i) => !failed.has(i))
-  if (next >= 0) {
-    useSource(next, played)
-    status('영상이 제한되어 같은 작품의 다른 영상으로 전환했어요.')
-  } else status('이 기기에서 재생이 제한됐어요. 영상 아래 채널 링크를 확인해 주세요.')
-}
-
-// Attach the documented API to the existing official frame for time seeking.
-// Playback can still use the embed parameters if an extension blocks the API.
 function playerApi() {
   if (window.YT?.Player) return Promise.resolve(window.YT)
   if (!api)
@@ -59,13 +69,22 @@ function playerApi() {
   return api
 }
 
-function status(text) {
-  const hint = $('.video-note')
-  if (hint) hint.textContent = text
+function updateButton(label = '다시 듣기') {
+  const button = $('[data-act=playVideo]')
+  if (button) button.innerHTML = icon('RotateCcw') + label
 }
 
-function embed(muted, autoplay, start) {
-  const { id, end } = clip.excerpt
+function unavailable() {
+  // A generic trailer or another language is never substituted for the line.
+  audioOnly = true
+  resetFrame()
+  updateButton('발음 듣기')
+  status('이 기기에서 영상이 열리지 않아요. 발음 예시로 연습할 수 있어요.')
+}
+
+function embed(muted) {
+  clearPlayback()
+  const { id, start, end } = clip.excerpt
   const frame = document.createElement('iframe')
   frame.title = clip.title + ' · ' + clip.excerpt.channel
   frame.allow = 'autoplay; encrypted-media'
@@ -82,40 +101,65 @@ function embed(muted, autoplay, start) {
       fs: 0,
       rel: 0,
       playsinline: 1,
-      hl: 'ko',
+      hl: clip.lang || 'ko',
       start: Math.floor(start),
-      end,
-      autoplay: +autoplay,
+      end: Math.ceil(end),
+      autoplay: 1,
       mute: +muted,
     })
-  clearTimeout(playbackTimer)
-  const previous = player
-  player = null
-  previous?.destroy?.()
-  $('.video').replaceChildren(frame)
   media = frame
+  const active = () => frame === media && frame.isConnected
+  const duration = (end - start) * 1000
+  const finish = () => {
+    if (active()) resetFrame()
+  }
+  // The URL also carries both cue boundaries if the IFrame API is blocked.
+  watchdog = setTimeout(finish, duration + 12000)
+  frame.onerror = () => {
+    if (active()) unavailable()
+  }
+  $('.video').replaceChildren(frame)
   playerApi()
     .then((YT) => {
-      if (!YT || frame !== media || !frame.isConnected) return
+      if (!YT || !active()) return
+      let aligned = false
+      function checkTime() {
+        if (!active()) return
+        const time = player?.getCurrentTime?.()
+        if (Number.isFinite(time) && time >= end - 0.03) return finish()
+        playbackTimer = setTimeout(checkTime, 75)
+      }
       new YT.Player(frame, {
         host: 'https://www.youtube-nocookie.com',
         events: {
           onReady: ({ target }) => {
-            if (media !== frame) return
+            if (!active()) return
             player = target
             if (muted) target.mute()
           },
           onError: () => {
-            if (media === frame && frame.isConnected) unavailable()
+            if (active()) unavailable()
           },
           onAutoplayBlocked: () => {
-            if (media === frame) status('자동 재생이 차단됐어요. 영상에서 재생을 허용해 주세요.')
+            if (!active()) return
+            if (muted) return finish()
+            status('브라우저가 재생을 멈췄어요. 아래 다시 듣기를 눌러 주세요.')
           },
-          onStateChange: ({ data }) => {
-            if (media === frame && data === 1) {
-              played = true
-              updateButton()
+          onStateChange: ({ data, target }) => {
+            if (!active()) return
+            if (data === 0) return finish()
+            clearTimeout(playbackTimer)
+            if (data !== 1) return
+            player = target
+            // YouTube sometimes seeks to a keyframe before the requested line.
+            const current = target.getCurrentTime?.()
+            if (!aligned && Number.isFinite(current) && current < start - 0.2) {
+              aligned = true
+              target.seekTo?.(start, true)
             }
+            clearTimeout(watchdog)
+            watchdog = setTimeout(finish, duration + 6000)
+            checkTime()
           },
         },
       })
@@ -123,58 +167,30 @@ function embed(muted, autoplay, start) {
     .catch(() => {})
 }
 
-function updateButton() {
-  const button = $('[data-act=playVideo]')
-  if (played && button) button.innerHTML = icon('RotateCcw') + '다시 듣기'
+function stopGuide() {
+  if (guide) {
+    guide.onended = guide.onerror = null
+    guide.pause()
+    guide = null
+  }
+  $('.slate')?.classList.remove('speaking')
 }
 
 export function stopVideo() {
-  clearTimeout(playbackTimer)
-  const previous = player
-  player = null
-  previous?.destroy?.()
-  if (media instanceof HTMLMediaElement) {
-    media.onerror =
-      media.onloadedmetadata =
-      media.onplaying =
-      media.ontimeupdate =
-      media.onpause =
-      media.onwaiting =
-        null
-    media.pause()
-    media.removeAttribute('src')
-    media.load()
-  } else media?.remove()
-  media = null
+  stopGuide()
+  clearPlayback()
   clip = null
-  sources = []
-  failed.clear()
 }
 
 export function showVideo(c) {
   stopVideo()
   clip = c
-  played = false
-  cue = c.excerpt?.start || 0
-  mutedPlayback = false
+  audioOnly = !hasScene(c)
+  status('')
   if (c.excerpt) {
-    sources = [
-      c.excerpt,
-      ...(c.excerpt.alternates || []).map((a) => ({
-        ...a,
-        start: 0,
-        end: 40,
-        kind: '대체 영상',
-        timed: false,
-      })),
-    ]
-    $('.credits .other-video')?.remove()
-    if (sources.length > 1)
-      $('.credits span:last-child').insertAdjacentHTML(
-        'beforebegin',
-        btn('switchSource', '다른 출처', 'other-video'),
-      )
-    return useSource(sourceChoice.get(c.id) || 0, false)
+    slate()
+    if (!audioOnly) playerApi()
+    return
   }
   media = $('.video video')
   if (c.range) {
@@ -207,16 +223,25 @@ export function showVideo(c) {
 
 export function playVideo(muted = false) {
   if (!clip) return
-  mutedPlayback = muted
   status('')
-  if (clip.excerpt) {
-    const { id, start, end } = clip.excerpt
-    const from = muted ? cue : start
-    if (player?.loadVideoById) {
-      if (muted) player.mute()
-      else player.unMute()
-      player.loadVideoById({ videoId: id, startSeconds: from, endSeconds: end })
-    } else embed(muted, true, from)
+  stopGuide()
+  if (audioOnly) {
+    if (muted) return
+    const audio = (guide = new Audio(clip.file))
+    $('.slate')?.classList.add('speaking')
+    audio.onended = stopGuide
+    audio.play().catch(() => {
+      if (audio === guide) {
+        stopGuide()
+        status('예시 음성을 불러오지 못했어요.')
+      }
+    })
+  } else if (clip.excerpt) {
+    if (player?.loadVideoById && !muted) {
+      const { id, start, end } = clip.excerpt
+      player.unMute()
+      player.loadVideoById({ videoId: id, startSeconds: start, endSeconds: end })
+    } else embed(muted)
   } else {
     if (media.error) media.load()
     media.currentTime = clip.range?.start || 0
@@ -225,23 +250,12 @@ export function playVideo(muted = false) {
       if (error.name !== 'AbortError') status('이 브라우저에서 재생할 수 없어요.')
     })
   }
-  played = true
   updateButton()
 }
 
-// Cue a little before the line when the player taps during an untimed highlight.
 export function pauseForMic() {
-  if (clip.excerpt) {
-    const t = player?.getCurrentTime?.()
-    if (!clip.excerpt.timed && player?.getPlayerState?.() === 1 && Number.isFinite(t))
-      cue = Math.max(clip.excerpt.start, Math.min(clip.excerpt.end - 1, t - 1.5))
-    if (player?.pauseVideo) player.pauseVideo()
-    else media?.remove()
-  } else media?.pause()
+  stopGuide()
+  if (clip?.excerpt) resetFrame()
+  else media?.pause()
 }
-export function endDub() {
-  if (clip?.excerpt) {
-    if (player?.pauseVideo) player.pauseVideo()
-    else media?.remove()
-  } else media?.pause()
-}
+export const endDub = pauseForMic

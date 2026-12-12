@@ -1132,7 +1132,7 @@ body:has(.performance) .scenery {
   }
 }
 
-/* Keep the picture mounted through listening, capture and comparison. */
+/* Preserve the same frame size when switching between the slate and the excerpt. */
 .video iframe {
   border: 0;
   display: block;
@@ -1202,17 +1202,6 @@ body:has(.performance) .scenery {
   font-size: 14px;
   text-decoration: underline;
   text-underline-offset: 3px;
-}
-.audio-line {
-  background: #f2e4ff;
-  border-radius: 18px;
-  margin: 16px 0 8px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 12px;
-  padding: 32px 10px;
-  font-size: 18px;
 }
 .video-note {
   margin: 8px auto;
@@ -1356,5 +1345,99 @@ body:has(.performance) .scenery {
 @media (min-width: 601px) and (min-height: 591px) and (max-height: 780px) {
   .game:has(.setup) {
     padding: 16px 12px 22px;
+  }
+}
+
+@font-face {
+  font-family: StageJapanese;
+  font-weight: 700;
+  font-display: swap;
+  src: url('/japanese.woff') format('woff');
+}
+[lang='ja'] {
+  font:
+    700 1em/1.45 StageJapanese,
+    'Hiragino Sans',
+    'Yu Gothic',
+    sans-serif;
+  word-break: normal;
+  line-break: strict;
+  text-wrap: balance;
+}
+.reading {
+  display: block;
+  color: #834296;
+  line-height: 1.35;
+  text-wrap: balance;
+  margin: 5px 0 0;
+  font-size: clamp(16px, 2.15vh, 19px);
+}
+.watch .line .reading {
+  font-size: clamp(16px, 2.15vh, 19px);
+}
+.video.cinema {
+  min-height: 200px;
+  background: #170923;
+}
+.slate {
+  align-self: stretch;
+  justify-self: stretch;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  background:
+    linear-gradient(180deg, #24043155, #57125b33 50%, #18042277),
+    radial-gradient(ellipse at bottom center, #66218bbf, #22043aaf 53%, transparent 77%),
+    url('/stage.webp') center/100% 100%;
+  color: #fffdf1;
+  gap: clamp(10px, 1.65vh, 18px);
+  text-shadow: 0 2px 3px #1b0228;
+  padding-inline: 9%;
+}
+.slate strong {
+  font-size: clamp(23px, 4.5vh, 42px);
+  font-weight: 400;
+  text-wrap: balance;
+  line-height: 1.2;
+}
+.projection {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  color: #ffe58d;
+  font-size: clamp(15px, 2vh, 20px);
+}
+.projection svg {
+  font-size: 1.2em;
+}
+.cue-time {
+  padding: 5px 13px 4px;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.06em;
+  font-size: 15px;
+  background: #270834aa;
+  border-radius: 20px;
+  border: 1px solid #ffdfa858;
+}
+.slate.speaking .projection {
+  color: #7efff4;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .speaking .projection svg {
+    animation: voice-level 0.55s ease-in-out infinite alternate;
+  }
+  @keyframes voice-level {
+    to {
+      transform: scale(1.3);
+    }
+  }
+}
+@media (max-width: 600px) {
+  .slate strong {
+    font-size: clamp(23px, 6.8vw, 32px);
+  }
+  .watch .target[lang='ja'] {
+    font-size: clamp(18px, 5.2vw, 23px);
   }
 }

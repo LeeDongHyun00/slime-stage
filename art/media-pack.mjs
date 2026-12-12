@@ -24,14 +24,21 @@ export function packages() {
     ),
   }
   const entries = [...clips, ...films].map((c) => {
-    const item = { id: c.id, title: c.title, line: c.line, kind: videoKind(c) }
+    const item = {
+      id: c.id,
+      title: c.title,
+      line: c.line,
+      language: c.lang || 'en',
+      reading: c.reading,
+      kind: videoKind(c),
+    }
     if (c.excerpt) {
       return {
         ...item,
         source: c.video,
         channel: c.excerpt.channel,
-        start: c.excerpt.start,
-        end: c.excerpt.end,
+        start: c.excerpt.timed ? c.excerpt.start : null,
+        end: c.excerpt.timed ? c.excerpt.end : null,
         timed: c.excerpt.timed,
         alternates: c.excerpt.alternates || [],
         download: null,

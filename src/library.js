@@ -1,5 +1,5 @@
-import { $, esc, btn, icon, modal } from './ui.js'
-import { clips, films, genres, videoKind, setSessionVideos, clearSessionVideos } from './clips.js'
+import { $, esc, btn, icon, modal, dialogue } from './ui.js'
+import { clips, films, genres, hasScene, videoKind, setSessionVideos, clearSessionVideos } from './clips.js'
 import { showVideo, stopVideo, playVideo } from './video.js'
 import { importSources } from './browser-sources.js'
 import './library.css'
@@ -75,17 +75,21 @@ function draw() {
   const normalize = (s) => s.normalize('NFC').toLowerCase().replace(/\s/g, '')
   const visible = catalogue().filter(
     (c) =>
-      tabOf(c) === tab && normalize(c.title + c.line + (c.translation || '')).includes(normalize(filter)),
+      tabOf(c) === tab &&
+      normalize([c.title, c.line, c.searchLine, c.reading, c.translation].join('')).includes(
+        normalize(filter),
+      ),
   )
+  visible.sort((a, b) => Number(hasScene(b)) - Number(hasScene(a)))
   $('.catalog').innerHTML =
     visible
       .map(
         (c) => `
     <li data-clip="${c.id}">
-      ${takeButton(c.id, `<span><small>${esc(c.title)} <em>${videoKind(c)}</em></small>${esc(c.line)}</span>${icon('ChevronRight')}`, 'quote')}
+      ${takeButton(c.id, `<span><small>${esc(c.title)} <em class="${hasScene(c) ? 'matched' : ''}">${videoKind(c)}</em></small><span lang="${c.lang || 'en'}">${esc(c.line)}</span>${c.reading ? `<span class="reading" lang="ko">${esc(c.reading)}</span>` : ''}</span>${icon('ChevronRight')}`, 'quote')}
       <div class="entry-tools">
         ${btn('preview', icon('Play') + '미리보기', 'preview-link', `data-id="${c.id}" aria-label="${esc(c.title)} 미리보기"`)}
-        ${c.original ? download(c.file, c.range ? '원본 저장' : 'MP4 저장', c.id + '.mp4') : link(c.video, '유튜브')}
+        ${c.original ? download(c.file, c.range ? '원본 저장' : 'MP4 저장', c.id + '.mp4') : c.ja && !hasScene(c) ? '' : link(c.video, hasScene(c) ? '원영상' : '관련 영상')}
         ${c.licenseURL ? link(c.licenseURL, 'CC BY') : link(c.source, '문구 출처')}
       </div>
     </li>`,
@@ -101,19 +105,23 @@ export function previewClip(id) {
   open()
   tab = tabOf(c)
   preview = c
-  const source = c.excerpt
-    ? link(c.video, c.excerpt.channel)
-    : c.licenseURL
-      ? link(c.licenseURL, c.credit.split(' · ')[0])
-      : '내 영상'
+  const source = !hasScene(c)
+    ? c.ja
+      ? '일본어 발음 예시'
+      : '한국어 발음 예시'
+    : c.excerpt
+      ? link(c.video, c.excerpt.channel)
+      : c.licenseURL
+        ? link(c.licenseURL, c.credit.split(' · ')[0])
+        : '내 영상'
   $('.shelf').innerHTML = `<section class="preview-scene">
     <div class="preview-title">${btn('list', icon('ArrowLeft') + '목록', 'manage')}<strong>${esc(c.title)}</strong></div>
     <div class="video">${c.original ? `<video aria-label="${esc(c.title)}" playsinline disablepictureinpicture disableremoteplayback preload="auto"></video>` : ''}</div>
     <div class="credits"><span>${source}</span><span>${videoKind(c)}</span></div>
     <small class="video-note" role="status"></small>
-    <div class="line"><div class="target">${esc(c.line)}</div>${c.translation ? `<small>${esc(c.translation)}</small>` : ''}</div>
+    ${dialogue(c)}
     <div class="actions">${btn('playVideo', icon('Play') + '재생', 'secondary')}${takeButton(c.id, icon('Mic') + '무대 선택', 'primary')}</div>
-    ${c.excerpt ? `<small class="preview-note">${c.excerpt.timed ? '대사 시작 시각을 확인한 구간이에요.' : '작품 관련 영상으로, 대사 위치나 표현이 다를 수 있어요.'}</small>` : ''}
+    ${!hasScene(c) ? '<small class="preview-note">대사 구간을 확인하지 못해 발음 예시로 연습해요.</small>' : ''}
     ${c.original ? download(c.file, c.range ? '영상 원본 저장' : 'MP4 저장', c.id + '.mp4') : ''}
   </section>`
   showVideo(c)

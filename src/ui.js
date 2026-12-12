@@ -89,3 +89,11 @@ export function modal(title, content) {
   dialog.innerHTML = `<div class="panel">${round('close', 'X', '닫기')}<h2 id="dialog-title">${title}</h2>${content}</div>`
   dialog.showModal()
 }
+
+export function dialogue(c) {
+  const lang = c.lang || (c.translation ? 'en' : 'ko')
+  const guide = c.reading || c.translation
+  return `<div class="line"><div class="target" lang="${lang}">${esc(c.line)}</div>${
+    guide ? `<small class="${c.reading ? 'reading' : 'translation'}" lang="ko">${esc(guide)}</small>` : ''
+  }</div>`
+}

@@ -13,13 +13,17 @@ export const clips = Object.entries({ anime, drama, movie }).flatMap(([key, rows
     const excerpt = scenes[id] ? null : excerpts[id]
     return {
       ...item,
+      // Preserve the Korean phrase for searching and crediting its source only.
+      line: item.ja || item.spoken || item.line,
+      searchLine: item.line,
+      lang: item.ja ? 'ja' : 'ko',
       id,
       genre: index + 1,
       excerpt,
       original: !!scenes[id],
       related: item.video,
       video: excerpt
-        ? 'https://www.youtube.com/watch?v=' + excerpt.id + '&t=' + excerpt.start + 's'
+        ? 'https://www.youtube.com/watch?v=' + excerpt.id + (excerpt.start ? '&t=' + excerpt.start + 's' : '')
         : item.video,
       file: scenes[id] ? './scenes/' + id + '.mp4' : './lines/' + id + '.m4a',
       duration: scenes[id] ?? durations[id],
@@ -55,9 +59,11 @@ export function clearSessionVideos() {
     clips[i] = builtIns[i]
   }
 }
-export const videoKind = (c) => c.excerpt?.kind || (c.range ? '가져온 영상' : '원음 영상')
+export const hasScene = (c) => c.original || Boolean(c.excerpt?.timed)
+export const videoKind = (c) =>
+  c.original ? (c.range ? '가져온 영상' : '원음 영상') : hasScene(c) ? '대사 영상' : '음성 연습'
 export function available(genre) {
-  return clips.filter((c) => (!genre || c.genre === genre) && (c.excerpt || c.original))
+  return clips.filter((c) => (!genre || c.genre === genre) && hasScene(c))
 }
 
 export function pickStages(genre, count, first, source = available(genre)) {
@@ -65,11 +71,6 @@ export function pickStages(genre, count, first, source = available(genre)) {
   for (let i = pool.length - 1; i > 0; i--) {
     const j = Math.floor(Math.random() * (i + 1))
     ;[pool[i], pool[j]] = [pool[j], pool[i]]
-  }
-  // Prefer a matching scene for the opening, even if some works only have a trailer.
-  if (!first) {
-    const i = pool.findIndex((c) => c.original || c.excerpt?.timed || c.excerpt?.kind === '하이라이트')
-    if (i > 0) [pool[0], pool[i]] = [pool[i], pool[0]]
   }
   return (first ? [first, ...pool] : pool)
     .filter((c, i, list) => list.findIndex((x) => x.title === c.title) === i)

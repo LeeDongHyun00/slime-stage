@@ -122,7 +122,8 @@ async function record(page, input, { touch = false, local = false } = {}) {
   const player = screen.locator(local ? 'video' : 'iframe')
   const replay = action(page, 'playVideo')
   await expect(watch).toHaveAttribute('data-reference', /\S+/, { timeout: 20000 })
-  await expect(player).toBeVisible()
+  if (local) await expect(player).toBeVisible()
+  else await expect(screen.locator('.slate')).toBeVisible()
   await expect(action(page, 'record')).toBeVisible()
   await expect(action(page, 'ready')).toHaveCount(0)
   await expect(action(page, 'type')).toHaveCount(0)
@@ -134,17 +135,19 @@ async function record(page, input, { touch = false, local = false } = {}) {
     window.micInput = value
   }, input)
 
-  let path
+  let path, boundaries
   if (local) {
     await expect(player).toHaveJSProperty('controls', false)
     await press('playVideo')
     await expect(player).toHaveJSProperty('muted', false)
     await expect(player).toHaveJSProperty('paused', false)
   } else {
+    await press('playVideo')
     path = new URL(await player.getAttribute('src')).pathname
     expect(path).toMatch(/^\/embed\/[\w-]{11}$/)
-    await press('playVideo')
     await checkEmbed(player, path, false)
+    const q = new URL(await player.getAttribute('src')).searchParams
+    boundaries = [q.get('start'), q.get('end')]
   }
 
   await press('record')
@@ -156,6 +159,8 @@ async function record(page, input, { touch = false, local = false } = {}) {
     await expect(player).toHaveJSProperty('paused', false)
   } else {
     await checkEmbed(player, path, true)
+    const q = new URL(await player.getAttribute('src')).searchParams
+    expect([q.get('start'), q.get('end')]).toEqual(boundaries)
   }
   await page.evaluate(() => {
     const take = window.takes.at(-1)
@@ -195,6 +200,21 @@ test('two players record first, then hear their performances in order', async ({
 
 test.describe('phone', () => {
   test.use({ viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true })
+
+  test('Japanese playback and recording are aligned and the model scores the Japanese reference', async ({
+    page,
+  }) => {
+    test.setTimeout(90000)
+    await action(page, 'library').tap()
+    await page.locator('[data-clip="anime-07"] .quote').tap()
+    await action(page, 'rounds', 1).tap()
+    await action(page, 'begin').tap()
+    await expect(page.locator('.watch .target[lang=ja]')).toContainText('最強')
+    await expect(page.locator('.watch .reading')).toContainText('사이쿄오')
+    await expect(page.locator('.watch')).toHaveAttribute('data-reference', /anime-07.m4a/)
+    await record(page, 'reference', { touch: true })
+    await checkMatch(page)
+  })
 
   test('a silent take completes automatically and earns zero points', async ({ page }) => {
     await oneStage(page, 1)

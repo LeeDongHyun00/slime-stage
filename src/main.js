@@ -1,5 +1,4 @@
 import './style.css'
-import { switchSource } from './video.js'
 import { $, icon, btn, round, mascot, mic, modal } from './ui.js'
 import { sound, setSound, setMusic, clearEffects } from './effects.js'
 import { showLibrary, previewClip, handleLibrary } from './library.js'
@@ -42,8 +41,8 @@ function help() {
     `
   <ol class="steps">
     <li>${icon('Users')}<div>슬라임을 골라요<small>한 기기에서 1~4명이 함께해요. 이름과 모양, 색깔을 정하고 최대 5개 무대에 도전해요.</small></div></li>
-    <li>${icon('MonitorPlay')}<div>명대사를 들어요<small>장면을 보고 화면의 한국어 대사를 연습해요. 원음 더빙과 내 영상은 장면 속 목소리를 그대로 따라 해요.</small></div></li>
-    <li>${icon('Mic')}<div>차례대로 녹음해요<small>대사 직전에 녹음을 시작하면 영상이 소리 없이 재생돼요. 따라 말한 뒤 녹음 종료를 눌러요.</small></div></li>
+    <li>${icon('MonitorPlay')}<div>명대사를 들어요<small>재생을 누르면 대사 구간이 나와요. 일본 애니는 한글 발음을 보고 일본어로 따라 해요.</small></div></li>
+    <li>${icon('Mic')}<div>차례대로 녹음해요<small>녹음 시작을 누르면 같은 구간이 소리 없이 다시 나와요. 따라 말한 뒤 녹음 종료를 눌러요.</small></div></li>
     <li>${icon('Trophy')}<div>공연을 즐겨요<small>모두 녹음하면 한 명씩 무대에 나와요. 발음 유사도와 리듬, 속도를 확인해 보세요!</small></div></li>
   </ol>
   <div class="bands">${['토마토', '종이 뭉치', '박수', '별', '꽃과 색종이'].map((s, i) => `<div>${s}<small>${i * 20}~${i === 4 ? 100 : i * 20 + 19}</small></div>`).join('')}</div>
@@ -64,9 +63,6 @@ document.addEventListener('click', (e) => {
   )
     return
   switch (act) {
-    case 'switchSource':
-      switchSource()
-      break
     case 'sound':
       effects = !effects
       setSound(effects)

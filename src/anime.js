@@ -1,9 +1,13 @@
+// 일본 작품은 ja를 대사로, reading을 한글 독음으로 사용합니다. line은 한국어 검색용입니다.
+// 은혼과 너에게 닿기를의 ja는 기존 한국어 문구를 일본어로 옮긴 연습 대사입니다.
 // verified는 국내 게시글의 문구 대조 결과입니다. 띄어쓰기와 문장 부호를 정리했습니다.
 // video는 공식 관련 영상으로 해당 대사의 발화나 시점은 확인되지 않았습니다.
 export const anime = [
   {
     title: '원피스',
     line: '나는 해적왕이 될 거야!',
+    ja: '海賊王に、おれはなる！',
+    reading: '카이조쿠오오니, 오레와 나루!',
     source: 'https://www.instiz.net/name_enter/101127104',
     verified: true,
     video: 'https://www.youtube.com/watch?v=dM7x1PNZDo0',
@@ -13,6 +17,8 @@ export const anime = [
   {
     title: '명탐정 코난',
     line: '진실은 언제나 하나야!',
+    ja: '真実はいつもひとつ！',
+    reading: '신지츠와 이츠모 히토츠!',
     source: 'https://m.blog.naver.com/redblizzard/130092777972',
     verified: true,
     video: 'https://www.youtube.com/watch?v=LnXzSTxcVOA',
@@ -21,6 +27,8 @@ export const anime = [
   {
     title: '슬램덩크',
     line: '안 선생님, 농구가 하고 싶어요.',
+    ja: '安西先生、バスケがしたいです。',
+    reading: '안자이 센세에, 바스케가 시타이데스.',
     source: 'https://theqoo.net/square/2684964334',
     verified: true,
     video: 'https://www.youtube.com/watch?v=amPjnHcI7Dk',
@@ -29,6 +37,8 @@ export const anime = [
   {
     title: '포켓몬스터',
     line: '피카츄, 너로 정했다!',
+    ja: 'ピカチュウ、キミにきめた！',
+    reading: '피카추우, 키미니 키메타!',
     source: 'https://www.inven.co.kr/board/pokemongo/4985/1859',
     verified: true,
     video: 'https://www.youtube.com/watch?v=tfGocDHj-uk',
@@ -37,6 +47,8 @@ export const anime = [
   {
     title: '이누야샤',
     line: '이누야샤, 앉아!',
+    ja: '犬夜叉、おすわり！',
+    reading: '이누야샤, 오스와리!',
     source: 'https://www.inven.co.kr/board/maple/2299/6940612',
     verified: true,
     video: 'https://www.youtube.com/watch?v=tjSHKGuNvCw',
@@ -45,6 +57,8 @@ export const anime = [
   {
     title: '달의 요정 세일러문',
     line: '사랑과 정의의 이름으로 널 용서하지 않겠다!',
+    ja: '月にかわって、おしおきよ！',
+    reading: '츠키니 카왓테, 오시오키요!',
     source: 'https://www.instiz.net/pt/1209518',
     verified: true,
     video: 'https://www.youtube.com/watch?v=JuS4XDvMlDs',
@@ -53,6 +67,8 @@ export const anime = [
   {
     title: '주술회전',
     line: '괜찮아, 내가 최강이니까.',
+    ja: '大丈夫、僕、最強だから。',
+    reading: '다이조오부, 보쿠, 사이쿄오다카라.',
     source: 'https://m.blog.naver.com/dydtmd4/223635247159',
     verified: true,
     video: 'https://www.youtube.com/watch?v=9HfCEejBFqM',
@@ -61,6 +77,8 @@ export const anime = [
   {
     title: '귀멸의 칼날',
     line: '마음을 불태워라!',
+    ja: '心を燃やせ！',
+    reading: '코코로오 모야세!',
     source: 'https://www.inven.co.kr/board/lostark/6271/3706630',
     verified: true,
     video: 'https://www.youtube.com/watch?v=L9MQLhV2u2E',
@@ -70,6 +88,8 @@ export const anime = [
   {
     title: '센과 치히로의 행방불명',
     line: '한 번 만난 인연은 잊히는 것이 아니라 잊고 있을 뿐이다.',
+    ja: '一度あったことは忘れないものさ。思い出せないだけで。',
+    reading: '이치도 앗타 코토와 와스레나이 모노사. 오모이다세나이 다케데.',
     source: 'https://m.blog.naver.com/joopokey/221181583096',
     verified: true,
     video: 'https://www.youtube.com/watch?v=GAp2_0JJskk',
@@ -78,6 +98,8 @@ export const anime = [
   {
     title: '데스노트',
     line: '나는 신세계의 신이 된다!',
+    ja: '僕は新世界の神となる！',
+    reading: '보쿠와 신세카이노 카미토 나루!',
     source: 'https://www.inven.co.kr/board/tera/2136/642562',
     verified: true,
     video: 'https://www.youtube.com/watch?v=oc0i0F_Q0go',
@@ -86,6 +108,8 @@ export const anime = [
   {
     title: '나루토',
     line: '난 호카게가 될 거야!',
+    ja: 'オレは火影になるんだってばよ！',
+    reading: '오레와 호카게니 나룬닷테바요!',
     source: 'https://www.inven.co.kr/board/lostark/4811/8947743',
     verified: true,
     video: 'https://www.youtube.com/watch?v=QczGoCmX-pI',
@@ -94,6 +118,8 @@ export const anime = [
   {
     title: '너의 이름은',
     line: '너의 이름은?',
+    ja: '君の、名前は？',
+    reading: '키미노, 나마에와?',
     source: 'https://theqoo.net/square/393493427',
     verified: true,
     video: 'https://www.youtube.com/watch?v=RMswp-8xTf8',
@@ -102,6 +128,8 @@ export const anime = [
   {
     title: '신세기 에반게리온',
     line: '도망치면 안 된다. 도망치면 안 된다.',
+    ja: '逃げちゃダメだ、逃げちゃダメだ、逃げちゃダメだ。',
+    reading: '니게차 다메다, 니게차 다메다, 니게차 다메다.',
     source: 'https://www.instiz.net/name/8724733',
     verified: true,
     video: 'https://www.youtube.com/watch?v=UP4z85P16cg',
@@ -110,6 +138,8 @@ export const anime = [
   {
     title: '드래곤볼 Z',
     line: '힘내라, 카카로트! 네가 넘버원이다!',
+    ja: 'がんばれ、カカロット！おまえがナンバーワンだ！',
+    reading: '간바레, 카카롯토! 오마에가 난바아완다!',
     source: 'https://www.instiz.net/pt/266460',
     verified: true,
     video: 'https://www.youtube.com/watch?v=R2Yqb1vupAM',
@@ -118,6 +148,8 @@ export const anime = [
   {
     title: '진격의 거인',
     line: '심장을 바쳐라!',
+    ja: '心臓を捧げよ！',
+    reading: '신조오오 사사게요!',
     source: 'https://www.inven.co.kr/board/maple/5974/4832066',
     verified: true,
     video: 'https://www.youtube.com/watch?v=yRzEradAxws',
@@ -127,6 +159,8 @@ export const anime = [
   {
     title: '북두의 권',
     line: '넌 이미 죽어 있다.',
+    ja: 'お前はもう死んでいる。',
+    reading: '오마에와 모오 신데이루.',
     source: 'https://www.instiz.net/name/8724733',
     verified: true,
     video: 'https://www.youtube.com/watch?v=qgp9-oA7QIE',
@@ -135,6 +169,8 @@ export const anime = [
   {
     title: '기동전사 건담',
     line: '자쿠와는 다르다고, 자쿠와는!',
+    ja: 'ザクとは違うのだよ、ザクとは！',
+    reading: '자쿠토와 치가우노다요, 자쿠토와!',
     source: 'https://www.instiz.net/name/8724733',
     verified: true,
     video: 'https://www.youtube.com/watch?v=lUWsR7DDevY',
@@ -143,6 +179,8 @@ export const anime = [
   {
     title: '천원돌파 그렌라간',
     line: '네가 믿는 너를 믿어라!',
+    ja: 'お前が信じるお前を信じろ！',
+    reading: '오마에가 신지루 오마에오 신지로!',
     source: 'https://www.instiz.net/name/8724733',
     verified: true,
     video: 'https://www.youtube.com/watch?v=oXkkMhCuCMg',
@@ -151,6 +189,8 @@ export const anime = [
   {
     title: '하이큐!!',
     line: '재능은 꽃피우는 것, 센스는 갈고닦는 것.',
+    ja: '才能は開花させるもの、センスは磨くもの！',
+    reading: '사이노오와 카이카사세루 모노, 센스와 미가쿠 모노!',
     source: 'https://www.instiz.net/pt/3753855',
     verified: true,
     video: 'https://www.youtube.com/watch?v=4_vw87cerho',
@@ -159,6 +199,8 @@ export const anime = [
   {
     title: '유희왕',
     line: '내 턴, 드로우!',
+    ja: '俺のターン、ドロー！',
+    reading: '오레노 타안, 도로오!',
     source: 'https://www.inven.co.kr/board/lovelive/3897/444612',
     verified: true,
     video: 'https://www.youtube.com/watch?v=o7Hrpy5vz4g',
@@ -167,6 +209,8 @@ export const anime = [
   {
     title: '강철의 연금술사',
     line: '내 인생 절반을 줄 테니, 니 인생 절반도 내게 줘.',
+    ja: '俺の人生半分やるから、おまえの人生半分くれ！',
+    reading: '오레노 진세에 한분 야루카라, 오마에노 진세에 한분 쿠레!',
     source: 'https://m.blog.naver.com/zzkyo1/220606089482',
     verified: true,
     video: 'https://www.youtube.com/watch?v=eTK0NAeyM3g',
@@ -185,6 +229,8 @@ export const anime = [
   {
     title: '은혼',
     line: '걸려 넘어진 걸 돌부리의 탓으로 돌리면 뭐가 바뀌냐?',
+    ja: 'つまずき転んだのを石のせいにしたところで、何か変わるか？',
+    reading: '츠마즈키 코론다노오 이시노 세에니 시타 토코로데, 나니카 카와루카?',
     source: 'https://m.blog.naver.com/sai07091/221193295201',
     verified: true,
     video: 'https://www.youtube.com/watch?v=NyC13pfsUh4',
@@ -202,6 +248,8 @@ export const anime = [
   {
     title: '스파이 패밀리',
     line: '아냐, 땅콩 좋아!',
+    ja: 'アーニャ、ピーナッツが好き！',
+    reading: '아아냐, 피이낫츠가 스키!',
     source:
       'https://omongsisi.tistory.com/entry/%EC%95%A0%EB%8B%88%EB%A1%9C-%EB%B0%B0%EC%9A%B0%EB%8A%94-%EC%9D%BC%EB%B3%B8%EC%96%B4%EC%9D%BC%EB%B3%B8%EC%96%B4%EA%B3%B5%EB%B6%80-%E5%A5%BD%E3%81%8D-%E5%AB%8C%E3%81%84-%EC%8A%A4%ED%8C%8C%EC%9D%B4-%ED%8C%A8%EB%B0%80%EB%A6%AC-%ED%8E%B8',
     verified: true,
@@ -211,6 +259,8 @@ export const anime = [
   {
     title: '블리치',
     line: '너무 강한 말은 하지 마. 약해 보이거든.',
+    ja: 'あまり強い言葉を遣うなよ。弱く見えるぞ。',
+    reading: '아마리 츠요이 코토바오 츠카우나요. 요와쿠 미에루조.',
     source: 'https://reporttv.tistory.com/831',
     verified: true,
     video: 'https://www.youtube.com/watch?v=aERutp4HCx0',
@@ -219,6 +269,8 @@ export const anime = [
   {
     title: '모노노케 히메',
     line: '살아라, 그대는 아름답다.',
+    ja: '生きろ、そなたは美しい。',
+    reading: '이키로, 소나타와 우츠쿠시이.',
     source: 'https://www.inven.co.kr/board/maple/5974/6139064',
     verified: true,
     video: 'https://www.youtube.com/watch?v=opCxPAwdB6U',
@@ -227,6 +279,8 @@ export const anime = [
   {
     title: '너에게 닿기를',
     line: '언제쯤 내 마음이 너에게 닿을까?',
+    ja: 'いつになったら、この気持ちが君に届くのかな？',
+    reading: '이츠니 낫타라, 코노 키모치가 키미니 토도쿠노카나?',
     source: 'https://m.blog.naver.com/gurxpd0708/221714613609',
     verified: true,
     video: 'https://www.youtube.com/watch?v=x_jRbrFjLsY',
