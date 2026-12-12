@@ -1,64 +1,30 @@
-// Absolute YouTube start/end times in seconds. Duration is the target
-// speaking time, excluding the lead-in and other characters' dialogue.
-export const clips = [
-  {
-    title: '겨울왕국',
-    scene: '눈사람 같이 만들래?',
-    videoId: 'TeQ_TTyLGMs',
-    channel: 'DisneyMusicVEVO',
-    start: 0,
-    end: 15,
-    line: 'Do you wanna build a snowman?',
-    translation: '나랑 눈사람 만들래?',
-    lang: 'en-US',
-    duration: 3.5,
-  },
-  {
-    title: '토이 스토리 4',
-    scene: '새 친구를 소개합니다',
-    videoId: 'wmiIUN-7qhE',
-    channel: 'Pixar',
-    start: 0,
-    end: 17,
-    line: 'Bonnie made a friend in class!',
-    translation: '보니가 수업 시간에 친구를 만들었어!',
-    lang: 'en-US',
-    duration: 2,
-  },
-  {
-    title: '모아나',
-    scene: '자신만만한 마우이',
-    videoId: '79DijItQXMM',
-    channel: 'DisneyMusicVEVO',
-    start: 0,
-    end: 18,
-    line: "Okay, okay, I see what's happening here.",
-    translation: '그래, 그래, 무슨 상황인지 알겠어.',
-    lang: 'en-US',
-    duration: 3.7,
-  },
-  {
-    title: '인어공주',
-    scene: '에리얼의 비밀 보물창고',
-    videoId: 'SXKlJuO07eM',
-    channel: 'DisneyMusicVEVO',
-    start: 0,
-    end: 20,
-    line: "Look at this stuff, isn't it neat?",
-    translation: '이것 좀 봐, 멋지지 않니?',
-    lang: 'en-US',
-    duration: 3.2,
-  },
-  {
-    title: '코코',
-    scene: '음악은 나 자신이야',
-    videoId: 'zNCz4mQzfEI',
-    channel: 'Pixar',
-    start: 5,
-    end: 31,
-    line: "The music, it's not just in me. It is me.",
-    translation: '음악은 내 안에 있는 것만이 아니야. 바로 나 자신이지.',
-    lang: 'en-US',
-    duration: 4.5,
-  },
-]
+import { anime } from './anime.js'
+import { drama } from './drama.js'
+import { movie } from './movie.js'
+import scenes from './scenes.json' with { type: 'json' }
+import durations from './durations.json' with { type: 'json' }
+
+export const genres = ['전체', '애니', '드라마', '영화']
+export const clips = Object.entries({ anime, drama, movie }).flatMap(([key, rows], index) =>
+  rows.map((item, i) => {
+    const id = key + '-' + String(i + 1).padStart(2, '0')
+    return {
+      ...item,
+      id,
+      genre: index + 1,
+      lang: 'ko-KR',
+      original: !!scenes[id],
+      file: (scenes[id] ? './scenes/' : './practice/') + id + '.mp4',
+      duration: scenes[id] ?? durations[id],
+    }
+  }),
+)
+
+export function pickStages(genre, count) {
+  const pool = clips.filter((c) => !genre || c.genre === genre)
+  for (let i = pool.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1))
+    ;[pool[i], pool[j]] = [pool[j], pool[i]]
+  }
+  return pool.filter((c, i) => pool.findIndex((x) => x.title === c.title) === i).slice(0, count)
+}

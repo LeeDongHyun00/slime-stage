@@ -1,22 +1,108 @@
-# 영상 출처와 구간 점검
+# 명대사 90개와 관련 영상
 
-[장면 설정](../src/clips.js)에는 영상 ID, 재생 구간, 채점할 짧은 영어 문장, 이해를 돕는 한국어 번역을 넣었습니다. 원본 미디어는 이 저장소에 포함하지 않습니다. 아래 링크는 YouTube에서 공식 영상의 지정한 시작 지점으로 이동합니다. 종료 시점은 게임 안에서만 적용됩니다.
+국내 커뮤니티와 팬 블로그에 올라온 문구를 대조하고 공백과 문장 부호를 정리했습니다. 게시글의 표현은 원작 대본이나 한국어 더빙과 다를 수 있습니다. 대사마다 외부 영상 제목과 게시 채널을 확인했습니다. 예고편, 인터뷰, 해설 등도 포함되며 해당 문장이 실제로 나오는 시각은 확인하지 못했습니다. 외부 영상은 출처 탐색용이고 게임에서 재생되는 영상은 직접 만든 슬라임 연습 영상입니다.
 
-| 작품 | 게시 채널 | 구간 | 원본 영상 |
-| --- | --- | --- | --- |
-| 겨울왕국 | DisneyMusicVEVO | 0–15초 | [Do You Want to Build a Snowman?](https://www.youtube.com/watch?v=TeQ_TTyLGMs&t=0s) |
-| 토이 스토리 4 | Pixar | 0–17초 | [Toy Story 4 Official Trailer](https://www.youtube.com/watch?v=wmiIUN-7qhE&t=0s) |
-| 모아나 | DisneyMusicVEVO | 0–18초 | [You're Welcome](https://www.youtube.com/watch?v=79DijItQXMM&t=0s) |
-| 인어공주 | DisneyMusicVEVO | 0–20초 | [Part of Your World](https://www.youtube.com/watch?v=SXKlJuO07eM&t=0s) |
-| 코코 | Pixar | 5–31초 | [Coco Official US Teaser Trailer](https://www.youtube.com/watch?v=zNCz4mQzfEI&t=5s) |
+## 애니
 
-## 확인 범위
+| ID | 작품 | 대사 | 문구 출처 | 관련 영상 | 확인 범위 |
+|---|---|---|---|---|---|
+| [anime-01](../public/practice/anime-01.mp4) | 원피스 | 나는 해적왕이 될 거야! | [instiz.net](https://www.instiz.net/name_enter/101127104) | [YouTube](https://www.youtube.com/watch?v=dM7x1PNZDo0) | 인스티즈 원피스 패러디 게시물에서 문구 확인 · 원피스 공식 채널 1000화 기념 오프닝 · 발화 구간 미검수 |
+| [anime-02](../public/practice/anime-02.mp4) | 명탐정 코난 | 진실은 언제나 하나야! | [m.blog.naver.com](https://m.blog.naver.com/redblizzard/130092777972) | [YouTube](https://www.youtube.com/watch?v=LnXzSTxcVOA) | 국내 팬 블로그에서 문구 확인 · 투니버스 극장판 예고편 · 발화 구간 미검수 |
+| [anime-03](../public/practice/anime-03.mp4) | 슬램덩크 | 안 선생님, 농구가 하고 싶어요. | [theqoo.net](https://theqoo.net/square/2684964334) | [YouTube](https://www.youtube.com/watch?v=amPjnHcI7Dk) | 더쿠 게시물에서 문구 확인 · 디즈니플러스 더 퍼스트 슬램덩크 예고편 · 발화 구간 미검수 |
+| [anime-04](../public/practice/anime-04.mp4) | 포켓몬스터 | 피카츄, 너로 정했다! | [inven.co.kr](https://www.inven.co.kr/board/pokemongo/4985/1859) | [YouTube](https://www.youtube.com/watch?v=tfGocDHj-uk) | 인벤 게시글 제목에서 문구 확인 · 포켓몬 코리아 공식 하이라이트 · 발화 구간 미검수 |
+| [anime-05](../public/practice/anime-05.mp4) | 이누야샤 | 이누야샤, 앉아! | [inven.co.kr](https://www.inven.co.kr/board/maple/2299/6940612) | [YouTube](https://www.youtube.com/watch?v=tjSHKGuNvCw) | 인벤 게시글 제목에서 문구 확인 · 비즈미디어 이누야샤와 카고메 클립 · 발화 구간 미검수 |
+| [anime-06](../public/practice/anime-06.mp4) | 달의 요정 세일러문 | 사랑과 정의의 이름으로 널 용서하지 않겠다! | [instiz.net](https://www.instiz.net/pt/1209518) | [YouTube](https://www.youtube.com/watch?v=JuS4XDvMlDs) | 인스티즈 게시물에서 문구 확인 · 세일러문 공식 채널 극장판 홍보 영상 · 발화 구간 미검수 |
+| [anime-07](../public/practice/anime-07.mp4) | 주술회전 | 괜찮아, 내가 최강이니까. | [m.blog.naver.com](https://m.blog.naver.com/dydtmd4/223635247159) | [YouTube](https://www.youtube.com/watch?v=9HfCEejBFqM) | 국내 팬 블로그에서 문구 확인 · 대원미디어 극장판 회옥·옥절 2차 예고편 · 발화 구간 미검수 |
+| [anime-08](../public/practice/anime-08.mp4) | 귀멸의 칼날 | 마음을 불태워라! | [inven.co.kr](https://www.inven.co.kr/board/lostark/6271/3706630) | [YouTube](https://www.youtube.com/watch?v=L9MQLhV2u2E) | 인벤 게시글 제목에서 문구 확인 · 애니플렉스 미국 무한열차편 영어 더빙 예고편 · 발화 구간 미검수 |
+| [anime-09](../public/practice/anime-09.mp4) | 센과 치히로의 행방불명 | 한 번 만난 인연은 잊히는 것이 아니라 잊고 있을 뿐이다. | [m.blog.naver.com](https://m.blog.naver.com/joopokey/221181583096) | [YouTube](https://www.youtube.com/watch?v=GAp2_0JJskk) | 국내 팬 블로그에서 문구 확인 · 미국 배급사 GKIDS 공식 예고편 · 발화 구간 미검수 |
+| [anime-10](../public/practice/anime-10.mp4) | 데스노트 | 나는 신세계의 신이 된다! | [inven.co.kr](https://www.inven.co.kr/board/tera/2136/642562) | [YouTube](https://www.youtube.com/watch?v=oc0i0F_Q0go) | 인벤 게시글 제목에서 문구 확인 · 비즈미디어 블루레이 예고편 · 발화 구간 미검수 |
+| [anime-11](../public/practice/anime-11.mp4) | 나루토 | 난 호카게가 될 거야! | [inven.co.kr](https://www.inven.co.kr/board/lostark/4811/8947743) | [YouTube](https://www.youtube.com/watch?v=QczGoCmX-pI) | 인벤 게시글 제목에서 문구 확인 · 비즈미디어 나루토 20주년 예고편 · 발화 구간 미검수 |
+| [anime-12](../public/practice/anime-12.mp4) | 너의 이름은 | 너의 이름은? | [theqoo.net](https://theqoo.net/square/393493427) | [YouTube](https://www.youtube.com/watch?v=RMswp-8xTf8) | 더쿠에서 작품 제목과 같은 문구 확인 · 미디어캐슬 더빙판 예고편 · 발화 구간 미검수 |
+| [anime-13](../public/practice/anime-13.mp4) | 신세기 에반게리온 | 도망치면 안 된다. 도망치면 안 된다. | [instiz.net](https://www.instiz.net/name/8724733) | [YouTube](https://www.youtube.com/watch?v=UP4z85P16cg) | 인스티즈 게시물에서 문구 확인 · 넷플릭스 코리아 공식 예고편 · 발화 구간 미검수 |
+| [anime-14](../public/practice/anime-14.mp4) | 드래곤볼 Z | 힘내라, 카카로트! 네가 넘버원이다! | [instiz.net](https://www.instiz.net/pt/266460) | [YouTube](https://www.youtube.com/watch?v=R2Yqb1vupAM) | 인스티즈 게시물에서 문구 확인 · 애니원 드래곤볼 Z 카이 3기 더빙 현장 · 발화 구간 미검수 |
+| [anime-15](../public/practice/anime-15.mp4) | 진격의 거인 | 심장을 바쳐라! | [inven.co.kr](https://www.inven.co.kr/board/maple/5974/4832066) | [YouTube](https://www.youtube.com/watch?v=yRzEradAxws) | 인벤 게시글 제목에서 문구 확인 · 작중 구호와 주제가 제목 · 애니플러스 극장판 완결편 예고편 · 발화 구간 미검수 |
+| [anime-16](../public/practice/anime-16.mp4) | 북두의 권 | 넌 이미 죽어 있다. | [instiz.net](https://www.instiz.net/name/8724733) | [YouTube](https://www.youtube.com/watch?v=qgp9-oA7QIE) | 인스티즈 게시물에서 문구 확인 · 프라임 비디오 일본 예고편 · 발화 구간 미검수 |
+| [anime-17](../public/practice/anime-17.mp4) | 기동전사 건담 | 자쿠와는 다르다고, 자쿠와는! | [instiz.net](https://www.instiz.net/name/8724733) | [YouTube](https://www.youtube.com/watch?v=lUWsR7DDevY) | 인스티즈 게시물에서 문구 확인 · 미디어캐슬 극장판 역습의 샤아 예고편 · 발화 구간 미검수 |
+| [anime-18](../public/practice/anime-18.mp4) | 천원돌파 그렌라간 | 네가 믿는 너를 믿어라! | [instiz.net](https://www.instiz.net/name/8724733) | [YouTube](https://www.youtube.com/watch?v=oXkkMhCuCMg) | 인스티즈 게시물에서 문구 확인 · 애니플렉스 미국 공식 예고편 · 발화 구간 미검수 |
+| [anime-19](../public/practice/anime-19.mp4) | 하이큐!! | 재능은 꽃피우는 것, 센스는 갈고닦는 것. | [instiz.net](https://www.instiz.net/pt/3753855) | [YouTube](https://www.youtube.com/watch?v=4_vw87cerho) | 인스티즈 게시물에서 문구 확인 · 애니맥스 플러스 20화 하이라이트 · 발화 구간 미검수 |
+| [anime-20](../public/practice/anime-20.mp4) | 유희왕 | 내 턴, 드로우! | [inven.co.kr](https://www.inven.co.kr/board/lovelive/3897/444612) | [YouTube](https://www.youtube.com/watch?v=o7Hrpy5vz4g) | 인벤 게시글 제목에서 문구 확인 · 유희왕 공식 카드게임 채널 극장판 소개 영상 · 발화 구간 미검수 |
+| [anime-21](../public/practice/anime-21.mp4) | 강철의 연금술사 | 내 인생 절반을 줄 테니, 니 인생 절반도 내게 줘. | [m.blog.naver.com](https://m.blog.naver.com/zzkyo1/220606089482) | [YouTube](https://www.youtube.com/watch?v=eTK0NAeyM3g) | 국내 팬 블로그에서 문구 확인 · 애니플렉스 일본 극장판 미로스의 성스러운 별 홍보 영상 · 발화 구간 미검수 |
+| [anime-22](../public/practice/anime-22.mp4) | 뽀롱뽀롱 뽀로로 | 노는 게 제일 좋아! | [inven.co.kr](https://www.inven.co.kr/board/lostark/6271/4220496) | [YouTube](https://www.youtube.com/watch?v=E0W5sJZ2d64) | 인벤 게시글 제목에서 문구 확인 · 주제가 또는 삽입곡 · 뽀로로 공식 오프닝 영상 제목에 해당 가사 표기 · 발화 구간 미검수 |
+| [anime-23](../public/practice/anime-23.mp4) | 은혼 | 걸려 넘어진 걸 돌부리의 탓으로 돌리면 뭐가 바뀌냐? | [m.blog.naver.com](https://m.blog.naver.com/sai07091/221193295201) | [YouTube](https://www.youtube.com/watch?v=NyC13pfsUh4) | 국내 팬 블로그에서 문구 확인 · 비즈미디어 극장판 예고편 · 발화 구간 미검수 |
+| [anime-24](../public/practice/anime-24.mp4) | 토이 스토리 | 무한한 공간 저 너머로! | [inven.co.kr](https://www.inven.co.kr/board/lol/2775/4034) | [YouTube](https://www.youtube.com/watch?v=5sI6MydXyWs) | 인벤 게시글 제목에서 문구 확인 · 디즈니 키즈 버즈 명장면 모음으로 영문 대사 제목 포함 · 발화 구간 미검수 |
+| [anime-25](../public/practice/anime-25.mp4) | 스파이 패밀리 | 아냐, 땅콩 좋아! | [omongsisi.tistory.com](https://omongsisi.tistory.com/entry/%EC%95%A0%EB%8B%88%EB%A1%9C-%EB%B0%B0%EC%9A%B0%EB%8A%94-%EC%9D%BC%EB%B3%B8%EC%96%B4%EC%9D%BC%EB%B3%B8%EC%96%B4%EA%B3%B5%EB%B6%80-%E5%A5%BD%E3%81%8D-%E5%AB%8C%E3%81%84-%EC%8A%A4%ED%8C%8C%EC%9D%B4-%ED%8C%A8%EB%B0%80%EB%A6%AC-%ED%8E%B8) | [YouTube](https://www.youtube.com/watch?v=kca1wvko9mU) | 국내 팬 블로그에서 문구 확인 · 넷플릭스 코리아 공식 예고편 · 발화 구간 미검수 |
+| [anime-26](../public/practice/anime-26.mp4) | 블리치 | 너무 강한 말은 하지 마. 약해 보이거든. | [reporttv.tistory.com](https://reporttv.tistory.com/831) | [YouTube](https://www.youtube.com/watch?v=aERutp4HCx0) | 국내 팬 블로그에서 문구 확인 · 비즈미디어 DVD 17권 예고편 · 발화 구간 미검수 |
+| [anime-27](../public/practice/anime-27.mp4) | 모노노케 히메 | 살아라, 그대는 아름답다. | [inven.co.kr](https://www.inven.co.kr/board/maple/5974/6139064) | [YouTube](https://www.youtube.com/watch?v=opCxPAwdB6U) | 인벤 게시글 제목에서 문구 확인 · 미국 배급사 GKIDS 공식 예고편 · 발화 구간 미검수 |
+| [anime-28](../public/practice/anime-28.mp4) | 너에게 닿기를 | 언제쯤 내 마음이 너에게 닿을까? | [m.blog.naver.com](https://m.blog.naver.com/gurxpd0708/221714613609) | [YouTube](https://www.youtube.com/watch?v=x_jRbrFjLsY) | 국내 팬 블로그에서 문구 확인 · 넷플릭스 코리아 시즌 3 예고편 · 발화 구간 미검수 |
+| [anime-29](../public/practice/anime-29.mp4) | 라이온 킹 | 하쿠나 마타타! | [inven.co.kr](https://www.inven.co.kr/board/lostark/6271/1729255) | [YouTube](https://www.youtube.com/watch?v=2l4tJEiiHJE) | 인벤 게시글 제목에서 문구 확인 · 디즈니뮤직코리아 공식 곡 제목에 해당 표현 표기 · 발화 구간 미검수 |
+| [anime-30](../public/practice/anime-30.mp4) | 겨울왕국 | 나랑 눈사람 만들래? | [inven.co.kr](https://www.inven.co.kr/board/maple/2299/4937436) | [YouTube](https://www.youtube.com/watch?v=TeQ_TTyLGMs) | 인벤 게시글 제목에서 문구 확인 · 주제가 또는 삽입곡 · 디즈니뮤직 공식 영어 원곡으로 한국어 더빙과 다름 · 발화 구간 미검수 |
 
-공개 oEmbed 정보와 영상 설명에서 제목, 채널 및 영상 ID를 확인했습니다. 작업 환경에서 YouTube 동영상 재생과 원본 자막 확인이 제한되어 위 구간은 추정치입니다. 뮤지컬 세 작품의 목표 발화 길이는 공개된 음원 타이밍 자료([겨울왕국](https://lrclib.net/api/get/7834069), [모아나](https://lrclib.net/api/get/7104161), [인어공주](https://lrclib.net/api/get/7868622))를 참고했습니다. 음원과 영상은 인트로 길이가 다를 수 있습니다.
+## 드라마
 
-## 장면 교체와 검수
+| ID | 작품 | 대사 | 문구 출처 | 관련 영상 | 확인 범위 |
+|---|---|---|---|---|---|
+| [drama-01](../public/practice/drama-01.mp4) | 도깨비 | 너와 함께한 시간 모두 눈부셨다. | [theqoo.net](https://theqoo.net/square/706752869) | [YouTube](https://www.youtube.com/watch?v=d4GaQ30slGI) | 더쿠 문구 확인 · tvN DRAMA 공식 영상 제목 확인, 구간 미검증 |
+| [drama-02](../public/practice/drama-02.mp4) | 파리의 연인 | 애기야 가자! | [theqoo.net](https://theqoo.net/square/4110657139) | [YouTube](https://www.youtube.com/watch?v=UJZqS8dyUA8) | 더쿠 문구 확인 · SBS 옛날 드라마 - 빽드 영상 제목 확인, 구간 미검증 |
+| [drama-03](../public/practice/drama-03.mp4) | 미안하다, 사랑한다 | 밥 먹을래? 나랑 뽀뽀할래? | [theqoo.net](https://theqoo.net/square/4129661836) | [YouTube](https://www.youtube.com/watch?v=L4OfWOipiDM) | 더쿠 문구 확인 · KBS StarTV: 인물사전 공식 영상 제목 확인, 구간 미검증 |
+| [drama-04](../public/practice/drama-04.mp4) | 커피프린스 1호점 | 네가 남자건 외계인이건 이제 상관 안 해. | [theqoo.net](https://theqoo.net/square/4129661836) | [YouTube](https://www.youtube.com/watch?v=MIw11qoxnhU) | 더쿠 문구 확인 · MBCdrama 공식 영상 제목 확인, 구간 미검증 |
+| [drama-05](../public/practice/drama-05.mp4) | 꽃보다 남자 | 흰 천과 바람만 있으면 어디든 갈 수 있어. | [theqoo.net](https://theqoo.net/square/2700589585) | [YouTube](https://www.youtube.com/watch?v=A2vybfnWBNg) | 더쿠 문구 확인 · 관련 영상 (KBS Drama Classic 6회 발췌), 해당 대사 수록 여부 미확인 |
+| [drama-06](../public/practice/drama-06.mp4) | 더 글로리 | 멋지다, 연진아! | [theqoo.net](https://theqoo.net/square/2745692383) | [YouTube](https://www.youtube.com/watch?v=YQtgHb8tkYM) | 더쿠 문구 확인 · 관련 영상 (Netflix Korea 넷플릭스 코리아 공식 예고편), 해당 대사 수록 여부 미확인 |
+| [drama-07](../public/practice/drama-07.mp4) | 시크릿 가든 | 이게 최선입니까? 확실해요? | [theqoo.net](https://theqoo.net/square/3560885891) | [YouTube](https://www.youtube.com/watch?v=qzx4sjx3xdc) | 더쿠 문구 확인 · 관련 영상 (SBS 옛날 드라마 - 빽드 영혼 체인지 모음), 해당 대사 수록 여부 미확인 |
+| [drama-08](../public/practice/drama-08.mp4) | 태조 왕건 | 누가 기침 소리를 내었는가? | [theqoo.net](https://theqoo.net/square/3970345575) | [YouTube](https://www.youtube.com/watch?v=8nZg_J_PeOw) | 더쿠 문구 확인 · KBS Drama Classic 공식 영상 제목 확인, 구간 미검증 |
+| [drama-09](../public/practice/drama-09.mp4) | 스카이 캐슬 | 저를 전적으로 믿으셔야 합니다. | [theqoo.net](https://theqoo.net/square/1003632494) | [YouTube](https://www.youtube.com/watch?v=OZcn-g_48qY) | 더쿠 문구 확인 · JTBC Drama 영상 제목 확인, 구간 미검증 |
+| [drama-10](../public/practice/drama-10.mp4) | 태양의 후예 | 사과할까요? 고백할까요? | [theqoo.net](https://theqoo.net/square/377525047) | [YouTube](https://www.youtube.com/watch?v=I5n_2VIqPUw) | 더쿠 문구 확인 · KBS Drama Classic 공식 영상 제목 확인, 구간 미검증 |
+| [drama-11](../public/practice/drama-11.mp4) | 상속자들 | 나 너 좋아하냐? | [theqoo.net](https://theqoo.net/square/3162252783) | [YouTube](https://www.youtube.com/watch?v=aWPmFd_XiQ8) | 더쿠 문구 확인 · SBS 옛날 드라마 - 빽드 공식 영상 제목 확인, 구간 미검증 |
+| [drama-12](../public/practice/drama-12.mp4) | 추노 | 언년아, 잘 살아라. | [mlbpark.donga.com](https://mlbpark.donga.com/mp/b.php?id=202205180069407790) | [YouTube](https://www.youtube.com/watch?v=p2GIhAlYFvc) | MLBPARK 문구 확인 · KBS Drama Classic 공식 영상 제목 확인, 구간 미검증 |
+| [drama-13](../public/practice/drama-13.mp4) | 나의 아저씨 | 지안, 편안함에 이르렀나? | [theqoo.net](https://theqoo.net/square/873627704) | [YouTube](https://www.youtube.com/watch?v=xumPAGQWevo) | 더쿠 문구 확인 · 샾잉 #ing 영상 제목 확인, 구간 미검증 |
+| [drama-14](../public/practice/drama-14.mp4) | 오징어 게임 | 우린 깐부잖아. | [theqoo.net](https://theqoo.net/square/2231840301) | [YouTube](https://www.youtube.com/watch?v=oqxAJKy0ii4) | 더쿠 문구 확인 · 관련 영상 (Netflix 공식 예고편), 해당 대사 수록 여부 미확인 |
+| [drama-15](../public/practice/drama-15.mp4) | 이상한 변호사 우영우 | 기러기, 토마토, 스위스, 인도인, 별똥별, 우영우. | [theqoo.net](https://theqoo.net/square/2572973919) | [YouTube](https://www.youtube.com/watch?v=KzCkdHx2zj8) | 더쿠 문구 확인 · 관련 영상 (ENA 이엔에이 1회 발췌), 해당 대사 수록 여부 미확인 |
+| [drama-16](../public/practice/drama-16.mp4) | 이태원 클라쓰 | 소신에 대가가 없는 그런 삶을 살고 싶습니다. | [theqoo.net](https://theqoo.net/square/2746514381) | [YouTube](https://www.youtube.com/watch?v=abZch1zVXh0) | 더쿠 문구 확인 · JTBC Drama 영상 제목 확인, 구간 미검증 |
+| [drama-17](../public/practice/drama-17.mp4) | 부부의 세계 | 사랑에 빠진 게 죄는 아니잖아! | [theqoo.net](https://theqoo.net/square/1416713537) | [YouTube](https://www.youtube.com/watch?v=sycCLllS9qs) | 더쿠 문구 확인 · JTBC Drama 영상 제목 확인, 구간 미검증 |
+| [drama-18](../public/practice/drama-18.mp4) | 미스터 션샤인 | 합시다, 러브. | [theqoo.net](https://theqoo.net/dyb/1403171282) | [YouTube](https://www.youtube.com/watch?v=BFznPMSY_Eg) | 더쿠 문구 확인 · 관련 영상 (tvN DRAMA 7회 발췌), 해당 대사 수록 여부 미확인 |
+| [drama-19](../public/practice/drama-19.mp4) | 거침없이 하이킥 | 호박고구마! | [theqoo.net](https://theqoo.net/square/3832858913) | [YouTube](https://www.youtube.com/watch?v=Op_Iv-Kj1FI) | 더쿠 문구 확인 · 올끌 (All of MBClassic) 영상 제목 확인, 구간 미검증 |
+| [drama-20](../public/practice/drama-20.mp4) | 선덕여왕 | 덕만까지 칠십 보. | [theqoo.net](https://theqoo.net/square/3257213327) | [YouTube](https://www.youtube.com/watch?v=kzJF0ra667A) | 더쿠 · 70보를 칠십 보로 표기, 문구 확인 · 옛드 영상 제목 확인, 구간 미검증 |
+| [drama-21](../public/practice/drama-21.mp4) | 나의 해방일지 | 날 추앙해요. | [theqoo.net](https://theqoo.net/square/4189165320) | [YouTube](https://www.youtube.com/watch?v=Qosfj2uv0Cs) | 더쿠 문구 확인 · JTBC Drama 영상 제목 확인, 구간 미검증 |
+| [drama-22](../public/practice/drama-22.mp4) | 다모 | 아프냐? 나도 아프다. | [theqoo.net](https://theqoo.net/square/4129661836) | [YouTube](https://www.youtube.com/watch?v=7W6Hw_JIPto) | 더쿠 문구 확인 · 옛드 영상 제목 확인, 구간 미검증 |
+| [drama-23](../public/practice/drama-23.mp4) | 갯마을 차차차 | 인생이라는 거 그렇게 공평하지가 않아. | [theqoo.net](https://theqoo.net/kimseonho/2639528108) | [YouTube](https://www.youtube.com/watch?v=xO7-NhWN0DI) | 더쿠 문구 확인 · 관련 영상 (tvN DRAMA 13회 발췌), 해당 대사 수록 여부 미확인 |
+| [drama-24](../public/practice/drama-24.mp4) | 모래시계 | 나 지금 떨고 있니? | [theqoo.net](https://theqoo.net/square/3574780860) | [YouTube](https://www.youtube.com/watch?v=9d1n65VZl84) | 더쿠 문구 확인 · SBS 옛날 드라마 - 빽드 공식 영상 제목 확인, 구간 미검증 |
+| [drama-25](../public/practice/drama-25.mp4) | 가을동화 | 얼마면 될까? 얼마면 되겠냐? | [theqoo.net](https://theqoo.net/square/4020050872) | [YouTube](https://www.youtube.com/watch?v=LT9ZcVpqsHc) | 더쿠 문구 확인 · KBS Drama Classic 공식 영상 제목 확인, 구간 미검증 |
+| [drama-26](../public/practice/drama-26.mp4) | 로망스 | 넌 학생이고 난 선생이야. | [theqoo.net](https://theqoo.net/square/4020050872) | [YouTube](https://www.youtube.com/watch?v=184wD3ZkWRM) | 더쿠 문구 확인 · 옛드 공식 영상 제목 확인, 구간 미검증 |
+| [drama-27](../public/practice/drama-27.mp4) | 불새 | 어디서 타는 냄새 안 나요? | [theqoo.net](https://theqoo.net/square/4020050872) | [YouTube](https://www.youtube.com/watch?v=FiexLYeIxw0) | 더쿠 문구 확인 · 관련 영상 (옛드 15분 요약), 해당 대사 수록 여부 미확인 |
+| [drama-28](../public/practice/drama-28.mp4) | 밀회 | 이거 특급 칭찬이야. | [theqoo.net](https://theqoo.net/square/4129661836) | [YouTube](https://www.youtube.com/watch?v=zEE8CoU_pJs) | 더쿠 문구 확인 · 관련 영상 (JTBC Drama 하이라이트), 해당 대사 수록 여부 미확인 |
+| [drama-29](../public/practice/drama-29.mp4) | 닥터스 | 결혼했니? 애인 있어? 됐다, 그럼. | [theqoo.net](https://theqoo.net/square/4129661836) | [YouTube](https://www.youtube.com/watch?v=B99_P6OaAnI) | 더쿠 문구 확인 · SBS 옛날 드라마 - 빽드 공식 영상 제목 확인, 구간 미검증 |
+| [drama-30](../public/practice/drama-30.mp4) | 풀하우스 | 아자아자 파이팅! | [m.blog.naver.com](https://m.blog.naver.com/precious_oneul/224483355191) | [YouTube](https://www.youtube.com/watch?v=qQKpxWk70FU) | 네이버 블로그 문구 확인 · 관련 영상 (KBS Drama Classic 30분 요약), 해당 대사 수록 여부 미확인 |
 
-1. 권리자가 공식으로 게시하고 임베드를 허용한 짧은 영상을 선택합니다. 짧은 분량만으로 저작물 이용 권한이 생기지는 않습니다.
-2. `start`와 `end`는 원본 영상 첫 프레임부터 잰 초 단위 시각입니다. `duration`에는 채점 문장을 발화하는 데 걸리는 시간만 넣습니다.
-3. 실제 게임 화면에서 모바일과 데스크톱에 각각 임베드가 표시되는지 확인합니다. 목표 문장 전체와 앞뒤 맥락이 재생되는지 듣고 필요하면 구간을 조절합니다.
-4. `lang`을 실제 음성의 언어로 지정하고 `line`이 원문과 일치하는지 확인합니다. `translation`에는 한국어 안내를 씁니다.
+## 영화
+
+| ID | 작품 | 대사 | 문구 출처 | 관련 영상 | 확인 범위 |
+|---|---|---|---|---|---|
+| [movie-01](../public/practice/movie-01.mp4) | 극한직업 | 지금까지 이런 맛은 없었다. 이것은 갈비인가, 통닭인가? | [theqoo.net](https://theqoo.net/movie/2325105731) | [YouTube](https://www.youtube.com/watch?v=WZnwElBS4OY) | 더쿠 게시물에서 대사 문구 확인. 관련 영상은 JTBC 방구석1열의 해당 대사 탄생 비화. |
+| [movie-02](../public/practice/movie-02.mp4) | 관상 | 내가 왕이 될 상인가? | [mlbpark.donga.com](https://mlbpark.donga.com/mp/b.php?id=202602170112486989) | [YouTube](https://www.youtube.com/watch?v=oEULKpuWcRo) | MLBPARK 게시물에 인용된 영화 대사의 마지막 구절. 관련 영상은 쇼박스의 해당 대사 쇼츠. |
+| [movie-03](../public/practice/movie-03.mp4) | 해바라기 | 꼭 그렇게 다 가져가야만 속이 후련했냐! | [theqoo.net](https://theqoo.net/square/3461159763) | [YouTube](https://www.youtube.com/watch?v=IoBvH3WPOJw) | 더쿠 게시물에서 대사 문구 확인. 관련 영상은 SBS 접속! 무비월드의 해당 대사 쇼츠. |
+| [movie-04](../public/practice/movie-04.mp4) | 신세계 | 드루와, 드루와! | [theqoo.net](https://theqoo.net/movie/2445437184) | [YouTube](https://www.youtube.com/watch?v=RV2cofIAEWU) | 더쿠 게시물에서 대사 문구 확인. 관련 영상은 배급사 잇츠뉴의 5분 작품 요약. |
+| [movie-05](../public/practice/movie-05.mp4) | 타짜 | 싸늘하다. 가슴에 비수가 날아와 꽂힌다. | [theqoo.net](https://theqoo.net/square/1197392207) | [YouTube](https://www.youtube.com/watch?v=pCb7xZS5j6Q) | 더쿠 게시물에서 대사 문구 확인. 관련 영상은 CJ ENM의 15주년 특별 영상. |
+| [movie-06](../public/practice/movie-06.mp4) | 곡성 | 뭣이 중헌디? | [theqoo.net](https://theqoo.net/movie/2445437184) | [YouTube](https://www.youtube.com/watch?v=Lp-JaAA2h98) | 더쿠 게시물에서 대사 문구 확인. 관련 영상은 20세기 스튜디오 코리아의 VIP 추천 영상. |
+| [movie-07](../public/practice/movie-07.mp4) | 범죄도시 | 진실의 방으로. | [theqoo.net](https://theqoo.net/movie/2445437184) | [YouTube](https://www.youtube.com/watch?v=G0B_XTQxW5Q) | 더쿠 게시물에서 대사 문구 확인. 관련 영상은 MBC 출발! 비디오여행의 진실의 방 편. |
+| [movie-08](../public/practice/movie-08.mp4) | 베테랑 | 우리가 돈이 없지, 가오가 없어? | [theqoo.net](https://theqoo.net/movie/2445437184) | [YouTube](https://www.youtube.com/watch?v=pjmxO6Htisk) | 더쿠 게시물에서 대사 문구 확인. 관련 영상은 JTBC 방구석1열의 조태오 역 캐스팅 비화. |
+| [movie-09](../public/practice/movie-09.mp4) | 친구 | 니가 가라, 하와이. | [instiz.net](https://www.instiz.net/pt/2000021) | [YouTube](https://www.youtube.com/watch?v=S7ShxQAHELg) | 인스티즈 게시물에서 대사 문구 확인. 관련 영상은 CBS 뉴스쇼의 곽경택 감독 인터뷰. 1편 결말과 후속작 이야기. |
+| [movie-10](../public/practice/movie-10.mp4) | 살인의 추억 | 밥은 먹고 다니냐? | [theqoo.net](https://theqoo.net/square/1225616111) | [YouTube](https://www.youtube.com/watch?v=lYEodbr4BUg) | 더쿠 게시물에서 대사 문구 확인. 관련 영상은 JTBC 방구석1열의 송강호 애드리브 이야기. |
+| [movie-11](../public/practice/movie-11.mp4) | 내부자들 | 모히또 가서 몰디브나 한잔 할라니까. | [theqoo.net](https://theqoo.net/square/460323426) | [YouTube](https://www.youtube.com/watch?v=UCduDb1Pb0A) | 더쿠에서 확인한 유행 문구. 이병헌 인터뷰 전재글(https://theqoo.net/square/186406448)과 어미가 다름. 관련 영상은 쇼박스의 메인 예고편. |
+| [movie-12](../public/practice/movie-12.mp4) | 친절한 금자씨 | 너나 잘하세요. | [instiz.net](https://www.instiz.net/pt/2000021) | [YouTube](https://www.youtube.com/watch?v=nf-vaHUojlw) | 인스티즈 게시물에서 대사 문구 확인. 관련 영상은 JTBC 방구석1열의 이영애 연기 해설. |
+| [movie-13](../public/practice/movie-13.mp4) | 달콤한 인생 | 넌 나에게 모욕감을 줬어. | [theqoo.net](https://theqoo.net/movie/2445437184) | [네이버TV](https://tv.naver.com/v/93818462) | 더쿠 게시물에서 대사 문구 확인. 관련 영상은 네이버TV KBS 뉴스의 해당 대사와 영화 해설. |
+| [movie-14](../public/practice/movie-14.mp4) | 박하사탕 | 나 다시 돌아갈래! | [instiz.net](https://www.instiz.net/pt/2000021) | [YouTube](https://www.youtube.com/watch?v=SoRwIO9k5VE) | 인스티즈 게시물에서 대사 문구 확인. 관련 영상은 MBC 출발! 비디오여행의 해당 대사 뒷이야기. |
+| [movie-15](../public/practice/movie-15.mp4) | 기생충 | 가장 실패하지 않는 계획이 뭔 줄 아니? | [theqoo.net](https://theqoo.net/movie/2445437184) | [YouTube](https://www.youtube.com/watch?v=uzgApP47dp0) | 더쿠 게시물에서 대사 문구 확인. 관련 영상은 CJ ENM 뭅뭅의 영화 요약. |
+| [movie-16](../public/practice/movie-16.mp4) | 범죄와의 전쟁 | 살아있네. | [theqoo.net](https://theqoo.net/square/1225616111) | [YouTube](https://www.youtube.com/watch?v=bLQD9N-YUQw) | 더쿠 게시물에서 대사 문구 확인. 관련 영상은 쇼박스의 출연 배우 하정우 장면 소개. |
+| [movie-17](../public/practice/movie-17.mp4) | 말아톤 | 초원이 다리는 백만 불짜리 다리! | [instiz.net](https://www.instiz.net/pt/2000021) | [YouTube](https://www.youtube.com/watch?v=4VBTWKkiLCE) | 인스티즈에서 확인한 두 사람의 문답을 한 문장으로 구성. 관련 영상은 쇼박스의 조승우 연기 모음. |
+| [movie-18](../public/practice/movie-18.mp4) | 봄날은 간다 | 어떻게 사랑이 변하니? | [theqoo.net](https://theqoo.net/square/1225616111) | [YouTube](https://www.youtube.com/watch?v=nOiGgEi9BPw) | 더쿠 게시물에서 대사 문구 확인. 관련 영상은 tvN Joy의 해당 대사 해설. |
+| [movie-19](../public/practice/movie-19.mp4) | 왕의 남자 | 나 여기 있고, 너 거기 있지. | [theqoo.net](https://theqoo.net/dyb/1276582628) | [YouTube](https://www.youtube.com/watch?v=xqHCLa3atdU) | 더쿠 게시물에서 대사 문구 확인. 관련 영상은 OCN의 영화 방영 소개. |
+| [movie-20](../public/practice/movie-20.mp4) | 올드보이 | 누구냐, 넌? | [theqoo.net](https://theqoo.net/square/1225616111) | [YouTube](https://www.youtube.com/watch?v=YHgdzEA7sJI) | 더쿠 게시물에서 대사 문구 확인. 관련 영상은 tvN 디글의 최민식 촬영 뒷이야기. |
+| [movie-21](../public/practice/movie-21.mp4) | 엽기적인 그녀 | 견우야, 미안해! 나도 어쩔 수 없는 여자인가 봐. | [instiz.net](https://www.instiz.net/pt/2000021) | [YouTube](https://www.youtube.com/watch?v=sp84UoGV170) | 인스티즈 게시물에서 대사 문구 확인. 관련 영상은 SBS 허지웅쇼의 해당 대사와 영화 소개. |
+| [movie-22](../public/practice/movie-22.mp4) | 부당거래 | 호의가 계속되면 그게 권리인 줄 알아요. | [theqoo.net](https://theqoo.net/movie/2445437184) | [YouTube](https://www.youtube.com/watch?v=DP8kK4Xxgi8) | 더쿠 게시물에서 대사 문구 확인. 관련 영상은 CJ ENM 뭅뭅의 한국영화의 힘 편. |
+| [movie-23](../public/practice/movie-23.mp4) | 변호인 | 증인이 말하는 국가란 대체 뭡니까? | [theqoo.net](https://theqoo.net/square/3542232090) | [YouTube](https://www.youtube.com/watch?v=XxIFvOqcCU0) | 더쿠 게시물에서 대사 문구 확인. 관련 영상은 잇츠뉴의 재판 장면. 커뮤니티 게시물은 9분 32초부터 참고하라고 안내. |
+| [movie-24](../public/practice/movie-24.mp4) | 늑대소년 | 기다려. | [instiz.net](https://www.instiz.net/pt/2000021) | [YouTube](https://www.youtube.com/watch?v=B1TtY3h_6Qg) | 인스티즈 게시물에서 대사 문구 확인. 관련 영상은 SBS 한밤의 TV연예의 송중기·박보영 인터뷰. |
+| [movie-25](../public/practice/movie-25.mp4) | 암살 | 그치만 알려줘야지. 우린 계속 싸우고 있다고. | [theqoo.net](https://theqoo.net/square/4314038869) | [YouTube](https://www.youtube.com/watch?v=HLGDcyowviQ) | 더쿠 게시물에서 대사 문구 확인. 관련 영상은 쇼박스의 안옥윤 장면 모음. |
+| [movie-26](../public/practice/movie-26.mp4) | 하얼빈 | 끝까지 싸우지 않으면 아무것도 얻을 수 없다. | [theqoo.net](https://theqoo.net/square/4314038869) | [YouTube](https://www.youtube.com/watch?v=Zc3W3xNHXbw) | 더쿠 게시물에서 대사 문구 확인. 관련 영상은 CJ ENM의 메인 예고편. |
+| [movie-27](../public/practice/movie-27.mp4) | 리틀 포레스트 | 그렇게 바쁘게 산다고, 문제가 해결이 돼? | [instiz.net](https://www.instiz.net/pt/7631369) | [YouTube](https://www.youtube.com/watch?v=-1iQL-r4vpE) | 인스티즈 게시물에서 대사 문구 확인. 관련 영상은 MBC 출발! 비디오여행의 영화 내레이션 소개. |
+| [movie-28](../public/practice/movie-28.mp4) | 아저씨 | 내일만 사는 놈은 오늘만 사는 놈한테 죽는다. | [instiz.net](https://www.instiz.net/pt/2000021) | [YouTube](https://www.youtube.com/watch?v=DiiHl3a4ylk) | 인스티즈 게시물에서 대사 문구 확인. 관련 영상은 tvN 디글의 해당 장면 관련 쇼츠. |
+| [movie-29](../public/practice/movie-29.mp4) | 우리들 | 그럼 언제 놀아? 난 놀고 싶은데. | [theqoo.net](https://theqoo.net/movie/2445437184) | [YouTube](https://www.youtube.com/watch?v=g5KyN5acZoY) | 더쿠 게시물에서 대사 문구 확인. 관련 영상은 SBS 씨네타운의 윤가은 감독 인터뷰. |
+| [movie-30](../public/practice/movie-30.mp4) | 클래식 | 태양이 바다에 미광을 비추면 나는 너를 생각한다. | [instiz.net](https://www.instiz.net/pt/2405201) | [YouTube](https://www.youtube.com/watch?v=iOo07oTHqUo) | 인스티즈 게시물에서 대사 문구 확인. 관련 영상은 JTBC 방구석1열의 영화음악 해설. |

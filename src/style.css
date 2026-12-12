@@ -83,11 +83,24 @@ svg {
   position: relative;
   isolation: isolate;
 }
-.lobby {
-  height: 100vh;
-  height: 100dvh;
-  min-height: 340px;
+/* Keep the lobby anchored while mobile browser controls expand or collapse.
+   The help dialog and every game screen retain their own scrolling. */
+:root:has(#app.lobby),
+body:has(#app.lobby) {
   overflow: hidden;
+  overscroll-behavior: none;
+}
+body:has(#app.lobby) .scenery,
+#app.lobby {
+  position: fixed;
+  inset: 0 0 auto;
+  height: 100vh;
+  height: 100svh;
+}
+.lobby {
+  overflow: hidden;
+  overflow: clip;
+  touch-action: pinch-zoom;
   user-select: none;
 }
 .toolbar {
@@ -151,7 +164,7 @@ svg {
 }
 .lobby h1 {
   width: min(65vw, 94vh);
-  width: min(65vw, 94dvh);
+  width: min(65vw, 94svh);
   top: 9.4%;
   filter: drop-shadow(0 7px 1px #37055855);
 }
@@ -160,7 +173,7 @@ svg {
   display: flex;
   align-items: center;
   gap: 0.7em;
-  font-size: clamp(16px, 3.35dvh, 44px);
+  font-size: clamp(16px, 3.35svh, 44px);
   white-space: nowrap;
   letter-spacing: 0.05em;
   text-shadow:
@@ -179,7 +192,7 @@ svg {
   rotate: 180deg;
 }
 .cast {
-  width: min(67vw, 93dvh);
+  width: min(67vw, 93svh);
   bottom: 26.3%;
   height: 29%;
   display: flex;
@@ -213,15 +226,8 @@ svg {
 .slime {
   transform-origin: 50% 100%;
 }
-.actor .slime,
 .solo .slime {
   animation: breathe 2.2s ease-in-out infinite;
-}
-.a1 .slime {
-  animation-delay: -0.68s;
-}
-.a2 .slime {
-  animation-delay: -1.36s;
 }
 .stand {
   position: absolute;
@@ -281,9 +287,9 @@ svg {
 }
 .start {
   top: 77.6%;
-  font-size: clamp(24px, 4.6dvh, 58px);
-  width: min(41vw, 43dvh);
-  min-height: max(10dvh, 44px);
+  font-size: clamp(24px, 4.6svh, 58px);
+  width: min(41vw, 43svh);
+  min-height: max(10svh, 44px);
   --stroke: clamp(3px, 0.5vh, 6px);
   padding: 0.15em 0.65em;
   letter-spacing: 0.04em;
@@ -311,10 +317,10 @@ svg {
 @media (max-aspect-ratio: 13/10) {
   .lobby h1 {
     top: 13%;
-    width: 72vw;
+    width: min(72vw, 84svh);
   }
   .cast {
-    width: 77vw;
+    width: min(77vw, 91svh);
   }
 }
 @media (max-aspect-ratio: 1/1) {
@@ -337,7 +343,7 @@ svg {
     top: 77%;
     width: min(70vw, 390px);
     font-size: clamp(30px, 6.8vw, 42px);
-    min-height: clamp(62px, 9dvh, 88px);
+    min-height: clamp(62px, 9svh, 88px);
   }
   .toolbar {
     left: 4%;
@@ -346,14 +352,14 @@ svg {
 }
 @media (max-aspect-ratio: 2/3) {
   .lobby h1 {
-    top: 21%;
-    width: 96vw;
+    top: 14%;
+    width: min(94vw, 43svh);
   }
   .tagline {
-    top: calc(21% + 30vw);
+    top: 45%;
   }
   .cast {
-    width: 98vw;
+    width: min(94vw, 60svh);
   }
 }
 @media (max-height: 530px) and (orientation: landscape) {
@@ -361,9 +367,43 @@ svg {
     --s: 40px;
   }
   .start {
-    top: 77%;
-    width: max(170px, 46dvh);
-    font-size: 5.2dvh;
+    top: min(77%, 100% - 51px - env(safe-area-inset-bottom));
+    width: max(170px, 46svh);
+    font-size: max(16px, 5.2svh);
+  }
+}
+@media (max-height: 360px) and (orientation: landscape) {
+  .cast {
+    width: min(77vw, 85svh);
+  }
+  .tagline {
+    font-size: 14px;
+  }
+}
+@media (max-width: 480px) {
+  .tagline {
+    font-size: min(5vw, 4.4svh, 20px);
+    gap: 0.45em;
+    letter-spacing: 0.02em;
+  }
+  .tagline:before,
+  .tagline:after {
+    width: 1em;
+  }
+}
+@media (max-width: 480px) and (orientation: landscape) {
+  .lobby .toolbar {
+    align-items: start;
+  }
+  .lobby .audio {
+    flex-direction: column;
+  }
+  .lobby .help {
+    font-size: 0;
+    width: var(--s);
+  }
+  .lobby .help svg {
+    font-size: 21px;
   }
 }
 @media (prefers-reduced-motion: reduce) {
@@ -372,18 +412,6 @@ svg {
   *:after {
     animation-duration: 0s !important;
     transition-duration: 0s !important;
-  }
-}
-@media (max-aspect-ratio: 2/3) {
-  .lobby h1 {
-    top: 14%;
-    width: min(94vw, 43dvh);
-  }
-  .tagline {
-    top: 45%;
-  }
-  .cast {
-    width: 94vw;
   }
 }
 @media (min-aspect-ratio: 4/5) and (max-aspect-ratio: 1/1) {

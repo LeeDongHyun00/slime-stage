@@ -1,5 +1,7 @@
 import {
   createElement,
+  BookOpen,
+  ExternalLink,
   Volume2,
   VolumeX,
   Music2,
@@ -16,15 +18,14 @@ import {
   ChevronRight,
   RotateCcw,
   Square,
-  Keyboard,
-  ExternalLink,
   Users,
   Clapperboard,
   Star,
   Pencil,
-  RefreshCw,
 } from 'lucide'
 const icons = {
+  BookOpen,
+  ExternalLink,
   Volume2,
   VolumeX,
   Music2,
@@ -41,13 +42,10 @@ const icons = {
   ChevronRight,
   RotateCcw,
   Square,
-  Keyboard,
-  ExternalLink,
   Users,
   Clapperboard,
   Star,
   Pencil,
-  RefreshCw,
 }
 export function icon(name) {
   const svg = createElement(icons[name])

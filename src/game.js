@@ -1,12 +1,14 @@
-import { clips } from './clips.js'
+import { genres, pickStages } from './clips.js'
 import { $, esc, btn, icon, round, page, mascot, mic, animals, animalNames, hues, colors } from './ui.js'
 import { celebrate, clearEffects, curtain, sound } from './effects.js'
-import { startTake, scoreText } from './voice.js'
-import { stopVideo, showVideo, speak } from './video.js'
+import { startTake } from './voice.js'
+import { compareTake, cancelComparison, releaseModel } from './compare.js'
+import { stopVideo, showVideo, playVideo } from './video.js'
 import './game.css'
 
 const players = [0, 1, 2, 0].map((animal, i) => ({ animal, color: i, name: '플레이어 ' + (i + 1) }))
-let count = 1,
+let genre = 0,
+  count = 1,
   rounds = 3,
   editing = 0
 let stages,
@@ -29,15 +31,22 @@ const numbers = (act, n, active, unit) =>
 const back = round('home', 'ArrowLeft', '뒤로')
 const header = (title) => `<h2>${title}</h2>`
 const badge = () => `<div class="badge">${icon('Star')} 스테이지 ${stage + 1} / ${rounds}</div>`
-const line = () =>
-  `<div class="line"><div class="target" lang="${current().lang}">${esc(current().line)}</div><small>${esc(current().translation)}</small></div>`
+const line = () => `<div class="line"><div class="target" lang="ko">${esc(current().line)}</div></div>`
 
+let firstClip
+export function chooseFirst(clip) {
+  firstClip = clip
+  genre = clip.genre
+  setup()
+}
 export function setup() {
   const p = players[editing]
   page(
     `<section class="panel setup">
     ${header('게임 준비')}
+    <div class="genres options" role="group" aria-label="명대사 장르">${genres.map((g, i) => option('genre', i, genre, g)).join('')}</div>
     <div class="settings">
+    ${firstClip ? btn('clearFirst', '첫 무대 · ' + esc(firstClip.title) + icon('X'), 'first-choice', 'aria-label="첫 무대 선택 해제"') : ''}
       <div><h3>${icon('Users')} 플레이어</h3><div class="options">${numbers('count', 4, count, '명')}</div></div>
       <div><h3>${icon('Clapperboard')} 스테이지</h3><div class="options">${numbers('rounds', 5, rounds, '')}</div></div>
     </div>
@@ -65,12 +74,12 @@ export function setup() {
 }
 
 function begin() {
-  dispose()
+  dispose(false)
   totals = Array(count).fill(0)
-  stages = clips.slice()
-  for (let i = stages.length - 1; i > 0; i--) {
-    const j = Math.floor(Math.random() * (i + 1))
-    ;[stages[i], stages[j]] = [stages[j], stages[i]]
+  stages = pickStages(genre, rounds)
+  if (firstClip) {
+    stages = [firstClip, ...stages.filter((c) => c.id !== firstClip.id)].slice(0, rounds)
+    firstClip = null
   }
   stage = 0
   sound('start')
@@ -79,12 +88,12 @@ function begin() {
 
 function watch() {
   const c = current()
-  page(`<section class="panel watch">${badge()}${header(c.title)}
-    <div class="video"></div>
-    <div class="credits"><span>${c.channel} · ${c.end - c.start}초</span><a href="https://www.youtube.com/watch?v=${c.videoId}&t=${c.start}s" target="_blank" rel="noopener">YouTube에서 보기 ${icon('ExternalLink')}</a></div>
+  page(`<section class="panel watch">${badge()}${header(esc(c.title))}
+    <div class="video"><video tabindex="-1" playsinline webkit-playsinline preload="auto" disablepictureinpicture disableremoteplayback aria-label="${esc(c.title)} 연습 영상"></video></div>
+    <div class="credits"><span>${genres[c.genre]} · ${c.original ? '작품 영상' : '슬라임 연습 영상'}</span><span>${c.duration.toFixed(1)}초</span></div>
     ${line()}
-    <div class="actions">${btn('speak', icon('Volume2') + '대사 듣기', 'secondary')}${btn('ready', icon('Mic') + '따라하기')}</div>
-    <small class="hint">대사 듣기는 기기의 기본 음성으로 읽어 줘요.</small>
+    <div class="actions">${btn('playVideo', icon('Play') + '재생', 'secondary')}${btn('ready', icon('Mic') + '따라하기')}</div>
+    <small class="hint" aria-live="polite"></small>
   </section>`)
   showVideo(c)
 }
@@ -107,8 +116,8 @@ function choices(message = '') {
   $('.controls').innerHTML = `
     ${message ? `<p class="error">${esc(message)}</p>` : ''}
     ${btn('record', icon('Mic') + '녹음 시작', 'primary red')}
-    ${btn('type', icon('Keyboard') + '글로 참여하기', 'link')}
-    <small class="hint">녹음은 이 기기에서 이번 무대까지만 보관해요.<br>음성 인식 시 브라우저 제공사에 음성이 전송될 수 있어요.</small>`
+
+    <small class="hint">녹음을 마치면 바로 채점해요. 녹음은 이번 무대까지만 보관해요.<br>브라우저 음성 인식에 음성이 전송될 수 있어요.<br>인식 실패 시 Whisper를 내려받아 기기에서 분석해요(첫 실행 약 100MB).</small>`
 }
 
 function resetInput() {
@@ -118,18 +127,44 @@ function resetInput() {
   capture = null
   if (take?.url) URL.revokeObjectURL(take.url)
   take = null
-  $('audio')?.pause()
+  cancelComparison()
 }
-function finishRecording(result) {
+async function finishRecording(result) {
   clearInterval(clock)
   capture = null
-  sound('done')
   if (result.error) {
     choices(result.error)
     return
   }
+  const token = session
+  const active = () => token === session
+  const progress = (message) => {
+    if (active())
+      $('.controls').innerHTML =
+        `<p class="checking">${esc(message)}</p>${btn('retry', '다시 녹음', 'link')}`
+  }
   take = result
-  review()
+  progress('대사와 리듬을 비교하고 있어요…')
+  try {
+    await compareTake(result, current(), active, progress)
+    if (!active()) return
+    if (result.score === null) throw new Error('unavailable')
+  } catch {
+    if (active()) {
+      resetInput()
+      choices('이 기기에서 음성을 분석하지 못했어요. 다시 녹음해 주세요.')
+    }
+    return
+  }
+  takes.push(result)
+  take = null
+  if (++turn < count) {
+    sound('done')
+    recordScreen()
+  } else {
+    turn = 0
+    perform()
+  }
 }
 
 async function record() {
@@ -169,49 +204,6 @@ async function record() {
   }
 }
 
-function review() {
-  const typed = !take
-  const edit = typed || take.score === null
-  $('.controls').innerHTML = `
-    ${typed ? '' : `<audio controls src="${take.url}" aria-label="녹음 미리 듣기"></audio>`}
-    ${
-      edit
-        ? `<label class="entry">${typed ? '원어 대사를 입력해 주세요.' : '음성 인식이 안 됐어요. 녹음한 내용을 입력해 주세요.'}
-      <input id="transcript" maxlength="160" lang="${current().lang}" autocomplete="off" placeholder="여기에 입력하세요"></label>`
-        : `<p class="heard">${take.silent ? '소리가 들리지 않아요. 이대로 제출하면 0점이에요.' : esc(take.transcript)}</p>`
-    }
-    <div class="actions">
-      ${btn('retry', typed ? '취소' : '다시 녹음', 'secondary')}
-      ${btn('submit', turn + 1 < count ? '다음 차례' : '공연 시작', 'primary', edit ? 'disabled' : '')}
-    </div>`
-  if (edit) {
-    const input = $('#transcript')
-    input.oninput = () => {
-      $('[data-act=submit]').disabled = !input.value.trim()
-    }
-    if (typed) input.focus()
-  }
-}
-function submit() {
-  const c = current()
-  const text = $('#transcript')?.value.trim()
-  if (!take) take = { transcript: text, seconds: 0, score: null, typed: true }
-  if (take.score === null) {
-    take.transcript = text
-    take.score = scoreText(text, c.line, take.seconds, c.duration)
-  }
-  takes.push(take)
-  take = null
-  $('audio')?.pause()
-  if (++turn < count) {
-    sound('done')
-    recordScreen()
-  } else {
-    turn = 0
-    perform()
-  }
-}
-
 function stopReplay() {
   if (replay) {
     replay.onended = replay.onerror = null
@@ -225,7 +217,7 @@ function perform() {
   const item = takes[turn]
   page(`<section class="performance">${badge()}${header(name(turn))}
     <div class="solo entrance">${mascot(players[turn])}${mic}</div>
-    <div class="caption">${item.typed ? esc(item.transcript) : '녹음 재생 중…'}</div>
+    <div class="caption">녹음 재생 중…</div>
     <div class="verdict" aria-live="polite"></div>
   </section>`)
   const actor = $('.solo')
@@ -235,18 +227,16 @@ function perform() {
     const score = item.score
     const band = Math.min(4, Math.floor(score / 20))
     const cheers = ['토마토 세례!', '조금 더 힘내요!', '박수를 보내요!', '빛나는 연기!', '꽃길의 주인공!']
-    $('.caption').textContent = item.silent ? '소리가 없었어요' : item.transcript
+    $('.caption').textContent = item.silent
+      ? '소리가 없었어요'
+      : item.transcript || '음향 비교로 채점했어요'
     $('.verdict').innerHTML = `
       <div class="points"><strong class="score">${score}점</strong> ${cheers[band]}</div>
       <div class="actions">
-      ${item.typed ? '' : btn('replay', icon('RotateCcw') + '다시 듣기', 'secondary')}
+      ${btn('replay', icon('RotateCcw') + '다시 듣기', 'secondary')}
       ${btn('next', (turn + 1 < count ? '다음 공연' : stage + 1 < rounds ? '다음 무대' : '결과 보기') + icon('ChevronRight'))}
       </div>`
     celebrate(score)
-  }
-  if (item.typed) {
-    setTimeout(reveal, 1050)
-    return
   }
   replay = new Audio(item.url)
   replay.onended = reveal
@@ -271,8 +261,9 @@ async function next() {
   takes.forEach((t, i) => {
     totals[i] += t.score
   })
-  dispose()
+  dispose(false)
   stage++
+  if (stage === rounds) releaseModel()
   transition = true
   $('#app').inert = true
   try {
@@ -303,7 +294,11 @@ function results() {
   )
   sound('win')
 }
-export function dispose() {
+export function dispose(unload = true) {
+  if (unload) {
+    releaseModel()
+    firstClip = null
+  }
   stopVideo()
   resetInput()
   stopReplay()
@@ -317,6 +312,15 @@ export function dispose() {
 export function handleGame(act, i) {
   if (transition) return
   switch (act) {
+    case 'clearFirst':
+      firstClip = null
+      setup()
+      break
+    case 'genre':
+      firstClip = null
+      genre = i
+      setup()
+      break
     case 'count':
       count = i
       editing = Math.min(editing, i - 1)
@@ -345,11 +349,8 @@ export function handleGame(act, i) {
       resetInput()
       watch()
       break
-    case 'loadVideo':
-      showVideo(current(), true)
-      break
-    case 'speak':
-      speak(current())
+    case 'playVideo':
+      playVideo()
       break
     case 'ready':
       recordScreen()
@@ -362,15 +363,9 @@ export function handleGame(act, i) {
       $('.controls').innerHTML = '<p>대사를 확인하고 있어요…</p>'
       capture?.stop()
       break
-    case 'type':
-      review()
-      break
     case 'retry':
       resetInput()
       choices()
-      break
-    case 'submit':
-      submit()
       break
     case 'replay':
       perform()

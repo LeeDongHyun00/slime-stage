@@ -1,13 +1,22 @@
 const normalize = (text) =>
-  Array.from(
-    String(text ?? '')
-      .normalize('NFKC')
-      .toLowerCase()
-      .replace(/[^\p{L}\p{M}\p{N}]/gu, ''),
-  )
+  String(text ?? '')
+    .normalize('NFKC')
+    .toLowerCase()
+    .replace(/[^\p{L}\p{M}\p{N}]/gu, '')
+
+// NFD splits each Hangul syllable. Map initial and final consonants to the
+// same letters so compatibility jamo and composed Hangul can compare equally.
+const initial = 'ㄱㄲㄴㄷㄸㄹㅁㅂㅃㅅㅆㅇㅈㅉㅊㅋㅌㅍㅎ'
+const final = 'ㄱㄲㄳㄴㄵㄶㄷㄹㄺㄻㄼㄽㄾㄿㅀㅁㅂㅄㅅㅆㅇㅈㅊㅋㅌㅍㅎ'
+function jamo(text) {
+  return Array.from(text.normalize('NFD'), (char) => {
+    const code = char.charCodeAt(0)
+    return initial[code - 0x1100] || final[code - 0x11a8] || char
+  })
+}
 
 // One row of Levenshtein costs. Both omissions and extra words count.
-function distance(a, b) {
+function distance(a, b, prefix = false) {
   const row = Array.from({ length: b.length + 1 }, (_, index) => index)
   for (let i = 1; i <= a.length; i++) {
     let diagonal = row[0]
@@ -18,20 +27,49 @@ function distance(a, b) {
       diagonal = above
     }
   }
-  return row[b.length]
+  return prefix ? Math.min(...row) : row[b.length]
+}
+
+const similarity = (a, b) => 1 - distance(a, b) / Math.max(a.length, b.length)
+
+function match(spoken, script) {
+  if (!spoken || !script) return 0
+  if (spoken === script) return 1
+  const syllables = similarity(Array.from(spoken), Array.from(script))
+  if (!/\p{Script=Hangul}/u.test(script)) return syllables
+  const letters = similarity(jamo(spoken), jamo(script))
+  return letters === 1 ? 1 : 0.4 * syllables + 0.6 * letters
 }
 
 export function scoreText(transcript, target, seconds, duration) {
-  const spoken = normalize(transcript)
-  const script = normalize(target)
-  if (!spoken.length || !script.length) return 0
-  const similarity = 1 - distance(spoken, script) / Math.max(spoken.length, script.length)
+  const textMatch = match(normalize(transcript), normalize(target))
   // Timing adjusts the text match, so unrelated speech cannot earn timing points.
   const timing =
     seconds > 0 && duration > 0 && Number.isFinite(seconds + duration)
       ? Math.min(seconds, duration) / Math.max(seconds, duration)
       : 1
-  return Math.round(similarity * (85 + 15 * timing))
+  return Math.round(textMatch * (85 + 15 * timing))
+}
+
+// Each recognition segment has its own alternatives. Keep only the strongest
+// prefixes before extending them, avoiding exponential work on long sessions.
+function bestTranscript(segments, target) {
+  const script = normalize(target)
+  const letters = jamo(script)
+  let phrases = ['']
+  for (const [index, alternatives] of segments.entries()) {
+    phrases = phrases.flatMap((prefix) => alternatives.map((part) => `${prefix} ${part}`.trim()))
+    if (phrases.length > 8 && index < segments.length - 1) {
+      phrases = phrases
+        .map((text) => ({ text, cost: distance(jamo(normalize(text)), letters, true) }))
+        .sort((a, b) => a.cost - b.cost)
+        .slice(0, 8)
+        .map(({ text }) => text)
+    }
+  }
+  return phrases
+    .map((text) => ({ text, score: match(normalize(text), script) }))
+    .sort((a, b) => b.score - a.score)[0].text
 }
 
 function openMeter() {
@@ -47,9 +85,32 @@ function openMeter() {
   }
 }
 
+const frameMs = 40
+function speechSpan(frames) {
+  if (frames.length < 3) return null
+  // Adapt to background noise, capping the threshold so a continuous voice
+  // isn't mistaken for noise. A single impulse doesn't establish speech.
+  const levels = frames.map(({ rms }) => rms).sort((a, b) => a - b)
+  const floor = levels[Math.floor(levels.length * 0.15)]
+  const loud = levels[Math.floor(levels.length * 0.95)]
+  const threshold = Math.max(0.005, Math.min(floor * 2.5, loud * 0.3))
+  let previous = -Infinity
+  let first
+  let last
+  for (const { rms, time } of frames) {
+    if (rms < threshold) continue
+    if (time - previous <= frameMs * 2.5) {
+      first ??= previous
+      last = time
+    }
+    previous = time
+  }
+  // Include natural pauses between words, excluding the quiet ends only.
+  return first === undefined ? 0 : (last - first + frameMs) / 1000
+}
+
 function meter(context, stream, onLevel) {
-  let frames = 0
-  let audible = 0
+  const frames = []
   let timer
   if (context) {
     try {
@@ -63,10 +124,9 @@ function meter(context, stream, onLevel) {
         let energy = 0
         for (const sample of samples) energy += sample * sample
         const rms = Math.sqrt(energy / samples.length)
-        frames++
-        if (rms >= 0.005) audible++
+        frames.push({ time: performance.now(), rms })
         onLevel(Math.min(1, Math.sqrt(6 * rms)))
-      }, 40)
+      }, frameMs)
     } catch {
       // A suspended or unavailable meter is not evidence of silence.
     }
@@ -74,17 +134,17 @@ function meter(context, stream, onLevel) {
   return () => {
     clearInterval(timer)
     context?.close().catch(() => {})
-    return frames >= 3 ? audible < 2 : null
+    return speechSpan(frames)
   }
 }
 
 // Recognition runs alongside MediaRecorder. It may be unsupported, offline, or
 // denied separately from the mic. Keep the recording available for replay.
-function listen(lang) {
+function listen(lang, target) {
   const Recognition = globalThis.SpeechRecognition || globalThis.webkitSpeechRecognition
   if (!Recognition) return null
   let recognizer
-  let transcript = ''
+  let segments = []
   let noSpeech = false
   let finish
   const ended = new Promise((resolve) => {
@@ -95,11 +155,13 @@ function listen(lang) {
     recognizer.lang = lang
     recognizer.continuous = true
     recognizer.interimResults = true
+    recognizer.maxAlternatives = 5
     recognizer.onresult = (event) => {
       // Results contain the full session, including revisions to interim text.
-      transcript = Array.from(event.results, (result) => result[0].transcript.trim())
-        .join(' ')
-        .trim()
+      segments = Array.from(event.results, (result) => {
+        const choices = Array.from(result, (choice) => choice.transcript.trim()).filter(normalize)
+        return [...new Set(choices)].slice(0, 5)
+      }).filter((choices) => choices.length)
     }
     recognizer.onerror = (event) => {
       noSpeech = event.error === 'no-speech'
@@ -131,7 +193,7 @@ function listen(lang) {
       const timeout = setTimeout(cancel, 2000)
       await ended
       clearTimeout(timeout)
-      return { transcript, noSpeech }
+      return { transcript: bestTranscript(segments, target), noSpeech }
     },
   }
 }
@@ -173,7 +235,7 @@ export async function startTake({ lang = 'ko-KR', target, duration, onLevel = ()
   function release() {
     stopped = true
     clearTimeout(deadline)
-    const silent = finishMeter()
+    const span = finishMeter()
     if (recorder.state !== 'inactive') {
       try {
         recorder.stop()
@@ -183,7 +245,7 @@ export async function startTake({ lang = 'ko-KR', target, duration, onLevel = ()
       }
     }
     stream.getTracks().forEach((track) => track.stop())
-    return silent
+    return span
   }
 
   function cancel() {
@@ -197,22 +259,25 @@ export async function startTake({ lang = 'ko-KR', target, duration, onLevel = ()
   async function stop() {
     if (stopped) return
     const seconds = (performance.now() - started) / 1000
-    const quiet = release()
+    const span = release()
     // Some mobile browsers never dispatch 'stop' after a hardware interruption.
     const timeout = setTimeout(finish, 3000)
     recorded.then(() => clearTimeout(timeout))
     const [, result] = await Promise.all([recorded, speech?.stop()])
     if (cancelled) return
 
-    const transcript = result?.transcript || ''
-    const silent = !transcript && (quiet ?? result?.noSpeech ?? false)
+    const silent = span === 0 || (span === null && !result?.transcript && !!result?.noSpeech)
+    const speechSeconds = silent ? 0 : Math.min(span ?? seconds, seconds)
+    const transcript = silent ? '' : result?.transcript || ''
     const blob = new Blob(chunks, { type: chunks[0]?.type || recorder.mimeType })
     const error = failed || !blob.size ? '녹음을 저장하지 못했어요. 다시 녹음해 주세요.' : null
-    const score = transcript ? scoreText(transcript, target, seconds, duration) : silent ? 0 : null
+    const score = transcript ? scoreText(transcript, target, speechSeconds, duration) : silent ? 0 : null
     onEnd({
       url: error ? '' : URL.createObjectURL(blob),
+      blob,
       transcript,
       seconds,
+      speechSeconds,
       silent,
       error,
       score: error ? null : score,
@@ -238,7 +303,7 @@ export async function startTake({ lang = 'ko-KR', target, duration, onLevel = ()
     cancel()
     throw new Error('녹음을 시작할 수 없어요. 브라우저의 녹음 설정을 확인해 주세요.')
   }
-  speech = listen(lang)
+  speech = listen(lang, target)
   deadline = setTimeout(stop, Math.max(10, (Number(duration) || 0) + 6) * 1000)
   return { stop, cancel }
 }

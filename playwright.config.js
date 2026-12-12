@@ -1,13 +1,16 @@
 import { defineConfig } from '@playwright/test'
+const address = process.env.GAME_TEST_URL || 'http://localhost:3000'
 export default defineConfig({
   testMatch: '**/*.spec.js',
   use: {
-    baseURL: 'http://localhost:3000',
+    baseURL: address,
     launchOptions: { executablePath: process.env.CHROMIUM_PATH || undefined },
   },
-  webServer: {
-    command: 'npm run dev',
-    url: 'http://localhost:3000',
-    reuseExistingServer: true,
-  },
+  webServer: process.env.GAME_TEST_URL
+    ? undefined
+    : {
+        command: 'npm run dev',
+        url: 'http://localhost:3000',
+        reuseExistingServer: true,
+      },
 })

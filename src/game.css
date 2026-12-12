@@ -245,16 +245,6 @@ input {
 .watch {
   width: min(94vw, 720px, 90vh);
 }
-iframe {
-  width: 100%;
-  display: block;
-  aspect-ratio: 16/9;
-  min-height: 200px;
-  background: #22102f;
-  border: 0;
-  border-radius: 18px;
-  margin: 12px auto 6px;
-}
 .credits {
   display: flex;
   justify-content: space-between;
@@ -350,21 +340,6 @@ a:hover,
 .countdown {
   margin-top: 18px;
   color: #c72453;
-}
-audio {
-  display: block;
-  max-width: 100%;
-  margin: auto;
-}
-.entry,
-.heard {
-  font-size: 17px;
-  color: #683970;
-  display: block;
-  margin: 10px auto 16px;
-}
-.entry input {
-  margin-top: 8px;
 }
 .actions {
   gap: 16px;
@@ -696,31 +671,43 @@ audio {
   display: grid;
   place-items: center;
   aspect-ratio: 16/9;
-  min-height: 200px;
+
   border-radius: 18px;
   margin: 12px auto 6px;
   color: white;
   background: radial-gradient(at bottom, #651299, #25103c);
   overflow: hidden;
 }
-.video iframe {
-  height: 100%;
+.video video {
   width: 100%;
-  margin: 0;
-  aspect-ratio: auto;
+  height: 100%;
+  display: block;
+  object-fit: contain;
+  pointer-events: none;
+  background: #1c0732;
 }
-.videoFallback {
-  display: grid;
-  place-items: center;
-  gap: 12px;
+.video video::-webkit-media-controls {
+  display: none !important;
 }
-.videoFallback > svg {
-  font-size: 40px;
-  color: #fbe284;
+.watch .hint:empty {
+  display: none;
 }
-.videoFallback .glass {
-  --s: 44px;
-  border-color: #ffc9ef;
+.genres {
+  margin: 14px auto 0;
+}
+.genres .option {
+  border-radius: 100px;
+}
+.watch .actions button {
+  min-width: 7.5em;
+}
+.watch .line {
+  margin: 18px 0 20px;
+}
+.checking {
+  line-height: 1.5;
+  color: #623180;
+  margin: 24px auto;
 }
 .game:has(.performance):before {
   background: linear-gradient(transparent 57%, #35083730);
@@ -878,5 +865,150 @@ body:has(.performance) .scenery {
   }
   .swatches .option {
     max-width: 31px;
+  }
+}
+
+@media (max-width: 600px) {
+  .watch .actions button {
+    min-width: 0;
+    flex: 1;
+    max-width: 155px;
+  }
+  .genres {
+    margin-top: 10px;
+  }
+  .genres .option {
+    font-size: 16px;
+  }
+  .setup .settings {
+    gap: 8px;
+    margin: 12px 0;
+  }
+  .setup .custom {
+    padding: 12px 10px;
+    gap: 9px;
+    margin-bottom: 16px;
+  }
+  .record .controls small {
+    font-size: 13px;
+  }
+}
+@media (min-width: 601px) and (max-height: 590px) and (orientation: landscape) {
+  .setup .genres {
+    grid-area: 2/1;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    margin: 0;
+    gap: 5px;
+  }
+  .setup .genres .option {
+    font-size: 15px;
+    min-height: 30px;
+  }
+  .setup .settings {
+    grid-area: 3/1;
+    gap: 8px;
+  }
+  .setup .settings h3 {
+    font-size: 15px;
+    margin-bottom: 4px;
+  }
+  .setup .custom {
+    grid-area: 2/2/5/3;
+  }
+  .setup .option {
+    min-height: 32px;
+  }
+  .setup .swatches .option {
+    min-height: 0;
+  }
+  .watch .actions button {
+    min-width: 0;
+    flex: 1;
+  }
+}
+.books {
+  display: flex;
+  gap: clamp(8px, 1vw, 18px);
+}
+.shelf > small {
+  margin: 12px 0;
+  font-size: 14px;
+}
+.catalog {
+  list-style: none;
+  text-align: left;
+  max-height: 52svh;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+}
+.catalog li {
+  background: white;
+  border: 2px solid #ebd8ed;
+  padding: 10px 14px;
+  border-radius: 18px;
+  margin-bottom: 10px;
+}
+.catalog li > div {
+  display: flex;
+  gap: 20px;
+}
+.catalog a {
+  padding: 7px 0;
+  font-size: 15px;
+  color: #82349a;
+}
+.quote {
+  width: 100%;
+  justify-content: space-between;
+  text-align: left;
+  font-size: 18px;
+  padding: 5px 0;
+}
+.quote small {
+  color: #a03f74;
+  margin-bottom: 3px;
+}
+.first-choice {
+  grid-column: 1/-1;
+  margin: 0 auto -10px;
+  color: #763395;
+  font-size: 17px;
+}
+@media (max-width: 600px) {
+  .books .glass {
+    --s: 46px;
+    font-size: 16px;
+    padding: 0 12px;
+  }
+  .lobby .glass {
+    --s: 46px;
+  }
+}
+@media (max-width: 370px), (max-height: 450px) {
+  .books .glass {
+    --s: 40px;
+    font-size: 15px;
+    padding: 0 10px;
+  }
+  .lobby .glass {
+    --s: 40px;
+  }
+  .books .glass[data-act='help'] span {
+    display: none;
+  }
+  .books .glass[data-act='help'] {
+    width: 40px;
+    font-size: 18px;
+  }
+}
+@media (max-height: 590px) and (orientation: landscape) {
+  .catalog {
+    max-height: 42svh;
+  }
+  .shelf > small {
+    font-size: 13px;
+    margin: 8px 0;
   }
 }

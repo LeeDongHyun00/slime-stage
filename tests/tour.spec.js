@@ -1,49 +1,8 @@
 import { test, expect } from '@playwright/test'
-import { clips } from '../src/clips.js'
 
-test('five different stages, five reaction bands, curtains and final total', async ({ page }) => {
-  test.setTimeout(50000)
-  await page.route(/youtube/, (route) => route.abort())
-  await page.goto('/')
-  const act = (name, i) =>
-    page.locator(`[data-act="${name}"]${i === undefined ? '' : '[data-i="' + i + '"]'}`)
-  await act('help').click()
-  await page.getByText('알겠어요').click()
-  await act('start').click()
-  await act('rounds', 5).click()
-  await act('animal', 2).click()
-  await act('color', 1).click()
-  await page.locator('#playerName').fill('초롱이')
-  await act('begin').click()
-  const seen = new Set()
-  let total = 0
-  for (let i = 0; i < 5; i++) {
-    const target = await page.locator('.target').textContent()
-    const clip = clips.find((c) => c.line === target)
-    expect(clip).toBeTruthy()
-    seen.add(clip.title)
-    await act('ready').click()
-    await expect(page.locator('.record h2')).toContainText('초롱이')
-    await expect(page.locator('.solo .slime')).toHaveAttribute('alt', '공룡 슬라임')
-    await act('type').click()
-    const letters = target.replace(/[^a-z]/gi, '')
-    await page.locator('#transcript').fill(letters.slice(0, Math.round(letters.length * (0.1 + i * 0.2))))
-    await act('submit').click()
-    const score = parseInt(await page.locator('.score').innerText())
-    expect(Math.floor(score / 20)).toBe(i)
-    total += score
-    await expect(page.locator('.stage-fx i').first()).toBeAttached()
-    await act('next').click()
-    await expect(page.locator('.stage-fx-velvet')).toHaveCount(2)
-  }
-  expect(seen.size).toBe(5)
-  await expect(page.locator('#results strong')).toHaveText(total + '점')
-  await act('again').click()
-  await expect(page.locator('#playerName')).toHaveValue('초롱이')
-})
+const action = (page, name) => page.locator(`[data-act="${name}"]`)
 
-test('permission denial, text recovery, quit and return to lobby', async ({ page }) => {
-  await page.route(/youtube/, (route) => route.abort())
+test('permission denial offers a mic retry and a way back to the lobby', async ({ page }) => {
   await page.addInitScript(() => {
     if (window === window.top)
       navigator.mediaDevices.getUserMedia = async () => {
@@ -51,29 +10,55 @@ test('permission denial, text recovery, quit and return to lobby', async ({ page
       }
   })
   await page.goto('/')
-  const click = (act) => page.locator('[data-act="' + act + '"]').click()
-  for (const action of ['start', 'begin', 'ready', 'record']) await click(action)
+  for (const name of ['start', 'begin', 'ready', 'record']) await action(page, name).click()
   await expect(page.locator('.error')).toContainText('마이크')
-  await click('type')
-  await expect(page.locator('#transcript')).toBeVisible()
-  await click('quit')
-  await click('home')
+  await expect(action(page, 'record')).toBeEnabled()
+  await expect(page.locator('[data-act="type"], #transcript')).toHaveCount(0)
+  await action(page, 'quit').click()
+  await action(page, 'home').click()
   await expect(page.locator('.lobby')).toBeVisible()
 })
 
-test('YouTube fallback keeps the correct source and excerpt boundaries', async ({ page }) => {
-  await page.route(/youtube/, (route) => route.abort())
+test('the Korean practice video replays from the start and closes before recording', async ({ page }) => {
   await page.goto('/')
-  await page.locator('[data-act="start"]').click()
-  await page.locator('[data-act="begin"]').click()
-  const line = await page.locator('.target').innerText()
-  const clip = clips.find((c) => c.line === line)
-  await page.locator('[data-act="loadVideo"]').click()
-  const frame = new URL(await page.locator('iframe').getAttribute('src'))
-  expect(frame.origin).toBe('https://www.youtube-nocookie.com')
-  expect(frame.pathname).toBe('/embed/' + clip.videoId)
-  expect(frame.searchParams.get('start')).toBe(String(clip.start))
-  expect(frame.searchParams.get('end')).toBe(String(clip.end))
-  await page.locator('[data-act="ready"]').click()
-  await expect(page.locator('iframe')).toHaveCount(0)
+  await action(page, 'start').click()
+  await action(page, 'begin').click()
+  await expect(page.locator('.watch .target')).toContainText(/[가-힣]/)
+  const video = page.locator('.watch video')
+  await expect(video).toHaveJSProperty('controls', false)
+  const play = action(page, 'playVideo')
+  await expect(play).toContainText('재생')
+  await play.click()
+  await expect(play).toContainText('다시 듣기')
+  await expect.poll(() => video.evaluate((node) => node.currentTime)).toBeGreaterThan(0.4)
+  await video.evaluate((node) => {
+    node.addEventListener(
+      'seeking',
+      () => {
+        window.replayTime = node.currentTime
+      },
+      { once: true },
+    )
+  })
+  await play.click()
+  await expect.poll(() => page.evaluate(() => window.replayTime)).toBeLessThan(0.3)
+  await action(page, 'ready').click()
+  await expect(page.locator('video')).toHaveCount(0)
+  await expect(action(page, 'record')).toBeEnabled()
+})
+
+test('library opens a chosen work first, with no embedded controls or text response', async ({ page }) => {
+  await page.goto('/')
+  await action(page, 'library').click()
+  for (const genre of [1, 2, 3]) {
+    await page.locator(`.shelf [data-i="${genre}"][data-act=library]`).click()
+    await expect(page.locator('.catalog li')).toHaveCount(30)
+    await expect(page.locator('.catalog li a:first-child')).toHaveCount(30)
+  }
+  await page.locator('.quote').first().click()
+  await action(page, 'begin').click()
+  await expect(page.locator('.watch h2')).toHaveText('극한직업')
+  await expect(page.locator('iframe,video[controls],.video button')).toHaveCount(0)
+  await action(page, 'ready').click()
+  await expect(page.locator('input,textarea')).toHaveCount(0)
 })
