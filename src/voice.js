@@ -179,5 +179,5 @@ export async function startTake({ duration, onLevel = () => {}, onEnd }) {
     throw new Error('녹음을 시작할 수 없어요. 브라우저의 녹음 설정을 확인해 주세요.')
   }
   deadline = setTimeout(stop, Math.max(10, (Number(duration) || 0) + 6) * 1000)
-  return { stop, cancel }
+  return { stop, cancel, started }
 }

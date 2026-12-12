@@ -1,14 +1,14 @@
 import { trim } from './scoring/frontend.js'
 import { features, acousticScore } from './scoring/acoustic.js'
+import { speechWindow } from './dub-timing.js'
+import { encodeWave } from './wave.js'
 
 async function decode(blob, range) {
   const Context = globalThis.OfflineAudioContext || globalThis.webkitOfflineAudioContext
   const ctx = new Context(1, 1, 16000)
   const buffer = await ctx.decodeAudioData(await blob.arrayBuffer())
   const samples = buffer.getChannelData(0)
-  return trim(
-    range ? samples.subarray(Math.round(range.start * 16000), Math.round(range.end * 16000)) : samples,
-  )
+  return range ? samples.subarray(Math.round(range.start * 16000), Math.round(range.end * 16000)) : samples
 }
 
 let worker, request, stage
@@ -67,8 +67,12 @@ export function prepareComparison(c) {
       return r.blob()
     })
     .then((blob) => decode(blob, c.range))
-    .then((reference) => {
-      if (stage !== slot || !reference.length) return false
+    .then((samples) => {
+      if (stage !== slot) return false
+      // Synthetic pronunciation guides have no timing relationship to a movie.
+      if (c.original && !c.reference) slot.speech = speechWindow(samples)
+      const reference = trim(samples)
+      if (!reference.length) return false
       slot.reference = reference
       const url = new URL('./models/encoder.onnx', document.baseURI).href
       return run({ url, reference })
@@ -81,8 +85,19 @@ export function prepareComparison(c) {
 export async function compareTake(result, c, active, progress) {
   if (result.silent) return
   const clip = prepareComparison(c)
-  const take = await decode(result.blob)
+  const samples = await decode(result.blob)
   if (!active()) return
+  const take = trim(samples)
+  if (result.dub) {
+    // MediaRecorder WebM streams may lack a seek table. Use the already
+    // decoded microphone waveform so a seek never returns to the first word.
+    const wave = encodeWave([samples], samples.length, 16000)
+    const url = URL.createObjectURL(wave.blob)
+    URL.revokeObjectURL(result.url)
+    result.url = url
+    result.dub.voice = speechWindow(samples)
+    result.dub.duration = wave.seconds
+  }
   if (!take.length) {
     result.score = 0
     return
@@ -90,6 +105,7 @@ export async function compareTake(result, c, active, progress) {
   progress('이 기기에서 발음과 리듬을 비교하고 있어요…')
   const ready = await clip.ready
   if (!active() || clip !== stage) return
+  if (result.dub) result.dub.reference = clip.speech
   if (!clip.reference) {
     stage = null
     throw Error('Reference unavailable')

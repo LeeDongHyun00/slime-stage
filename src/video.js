@@ -1,7 +1,7 @@
 import { $, esc, icon } from './ui.js'
 import { hasScene } from './clips.js'
 
-let clip, media, player, api, playbackTimer, watchdog, guide, audioOnly
+let clip, media, player, api, playbackTimer, watchdog, guide, audioOnly, detachClock
 
 function status(text) {
   const hint = $('.video-note')
@@ -28,6 +28,8 @@ function slate() {
 }
 
 function clearPlayback() {
+  detachClock?.()
+  detachClock = null
   clearTimeout(playbackTimer)
   clearTimeout(watchdog)
   const previous = player
@@ -82,7 +84,7 @@ function unavailable() {
   status('이 기기에서 영상이 열리지 않아요. 발음 예시로 연습할 수 있어요.')
 }
 
-function embed(muted) {
+function embed(muted, clock) {
   clearPlayback()
   const { id, start, end } = clip.excerpt
   const frame = document.createElement('iframe')
@@ -111,23 +113,37 @@ function embed(muted) {
   const active = () => frame === media && frame.isConnected
   const duration = (end - start) * 1000
   const finish = () => {
-    if (active()) resetFrame()
+    if (!active()) return
+    resetFrame()
+    clock?.('ended', end - start)
+  }
+  const failed = () => {
+    if (!active()) return
+    unavailable()
+    clock?.('error')
   }
   // The URL also carries both cue boundaries if the IFrame API is blocked.
-  watchdog = setTimeout(finish, duration + 12000)
-  frame.onerror = () => {
-    if (active()) unavailable()
-  }
+  watchdog = setTimeout(clock ? failed : finish, duration + 12000)
+  frame.onerror = failed
   $('.video').replaceChildren(frame)
   playerApi()
     .then((YT) => {
-      if (!YT || !active()) return
+      if (!active()) return
+      if (!YT) {
+        clock?.('error')
+        return
+      }
       let aligned = false
       function checkTime() {
         if (!active()) return
         const time = player?.getCurrentTime?.()
         if (Number.isFinite(time) && time >= end - 0.03) return finish()
-        playbackTimer = setTimeout(checkTime, 75)
+        if (clock && Number.isFinite(time)) {
+          if (muted && player.isMuted?.() === false) player.mute()
+          if (time >= start - 0.03) clock('playing', Math.max(0, time - start))
+          else clock('waiting')
+        }
+        if (active()) playbackTimer = setTimeout(checkTime, clock ? 40 : 75)
       }
       new YT.Player(frame, {
         host: 'https://www.youtube-nocookie.com',
@@ -137,19 +153,20 @@ function embed(muted) {
             player = target
             if (muted) target.mute()
           },
-          onError: () => {
-            if (active()) unavailable()
-          },
+          onError: failed,
           onAutoplayBlocked: () => {
             if (!active()) return
-            if (muted) return finish()
+            if (muted) return clock ? failed() : finish()
             status('브라우저가 재생을 멈췄어요. 아래 다시 듣기를 눌러 주세요.')
           },
           onStateChange: ({ data, target }) => {
             if (!active()) return
             if (data === 0) return finish()
             clearTimeout(playbackTimer)
-            if (data !== 1) return
+            if (data !== 1) {
+              clock?.('waiting')
+              return
+            }
             player = target
             // YouTube sometimes seeks to a keyframe before the requested line.
             const current = target.getCurrentTime?.()
@@ -158,13 +175,15 @@ function embed(muted) {
               target.seekTo?.(start, true)
             }
             clearTimeout(watchdog)
-            watchdog = setTimeout(finish, duration + 6000)
+            watchdog = setTimeout(clock ? failed : finish, duration + 12000)
             checkTime()
           },
         },
       })
     })
-    .catch(() => {})
+    .catch(() => {
+      if (active()) clock?.('error')
+    })
 }
 
 function stopGuide() {
@@ -221,7 +240,43 @@ export function showVideo(c) {
   media.src = c.file
 }
 
-export function playVideo(muted = false) {
+// Send positions relative to the requested scene. Buffering, seeking and a
+// slow initial decode must not advance the microphone track.
+function observeVideo(video, range, clock) {
+  const start = range?.start || 0
+  const controller = new AbortController()
+  const on = (type, fn) => video.addEventListener(type, fn, { signal: controller.signal })
+  let timer
+  const detach = () => {
+    clearInterval(timer)
+    controller.abort()
+  }
+  const finish = (event) => {
+    detach()
+    clock(event, video.currentTime - start)
+  }
+  const tick = () => {
+    if (video.ended || (range && video.currentTime >= range.end - 0.025)) return finish('ended')
+    if (video.seeking || video.paused || video.readyState < 2) return clock('waiting')
+    clock('playing', Math.max(0, video.currentTime - start))
+  }
+  const pause = () => {
+    clearInterval(timer)
+    if (range && video.currentTime >= range.end - 0.05) return finish('ended')
+    clock('waiting')
+  }
+  on('playing', () => {
+    clearInterval(timer)
+    timer = setInterval(tick, 35)
+    tick()
+  })
+  for (const event of ['waiting', 'seeking', 'pause']) on(event, pause)
+  on('ended', () => finish('ended'))
+  on('error', () => finish('error'))
+  return detach
+}
+
+export function playVideo(muted = false, clock) {
   if (!clip) return
   status('')
   stopGuide()
@@ -241,19 +296,26 @@ export function playVideo(muted = false) {
       const { id, start, end } = clip.excerpt
       player.unMute()
       player.loadVideoById({ videoId: id, startSeconds: start, endSeconds: end })
-    } else embed(muted)
+    } else embed(muted, clock)
   } else {
+    const video = media
     if (media.error) media.load()
     media.currentTime = clip.range?.start || 0
     media.muted = muted
+    detachClock?.()
+    detachClock = clock ? observeVideo(media, clip.range, clock) : null
     media.play().catch((error) => {
-      if (error.name !== 'AbortError') status('이 브라우저에서 재생할 수 없어요.')
+      if (video !== media || error.name === 'AbortError') return
+      status('이 브라우저에서 재생할 수 없어요.')
+      clock?.('error')
     })
   }
   updateButton()
 }
 
 export function pauseForMic() {
+  detachClock?.()
+  detachClock = null
   stopGuide()
   if (clip?.excerpt) resetFrame()
   else media?.pause()

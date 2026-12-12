@@ -1,0 +1,120 @@
+.game:has(.dub-show) {
+  padding-block: max(68px, env(safe-area-inset-top)) max(28px, env(safe-area-inset-bottom));
+}
+.performance.dub-show {
+  width: min(100%, 1080px, 106dvh);
+  height: auto;
+  min-height: 0;
+}
+.dub-replay {
+  width: 100%;
+  color: #fffaf4;
+  text-shadow: 0 3px 4px #35053a;
+}
+.dub-replay .badge {
+  background: #57237a;
+  margin-bottom: 8px;
+}
+.performance.dub-show h2 {
+  font-size: clamp(24px, 4.4dvh, 43px);
+  line-height: 1.15;
+  text-wrap: balance;
+}
+.dub-replay .video {
+  position: relative;
+  border-radius: 15px;
+  box-shadow: 0 0 0 3px #ffda8a, 0 0 0 7px #490e47, 0 10px 25px #23002e8c;
+  margin: 18px auto 0;
+}
+.dub-track {
+  height: 5px;
+  background: #40174c;
+  border-radius: 5px;
+  overflow: hidden;
+  margin: 16px auto 0;
+}
+.dub-track i {
+  display: block;
+  height: 100%;
+  background: #ffe469;
+  transform-origin: left;
+  transform: scaleX(0);
+}
+.dub-replay .line {
+  margin: 14px auto;
+  padding: 10px 16px;
+  background: #320e49e6;
+  border: 1px solid #ffdfef59;
+  border-radius: 15px;
+  text-wrap: balance;
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+}
+.dub-replay .target {
+  color: white;
+  line-height: 1.32;
+  font-size: clamp(19px, 3dvh, 29px);
+}
+.dub-replay .line small {
+  display: block;
+  color: #ffe494;
+  font-size: clamp(16px, 2.3dvh, 22px);
+  margin-top: 4px;
+}
+.dub-bar {
+  margin: 12px auto 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 18px;
+  font-size: 17px;
+}
+.dub-bar button {
+  font-size: 17px;
+  padding: 6px 16px;
+  min-height: 44px;
+  border-radius: 28px;
+}
+@media (max-height: 590px) and (orientation: landscape) {
+  .game:has(.dub-show) {
+    padding: 14px 12px 16px 65px;
+  }
+  .performance.dub-show {
+    width: 100%;
+    max-width: 1350px;
+  }
+  .dub-replay {
+    display: grid;
+    grid-template-columns: minmax(0, 1.85fr) minmax(180px, 1fr);
+    grid-template-rows: auto auto auto 1fr;
+    column-gap: 18px;
+    align-items: center;
+  }
+  .dub-replay .video {
+    grid-row: 1 / 5;
+    max-height: calc(100dvh - 38px);
+    margin: auto;
+  }
+  .dub-track {
+    display: none;
+  }
+  .dub-replay > :not(.video) {
+    grid-column: 2;
+    justify-self: center;
+  }
+  .dub-replay .line {
+    padding: 6px;
+    margin: 5px auto;
+  }
+  .dub-replay .target,
+  .dub-replay .badge,
+  .dub-replay .line small {
+    font-size: 16px;
+  }
+  .dub-bar {
+    gap: 6px;
+    flex-wrap: wrap;
+    font-size: 14px;
+    margin-top: 5px;
+  }
+}

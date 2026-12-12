@@ -20,6 +20,7 @@ import { startTake } from './voice.js'
 import { prepareComparison, compareTake, cancelComparison, releaseModel } from './compare.js'
 import { chooseVideo } from './local.js'
 import { stopVideo, showVideo, playVideo, pauseForMic, endDub } from './video.js'
+import { sceneLength, showDub } from './solo-dub.js'
 import './game.css'
 
 const players = [0, 1, 2, 0].map((animal, i) => ({ animal, color: i, name: '플레이어 ' + (i + 1) }))
@@ -36,6 +37,7 @@ let stages,
 let capture,
   clock,
   replay,
+  dubReplay,
   session = 0,
   transition = false
 const current = () => stages[stage]
@@ -157,7 +159,7 @@ function choices(message = '') {
     ${message ? `<p class="error">${esc(message)}</p>` : ''}
     <div class="actions">${btn('playVideo', icon('Play') + '재생', 'secondary')}
       ${btn('record', icon('Mic') + '녹음 시작', 'primary red')}</div>
-    <small class="hint">${guidance}<br>녹음은 기기 안에서만 채점해요.</small>
+    <small class="hint">${guidance}<br>${count === 1 && hasScene(c) ? '녹음을 마치면 내 목소리로 이 장면을 다시 봐요.' : '녹음은 기기 안에서만 채점해요.'}</small>
     ${canSwap ? btn('swap', '다른 장면 보기', 'swap link') : ''}
     ${c.excerpt && turn === 0 ? btn('changeFilm', '원음 더빙으로 바꾸기', 'swap link') : ''}`
 }
@@ -218,13 +220,15 @@ async function record() {
   const c = current()
   const box = $('.controls')
   pauseForMic()
-  const duration = c.excerpt?.timed ? c.excerpt.end - c.excerpt.start : c.duration
+  const duration = sceneLength(c)
+  const dub = count === 1 && hasScene(c) ? {} : null
   box.innerHTML = '<p>마이크를 준비하고 있어요…</p>' + btn('retry', '취소', 'link')
   try {
     const recorder = await startTake({
       duration,
       onLevel: (level) => box.style.setProperty('--level', level),
       onEnd: (result) => {
+        if (dub) result.dub = dub
         if (token === session) finishRecording(result)
         else if (result.url) URL.revokeObjectURL(result.url)
       },
@@ -234,7 +238,11 @@ async function record() {
       return
     }
     capture = recorder
-    playVideo(true)
+    const trackStart = (event, position) => {
+      if (event !== 'playing' || dub.captureOffset !== undefined) return
+      dub.captureOffset = Math.max(0, (performance.now() - recorder.started) / 1000 - position)
+    }
+    playVideo(true, dub ? trackStart : undefined)
     const credits = box.closest('.watch').querySelector('.credits')
     if (credits) credits.inert = true
     const end = Date.now() + 1000 * Math.max(duration + 6, 10)
@@ -257,6 +265,8 @@ async function record() {
 }
 
 function stopReplay() {
+  dubReplay?.stop()
+  dubReplay = null
   if (replay) {
     replay.onended = replay.onerror = null
     replay.pause()
@@ -267,10 +277,20 @@ function stopReplay() {
 function perform() {
   stopReplay()
   const item = takes[turn]
+  if (item.dub && !item.silent) {
+    dubReplay = showDub(current(), item, (failed) => {
+      dubReplay = null
+      showPerformance(item, failed ? 'fallback' : 'scored')
+    })
+    return
+  }
+  showPerformance(item)
+}
+function showPerformance(item, mode) {
   page(`<section class="performance">
     <div class="performer">${badge()}${header(name(turn))}</div>
     <div class="solo entrance">${mascot(players[turn])}${mic}</div>
-    <div class="caption" aria-live="polite">녹음 재생 중…</div>
+    <div class="caption" aria-live="polite">${mode === 'fallback' ? '영상에 연결할 수 없어 내 목소리만 재생해요.' : '녹음 재생 중…'}</div>
     <div class="verdict" aria-live="polite"></div>
   </section>`)
   const actor = $('.solo')
@@ -303,11 +323,12 @@ function perform() {
     $('.verdict').innerHTML = `
       <div class="points"><strong class="score">${score}점</strong> ${cheers[band]}</div>
       <div class="actions">
-      ${btn('replay', icon('RotateCcw') + '다시 듣기', 'secondary')}
+      ${btn('replay', icon('RotateCcw') + (mode ? '더빙 다시 보기' : '다시 듣기'), 'secondary')}
       ${btn('next', (turn + 1 < count ? '다음 공연' : stage + 1 < rounds ? '다음 무대' : '결과 보기') + icon('ChevronRight'))}
       </div>`
     celebrate(score)
   }
+  if (mode === 'scored') return reveal()
   replay = new Audio(item.url)
   replay.onended = reveal
   replay.onplaying = () => actor.classList.add('sing')
@@ -476,6 +497,12 @@ export function handleGame(act, i) {
       break
     case 'replay':
       perform()
+      break
+    case 'skipDub':
+      dubReplay?.skip()
+      break
+    case 'resumeDub':
+      dubReplay?.resume()
       break
     case 'next':
       next()

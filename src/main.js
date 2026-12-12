@@ -48,7 +48,7 @@ function help() {
     <li>${icon('Users')}<div>슬라임을 골라요<small>한 기기에선 1~4명, 친구와 함께는 방 코드나 초대 링크로 2~4명이 각자 접속해요.</small></div></li>
     <li>${icon('MonitorPlay')}<div>명대사를 들어요<small>재생을 누르면 대사 구간이 나와요. 일본 애니는 한글 발음을 보고 일본어로 따라 해요.</small></div></li>
     <li>${icon('Mic')}<div>녹음해요<small>온라인에서는 모두 녹음 준비를 누르면 동시에 시작해요. 한 기기로 놀 때는 마이크를 돌아가며 사용해요.</small></div></li>
-    <li>${icon('Trophy')}<div>공연을 즐겨요<small>마지막 녹음이 도착하면 입장 순서대로 목소리를 듣고 점수를 확인해요. 발음 유사도와 리듬, 속도를 확인해 보세요!</small></div></li>
+    <li>${icon('Trophy')}<div>공연을 즐겨요<small>혼자 하면 내 목소리로 영상을 다시 봐요. 여럿이 할 때는 입장 순서대로 녹음을 듣고 점수를 확인해요.</small></div></li>
   </ol>
   <div class="bands">${['토마토', '종이 뭉치', '박수', '별', '꽃과 색종이'].map((s, i) => `<div>${s}<small>${i * 20}~${i === 4 ? 100 : i * 20 + 19}</small></div>`).join('')}</div>
   ${btn('close', '알겠어요')}`,
